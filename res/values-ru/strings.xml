@@ -127,7 +127,7 @@
     <string name="pref_category_suggestions">Предложения</string>
     <string name="pref_suggestions_title">Предложения</string>
     <string name="pref_suggestions_summary">Использовать завершение слов и проверку орфографии</string>
-    <string name="pref_space_bar_auto_complete_title">Автозавершение пробелом</string>
+    <string name="pref_space_bar_auto_complete_title">Автозавершение нажатием пробела</string>
     <string name="pref_space_bar_auto_complete_summary">Вставлять лучшее предложение при нажатии пробела</string>
     <string name="pref_change_method_key_replacement_title">Переключение методов ввода</string>
     <string name="pref_change_method_key_replacement_e_picker">Показывать выбор метода ввода (долгим нажатием)</string>
