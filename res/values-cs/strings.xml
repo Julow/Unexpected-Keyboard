@@ -130,4 +130,17 @@
     <string name="pref_change_method_key_replacement_title">Měnění vstupních metod</string>
     <string name="pref_change_method_key_replacement_e_picker">Zobrazit měnič vstupních metod (dlouhé stisknutí)</string>
     <string name="pref_change_method_key_replacement_e_prev">Změnit na poslední použité</string>
+    <string name="pref_portrait_unfolded">V režimu na výšku otevřené</string>
+    <string name="pref_landscape_unfolded">V režimu na šířku otevřené</string>
+    <string name="pref_suggestions_add_space_title">Automaticky přidávat mezery</string>
+    <string name="pref_suggestions_add_space_summary">Přidat mezeru za vybrané slovo</string>
+    <string name="pref_change_method_key_replacement_e_next">Přepnou na další v listu</string>
+    <string name="pref_number_entry_title">Rozložení během psaní čísel, datumů a telefoních čísel</string>
+    <string name="pref_number_entry_layout_pin">PIN</string>
+    <string name="pref_number_entry_layout_number">Panel čísel</string>
+    <string name="pref_number_entry_layout_normal">Použil hlavní rozložení</string>
+    <string name="pref_theme_e_cobalt">Cobalt</string>
+    <string name="pref_theme_e_pine">Borovice</string>
+    <string name="pref_theme_e_epaperblack">ePapír černý</string>
+    <string name="pref_theme_e_dracula">Dracula</string>
 </resources>
