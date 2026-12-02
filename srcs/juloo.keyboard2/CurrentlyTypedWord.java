@@ -111,7 +111,7 @@ public final class CurrentlyTypedWord
     switch (code)
     {
       case KeyEvent.KEYCODE_DEL:
-        if (meta == 0)
+        if (meta == 0 && _w.length() + _w_cursor > 0)
           remove_surrounding_text(1, 0);
         else
           delayed_refresh();
