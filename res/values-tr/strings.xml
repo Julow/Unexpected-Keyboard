@@ -170,4 +170,7 @@
     <string name="pref_number_entry_layout_normal">Ana düzeni kullan</string>
     <string name="pref_theme_e_everforestlight">Everforest Açık</string>
     <string name="pref_dialog_edit_text">Özel açıklama</string>
+    <string name="pref_suggestions_add_space_title">Otomatik olarak boşluk ekle</string>
+    <string name="pref_suggestions_add_space_summary">Seçilen kelimeden sonra bir boşluk karakteri ekle</string>
+    <string name="pref_theme_e_gradientpurplepink">Mor Pembe Gradyan</string>
 </resources>
