@@ -197,6 +197,8 @@ public class Keyboard2 extends InputMethodService
       dict_name = (_config.device_locales.default_ != null) ?
         _config.device_locales.default_.dictionary : null;
     _dictionaries.set_current_dictionary(_config, dict_name);
+    if (_suggestions != null && _currentSpecialLayout == null)
+      _suggestions.set_layout(current_layout_unmodified());
   }
 
   /** Remember and apply the dictionary chosen by the user for the current

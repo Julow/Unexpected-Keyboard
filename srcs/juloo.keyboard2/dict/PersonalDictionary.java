@@ -99,6 +99,16 @@ public final class PersonalDictionary
     save();
   }
 
+  /** The replacement for a word that is in the dictionary (case ignored),
+      or [null] if it isn't. */
+  public String lookup(String word)
+  {
+    for (Entry e : _entries)
+      if (e.word.equalsIgnoreCase(word))
+        return e.replacement;
+    return null;
+  }
+
   /** Fill [dst] starting at [offset] with up to [max_count] suggestions.
       Returns the number of entries added. */
   public int find_suggestions(String typed_word, String[] dst, int offset, int max_count)

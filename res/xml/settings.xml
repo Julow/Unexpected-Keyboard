@@ -16,6 +16,10 @@
   <PreferenceCategory android:title="@string/pref_category_suggestions">
     <CheckBoxPreference android:key="suggestions" android:title="@string/pref_suggestions_title" android:summary="@string/pref_suggestions_summary" android:defaultValue="true"/>
     <CheckBoxPreference android:key="space_bar_auto_complete" android:title="@string/pref_space_bar_auto_complete_title" android:summary="@string/pref_space_bar_auto_complete_summary" android:defaultValue="false"/>
+    <CheckBoxPreference android:key="space_bar_complete_words" android:dependency="space_bar_auto_complete" android:title="@string/pref_space_bar_complete_words_title" android:summary="@string/pref_space_bar_complete_words_summary" android:defaultValue="true"/>
+    <juloo.keyboard2.prefs.IntSlideBarPreference android:key="autocorrect_max_change" android:dependency="space_bar_auto_complete" android:title="@string/pref_autocorrect_max_change_title" android:summary="@string/pref_autocorrect_max_change_summary" android:defaultValue="30" min="10" max="100"/>
+    <CheckBoxPreference android:key="autocorrect_split_words" android:dependency="suggestions" android:title="@string/pref_autocorrect_split_words_title" android:summary="@string/pref_autocorrect_split_words_summary" android:defaultValue="true"/>
+    <EditTextPreference android:key="letter_confusions" android:dependency="suggestions" android:title="@string/pref_letter_confusions_title" android:summary="@string/pref_letter_confusions_summary" android:dialogMessage="@string/pref_letter_confusions_dialog" android:defaultValue=""/>
     <CheckBoxPreference android:key="suggestions_add_space" android:title="@string/pref_suggestions_add_space_title" android:summary="@string/pref_suggestions_add_space_summary" android:defaultValue="true"/>
     <Preference android:key="pref_personal_dictionary" android:title="@string/pref_personal_dictionary_title" android:summary="@string/pref_personal_dictionary_summary" android:dependency="suggestions"/>
   </PreferenceCategory>

@@ -557,13 +557,13 @@ public final class KeyEventHandler
   /** Implement autocorrect when enabled in the settings. */
   void handle_space_bar()
   {
-    if (_config.space_bar_auto_complete && _suggestions.count > 0
+    if (_config.space_bar_auto_complete && _suggestions.autocorrect != null
         && !_typedword.is_selection_not_empty()
         && _typedword.cursor_relative() == 0
         && _last_action == LastAction.OTHER)
     {
       // Don't replace the typed word if unecessary to avoid flickering
-      String w = _suggestions.suggestions[0];
+      String w = _suggestions.autocorrect;
       if (!w.equals(_typedword.get()))
       {
         suggestion_entered(w, true);
