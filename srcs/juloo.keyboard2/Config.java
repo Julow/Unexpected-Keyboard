@@ -87,6 +87,11 @@ public final class Config
   public Map<KeyValue, KeyboardData.PreferredPos> extra_keys_custom;
   public DeviceLocales device_locales = null;
   public Cdict current_dictionary = null; // Might be 'null'.
+  /** All the dictionaries used for suggestions, starting with
+      [current_dictionary]. Several dictionaries are used at once when the
+      user selected a group of languages. Empty when [current_dictionary] is
+      null. */
+  public Cdict[] current_dictionaries = new Cdict[0];
   public Cdict emoji_dictionary = null; // Might be 'null'.
   public String current_dictionary_name = null; // Internal name for the current dictionary
   /** Whether to show the dictionary switching button in the candidates view. */
