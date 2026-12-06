@@ -143,7 +143,8 @@ public final class KeyEventHandler
     String old = _typedword.get();
     int cur_rel = _typedword.cursor_relative();
     replace_surrounding_text(old.length() + cur_rel, -cur_rel, text);
-    last_replaced_word = old;
+    // A predicted word doesn't replace anything, backspace deletes normally.
+    last_replaced_word = (old.length() == 0) ? null : old;
     last_replacement_word_len = text.length();
     _next_last_action = LastAction.SUGGESTION_ENTERED;
   }
@@ -556,6 +557,7 @@ public final class KeyEventHandler
   void handle_space_bar()
   {
     if (_config.space_bar_auto_complete && _suggestions.count > 0
+        && !_suggestions.is_prediction
         && !_typedword.is_selection_not_empty()
         && _typedword.cursor_relative() == 0
         && _last_action == LastAction.OTHER)

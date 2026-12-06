@@ -74,6 +74,22 @@ public class BigramsTest
   }
 
   @Test
+  public void next_words() throws Exception
+  {
+    Bigrams bg = sample();
+    String[] dst = new String[3];
+    assertEquals(2, Suggestions.most_likely_next_words(bg, ACCIO, dst));
+    assertEquals("és", dst[0]);
+    assertEquals("es", dst[1]);
+    assertNull(dst[2]);
+    assertEquals(0, Suggestions.most_likely_next_words(bg, SEU, dst));
+    // Fewer slots than entries: keep the most likely.
+    String[] one = new String[1];
+    assertEquals(1, Suggestions.most_likely_next_words(bg, ACCIO, one));
+    assertEquals("és", one[0]);
+  }
+
+  @Test
   public void context() throws Exception
   {
     Bigrams bg = sample();

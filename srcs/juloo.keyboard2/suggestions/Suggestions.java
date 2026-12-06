@@ -23,6 +23,9 @@ public final class Suggestions
       are not [null]. */
   public int count = 0;
   public String emoji_suggestion = null;
+  /** Whether [suggestions] are predictions of the next word, made while no
+      word is being typed. They are not meant to replace the typed word. */
+  public boolean is_prediction = false;
   /** Number of suggestions in [suggestions]. */
   public static final int MAX_COUNT = 3;
 
@@ -45,7 +48,9 @@ public final class Suggestions
   {
     if (!_enabled)
       return;
-    if (word.length() < 2 || _config.current_dictionary == null)
+    if (word.length() == 0 && _config.current_dictionary != null)
+      predict_next_word(previous_word);
+    else if (word.length() < 2 || _config.current_dictionary == null)
       clear();
     else
     {
@@ -64,9 +69,47 @@ public final class Suggestions
   void clear()
   {
     count = 0;
+    is_prediction = false;
     for (int i = 0; i < MAX_COUNT; i++)
       suggestions[i] = null;
     emoji_suggestion = null;
+  }
+
+  /** Suggest the words that most commonly follow [previous_word] when no
+      word is being typed. Requires a bigrams file. */
+  void predict_next_word(String previous_word)
+  {
+    clear();
+    Bigrams bg = _config.current_bigrams;
+    int context = (bg == null) ? -1 : context_index(bg, previous_word);
+    if (context < 0)
+      return;
+    count = most_likely_next_words(bg, context, suggestions);
+    is_prediction = (count > 0);
+  }
+
+  /** Store the words that most commonly follow the word [context] into
+      [dst], most likely first. Return the number of words stored. */
+  static int most_likely_next_words(Bigrams bg, int context, String[] dst)
+  {
+    int max = dst.length;
+    int[] best = new int[max]; // Entries, sorted by increasing cost
+    int n = 0;
+    int end = bg.entries_start(context + 1);
+    // The entries are sorted by word index, not by cost.
+    for (int e = bg.entries_start(context); e < end; e++)
+    {
+      int c = bg.entry_cost(e);
+      if (n == max && c >= bg.entry_cost(best[max - 1]))
+        continue;
+      int j = (n < max) ? n++ : max - 1;
+      for (; j > 0 && bg.entry_cost(best[j - 1]) > c; j--)
+        best[j] = best[j - 1];
+      best[j] = e;
+    }
+    for (int i = 0; i < n; i++)
+      dst[i] = bg.word(bg.entry_word(best[i]));
+    return n;
   }
 
   int query_suggestions(String word)
