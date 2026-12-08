@@ -292,25 +292,46 @@ public final class Autocorrect
       that can be added or changed to. */
   public static List<String> edits(String word, String alphabet)
   {
-    List<String> out = new ArrayList<String>();
+    return edits(word, alphabet, null, null);
+  }
+
+  /** Same as above with the most likely mistakes first: a letter typed
+      twice or missing, two letters swapped, a key next to the intended one
+      or a letter the user often mixes up. The search for corrections can
+      then stop early and still find the common ones. */
+  public static List<String> edits(String word, String alphabet,
+      Confusions conf, KeyPositions keys)
+  {
+    List<String> likely = new ArrayList<String>();
+    List<String> rest = new ArrayList<String>();
     int n = word.length();
-    StringBuilder b = new StringBuilder();
     for (int i = 0; i <= n; i++)
     {
       String pre = word.substring(0, i);
       if (i < n)
-        out.add(pre + word.substring(i + 1));
+        likely.add(pre + word.substring(i + 1));
       if (i < n - 1 && word.charAt(i) != word.charAt(i + 1))
-        out.add(pre + word.charAt(i + 1) + word.charAt(i) + word.substring(i + 2));
+        likely.add(pre + word.charAt(i + 1) + word.charAt(i) + word.substring(i + 2));
       for (int k = 0; k < alphabet.length(); k++)
       {
         char c = alphabet.charAt(k);
         if (i < n && c != word.charAt(i))
-          out.add(pre + c + word.substring(i + 1));
-        out.add(pre + c + word.substring(i));
+        {
+          String e = pre + c + word.substring(i + 1);
+          if (sub_cost(word.charAt(i), c, conf, keys) < EDIT_COST)
+            likely.add(e);
+          else
+            rest.add(e);
+        }
+        String e = pre + c + word.substring(i);
+        if ((i > 0 && word.charAt(i - 1) == c) || (i < n && word.charAt(i) == c))
+          likely.add(e);
+        else
+          rest.add(e);
       }
     }
-    return out;
+    likely.addAll(rest);
+    return likely;
   }
 
   public static interface Lookup

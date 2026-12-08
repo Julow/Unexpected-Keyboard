@@ -160,6 +160,22 @@ public class AutocorrectTest
   }
 
   @Test
+  public void edits_likely_first()
+  {
+    String abc = "abcdefghijklmnopqrstuvwxyz";
+    Autocorrect.Confusions conf = Autocorrect.Confusions.parse("a>o");
+    List<String> e = Autocorrect.edits("helo", abc, conf, null);
+    // Doubled letter and swap come before an unrelated insertion.
+    assertTrue(e.indexOf("hello") < e.indexOf("hxelo"));
+    assertTrue(e.indexOf("hleo") < e.indexOf("hxelo"));
+    List<String> c = Autocorrect.edits("cat", abc, conf, null);
+    assertTrue(c.indexOf("cot") < c.indexOf("cxt"));
+    // Same edits as without ordering.
+    assertEquals(new java.util.HashSet<String>(Autocorrect.edits("helo", abc)),
+        new java.util.HashSet<String>(e));
+  }
+
+  @Test
   public void all_caps()
   {
     assertTrue(Autocorrect.is_all_caps("IMA"));

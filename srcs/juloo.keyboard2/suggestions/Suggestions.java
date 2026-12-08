@@ -1,5 +1,8 @@
 package juloo.keyboard2.suggestions;
 
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -13,6 +16,7 @@ import juloo.keyboard2.ComposeKey;
 import juloo.keyboard2.ComposeKeyData;
 import juloo.keyboard2.KeyValue;
 import juloo.keyboard2.KeyboardData;
+import juloo.keyboard2.Logs;
 
 /** Keep track of the word being typed and provide suggestions for
     [CandidatesView]. */
@@ -38,6 +42,14 @@ public final class Suggestions
   static final int CORRECTION_CANDIDATES = 8;
   /** Longer words are not corrected letter by letter, to stay fast. */
   static final int MAX_EDITED_LENGTH = 20;
+  /** Suggestion queries taking longer are written to the debug log. */
+  static final long SLOW_QUERY_MS = 150;
+  /** Time the search for corrections may take on each key press. */
+  static final long TYPING_BUDGET_MS = 15;
+  /** Pause in the typing after which the search continues. */
+  static final long IDLE_DELAY_MS = 250;
+  /** Length of each step of the search continued in the background. */
+  static final long SLICE_MS = 10;
   static final String DEFAULT_ALPHABET = "abcdefghijklmnopqrstuvwxyz";
   /** The dictionary builder stores the frequency of the most frequent words
       of a language as 0 (the 4-bit cluster number 16 wraps around), the same
@@ -72,12 +84,66 @@ public final class Suggestions
   public void currently_typed_word(String word)
   {
     _callback.set_current_word(word.isEmpty() ? null : word);
+    _handler.removeCallbacks(_continue_search);
+    _word = word;
     if (!_enabled)
       return;
     clear();
+    _search_used = false;
+    long start = SystemClock.uptimeMillis();
     if (word.length() >= 2)
       query_suggestions(word);
+    long took = SystemClock.uptimeMillis() - start;
+    // The word itself isn't logged, only its length.
+    if (took > SLOW_QUERY_MS)
+      Logs.persist("Slow suggestions: " + took + "ms for a word of "
+          + word.length() + " letters");
     _callback.set_suggestions(this);
+    if (_search_used && !_search.done())
+      _handler.postDelayed(_continue_search, IDLE_DELAY_MS);
+  }
+
+  /** Word currently typed, for the search continued in the background. */
+  String _word = "";
+  /** The search for corrections of the current word. It's given a short
+      time while typing and continued when typing pauses. */
+  CorrectionSearch _search = null;
+  /** Whether [_search] is for the current word. */
+  boolean _search_used = false;
+  final Handler _handler = new Handler(Looper.getMainLooper());
+
+  /** Continue the search in short slices so that the keyboard stays
+      responsive. Update the suggestions when it is finished, if they
+      changed. */
+  final Runnable _continue_search = new Runnable()
+  {
+    public void run()
+    {
+      CorrectionSearch s = _search;
+      // The dictionary might have been changed and closed since.
+      if (s == null || s.done() || s.dict != _config.current_dictionary)
+        return;
+      s.run(SystemClock.uptimeMillis() + SLICE_MS);
+      if (!s.done())
+      {
+        _handler.post(this);
+        return;
+      }
+      String[] prev = Arrays.copyOf(suggestions, MAX_COUNT);
+      String prev_autocorrect = autocorrect;
+      String prev_emoji = emoji_suggestion;
+      clear();
+      query_suggestions(_word);
+      if (!Arrays.equals(prev, suggestions)
+          || !eq(prev_autocorrect, autocorrect)
+          || !eq(prev_emoji, emoji_suggestion))
+        _callback.set_suggestions(Suggestions.this);
+    }
+  };
+
+  static boolean eq(String a, String b)
+  {
+    return (a == null) ? b == null : a.equals(b);
   }
 
   void clear()
@@ -214,25 +280,23 @@ public final class Suggestions
     int max_change = _config.autocorrect_max_change;
     int len = word.length();
     String lword = sword.toLowerCase();
-    Set<Integer> candidates = new HashSet<Integer>();
-    if (len >= 3 && len <= MAX_EDITED_LENGTH)
+    if (_search == null || !_search.is_for(lword, dict, conf, _keys))
     {
-      for (String e : Autocorrect.edits(lword, alphabet()))
-      {
-        Cdict.Result er = dict.find(e);
-        if (er.found)
-          candidates.add(er.index);
-      }
+      _search = new CorrectionSearch(lword, dict, conf, _keys);
       // Finds candidates for letters not on the layout.
-      for (int idx : dict.distance(sword, 1, CORRECTION_CANDIDATES))
-        candidates.add(idx);
+      if (len >= 3 && len <= MAX_EDITED_LENGTH)
+        for (int idx : dict.distance(sword, 1, CORRECTION_CANDIDATES))
+          _search.candidates.add(idx);
+      for (String v : Autocorrect.confusion_variants(lword, conf, 2, 64))
+      {
+        Cdict.Result vr = dict.find(v);
+        if (vr.found)
+          _search.candidates.add(vr.index);
+      }
     }
-    for (String v : Autocorrect.confusion_variants(lword, conf, 2, 64))
-    {
-      Cdict.Result vr = dict.find(v);
-      if (vr.found)
-        candidates.add(vr.index);
-    }
+    _search.run(SystemClock.uptimeMillis() + TYPING_BUDGET_MS);
+    _search_used = true;
+    Set<Integer> candidates = _search.candidates;
     String best_word = null;
     float best_word_rank = Float.MAX_VALUE;
     for (int idx : candidates)
@@ -269,7 +333,7 @@ public final class Suggestions
     float best_split_rank = Float.MAX_VALUE;
     if (_config.autocorrect_split_words && len >= 3)
     {
-      Autocorrect.Split sp = Autocorrect.split(lword, new DictLookup(dict), 3);
+      Autocorrect.Split sp = _search.split(new DictLookup(dict));
       // Not limited by [max_change]: splitting doesn't change any letter.
       if (sp != null)
       {
@@ -283,10 +347,74 @@ public final class Suggestions
   }
 
   /** Letters that can be typed by mistake: the ones on the layout. */
-  String alphabet()
+  static String alphabet(Autocorrect.KeyPositions keys)
   {
-    String l = _keys.letters();
+    String l = keys.letters();
     return (l.length() < 10 ? DEFAULT_ALPHABET : l) + "'";
+  }
+
+  /** Looks up the words one edit away from a typed word, most likely
+      mistakes first, until a deadline. Can be continued later. */
+  static final class CorrectionSearch
+  {
+    final String word;
+    final Cdict dict;
+    final Autocorrect.Confusions conf;
+    final Autocorrect.KeyPositions keys;
+    /** Dictionary index of the words found so far. */
+    final Set<Integer> candidates = new HashSet<Integer>();
+    List<String> _edits = null;
+    int _next = 0;
+    boolean _split_done = false;
+    Autocorrect.Split _split = null;
+
+    CorrectionSearch(String w, Cdict d, Autocorrect.Confusions c,
+        Autocorrect.KeyPositions k)
+    {
+      word = w;
+      dict = d;
+      conf = c;
+      keys = k;
+      if (w.length() < 3 || w.length() > MAX_EDITED_LENGTH)
+        _edits = new ArrayList<String>();
+    }
+
+    boolean is_for(String w, Cdict d, Autocorrect.Confusions c,
+        Autocorrect.KeyPositions k)
+    {
+      return word.equals(w) && dict == d && conf == c && keys == k;
+    }
+
+    boolean done()
+    {
+      return _edits != null && _next >= _edits.size();
+    }
+
+    void run(long deadline)
+    {
+      if (_edits == null)
+        _edits = Autocorrect.edits(word, alphabet(keys), conf, keys);
+      while (_next < _edits.size())
+      {
+        Cdict.Result r = dict.find(_edits.get(_next++));
+        if (r.found)
+          candidates.add(r.index);
+        if ((_next & 15) == 0 && SystemClock.uptimeMillis() > deadline)
+          return;
+      }
+    }
+
+    /** Splitting into several words is cheap enough compared to the edits
+        to be done at once. Done once per word. */
+    Autocorrect.Split split(Autocorrect.Lookup lookup)
+    {
+      if (!_split_done)
+      {
+        _split = Autocorrect.split(word, lookup, 3);
+        _split_done = true;
+      }
+      return _split;
+    }
   }
 
   /** Remember where the letters are on the text layout. */

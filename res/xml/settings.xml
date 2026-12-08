@@ -75,4 +75,7 @@
   <PreferenceCategory android:title="@string/pref_category_clipboard">
     <ListPreference android:key="clipboard_history_duration" android:title="@string/pref_clipboard_history_duration" android:summary="%s" android:defaultValue="5" android:entries="@array/pref_clipboard_duration_entries" android:entryValues="@array/pref_clipboard_duration_values"/>
   </PreferenceCategory>
+  <PreferenceCategory android:title="@string/pref_category_debug">
+    <Preference android:key="pref_debug_log" android:title="@string/pref_debug_log_title" android:summary="@string/pref_debug_log_summary"/>
+  </PreferenceCategory>
 </PreferenceScreen>

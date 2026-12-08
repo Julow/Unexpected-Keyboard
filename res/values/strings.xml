@@ -166,6 +166,12 @@
     <string name="clipboard_remove_confirmed">Yes</string>
     <string name="toast_no_voice_input">No voice typing app installed</string>
     <string name="pref_category_clipboard">Clipboard</string>
+    <string name="pref_category_debug">Troubleshooting</string>
+    <string name="pref_debug_log_title">Debug log</string>
+    <string name="pref_debug_log_summary">Freezes and crashes of the keyboard. Typed text is not recorded.</string>
+    <string name="debug_log_empty">The log is empty.</string>
+    <string name="debug_log_share">Share</string>
+    <string name="debug_log_clear">Clear</string>
     <string name="pref_clipboard_history_duration">Clipboard memory duration</string>
     <string name="pref_clipboard_history_duration_1">At most 1 minute</string>
     <string name="pref_clipboard_history_duration_5">At most 5 minutes</string>

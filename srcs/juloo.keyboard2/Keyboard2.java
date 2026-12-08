@@ -131,6 +131,7 @@ public class Keyboard2 extends InputMethodService
   public void onCreate()
   {
     super.onCreate();
+    Logs.init(this);
     SharedPreferences prefs = DirectBootAwarePreferences.get_shared_preferences(this);
     _handler = new Handler(getMainLooper());
     _foldStateTracker = new FoldStateTracker(this);
@@ -155,6 +156,8 @@ public class Keyboard2 extends InputMethodService
   @Override
   public void onDestroy() {
     super.onDestroy();
+    Logs.stop_watchdog();
+    Logs.persist("Keyboard service destroyed");
 
     _foldStateTracker.close();
   }
@@ -273,6 +276,7 @@ public class Keyboard2 extends InputMethodService
     _keyeventhandler.started();
     setInputView(_keyboard_container_view);
     Logs.debug_startup_input_view(info, _config);
+    Logs.start_watchdog();
   }
 
   @Override
@@ -378,6 +382,7 @@ public class Keyboard2 extends InputMethodService
   {
     super.onFinishInputView(finishingInput);
     _keyboard_layout_view.reset();
+    Logs.stop_watchdog();
   }
 
   @Override
