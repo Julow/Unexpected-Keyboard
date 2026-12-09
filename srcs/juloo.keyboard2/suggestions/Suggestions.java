@@ -1,5 +1,6 @@
 package juloo.keyboard2.suggestions;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import juloo.cdict.Cdict;
@@ -58,29 +59,95 @@ public final class Suggestions
 
   int query_suggestions(String word)
   {
-    Cdict dict = _config.current_dictionary;
+    Cdict[] dicts = _config.current_dictionaries;
+    int n = dicts.length;
     boolean first_char_upper = Character.isUpperCase(word.charAt(0));
     word = apply_substitutions(word);
-    Cdict.Result r = dict.find(word);
-    int i = 0;
-    if (r.found)
-      suggestions[i++] = dict.word(r.index);
-    int[] suffixes = dict.suffixes(r, MAX_COUNT);
-    // Disable distance search for small words
-    int[] dist = (word.length() < 3 || i + 1 >= MAX_COUNT) ? NO_RESULTS :
-      dict.distance(word, 1, MAX_COUNT);
-    for (int j = 0; j < MAX_COUNT && i < MAX_COUNT; j++)
+    int[][] exact = new int[n][];
+    int[][] suffixes = new int[n][];
+    int exact_count = 0;
+    for (int d = 0; d < n; d++)
     {
-      if (suffixes.length > j)
-        suggestions[i++] = dict.word(suffixes[j]);
-      if (dist.length > j && i < MAX_COUNT)
-        suggestions[i++] = dict.word(dist[j]);
+      Cdict.Result r = dicts[d].find(word);
+      exact[d] = r.found ? new int[]{ r.index } : NO_RESULTS;
+      exact_count += exact[d].length;
+      suffixes[d] = dicts[d].suffixes(r, MAX_COUNT);
+    }
+    // Disable distance search for small words
+    boolean no_dist = word.length() < 3 || exact_count + 1 >= MAX_COUNT;
+    int[][] dist = new int[n][];
+    for (int d = 0; d < n; d++)
+      dist[d] = no_dist ? NO_RESULTS : dicts[d].distance(word, 1, MAX_COUNT);
+    // The typed word is a known word in any of the dictionaries: keep it
+    // first.
+    int i = 0;
+    for (String w : merge_by_freq(dicts, exact))
+      i = add_suggestion(w, i);
+    List<String> sfx = merge_by_freq(dicts, suffixes);
+    List<String> dst = merge_by_freq(dicts, dist);
+    for (int j = 0; i < MAX_COUNT && (j < sfx.size() || j < dst.size()); j++)
+    {
+      if (sfx.size() > j)
+        i = add_suggestion(sfx.get(j), i);
+      if (dst.size() > j && i < MAX_COUNT)
+        i = add_suggestion(dst.get(j), i);
     }
     if (first_char_upper)
       capitalize_results(suggestions, i);
     emoji_suggestion = query_emoji(word); // word with substitutions applied
     count = i;
     return i;
+  }
+
+  /** Merge the results obtained from several dictionaries into a list of
+      words. The order of the results of each dictionary is kept and the more
+      frequent words are picked first. In case of equal frequencies, the
+      earlier dictionaries are preferred. */
+  static List<String> merge_by_freq(Cdict[] dicts, int[][] results)
+  {
+    int n = dicts.length;
+    if (n == 1) // Fast path
+    {
+      List<String> ws = new ArrayList<String>(results[0].length);
+      for (int idx : results[0])
+        ws.add(dicts[0].word(idx));
+      return ws;
+    }
+    int[] pos = new int[n];
+    List<String> ws = new ArrayList<String>();
+    while (true)
+    {
+      int best = -1;
+      int best_freq = -1;
+      for (int d = 0; d < n; d++)
+      {
+        if (pos[d] >= results[d].length)
+          continue;
+        int f = dicts[d].freq(results[d][pos[d]]);
+        if (f > best_freq)
+        {
+          best = d;
+          best_freq = f;
+        }
+      }
+      if (best < 0)
+        return ws;
+      ws.add(dicts[best].word(results[best][pos[best]]));
+      pos[best]++;
+    }
+  }
+
+  /** Add [w] at index [i] in [suggestions] unless it's already present or
+      [suggestions] is full. Returns the next index. */
+  int add_suggestion(String w, int i)
+  {
+    if (i >= MAX_COUNT)
+      return i;
+    for (int j = 0; j < i; j++)
+      if (suggestions[j].equals(w))
+        return i;
+    suggestions[i] = w;
+    return i + 1;
   }
 
   static void capitalize_results(String[] s, int count)
