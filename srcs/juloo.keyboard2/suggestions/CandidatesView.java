@@ -1,10 +1,12 @@
 package juloo.keyboard2.suggestions;
 
 import android.content.Context;
+import android.content.Intent;
 import android.os.Build.VERSION;
 import android.text.InputType;
 import android.util.AttributeSet;
 import android.util.TypedValue;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
@@ -17,6 +19,7 @@ import juloo.keyboard2.Config;
 import juloo.keyboard2.KeyValue;
 import juloo.keyboard2.Pointers;
 import juloo.keyboard2.R;
+import juloo.keyboard2.dict.PersonalDictionaryActivity;
 import juloo.keyboard2.dict.SupportedDictionaries;
 
 public class CandidatesView extends LinearLayout
@@ -28,6 +31,18 @@ public class CandidatesView extends LinearLayout
       - Entries at indexes [0] to [2] are word suggestions.
       - Entry at index [3] is the emoji suggestion. */
   String[] _items = new String[NUM_CANDIDATES];
+
+  /** All the suggestions, shown [Suggestions.PAGE_SIZE] at a time. */
+  String[] _all = new String[Suggestions.MAX_COUNT];
+  int _all_count = 0;
+  /** Page currently shown. */
+  int _page = 0;
+  /** Shows the page number when there's more than one page. Tapping it
+      turns the page. */
+  TextView _page_view;
+  /** Where the current touch started, to recognize swipes. */
+  float _touch_x;
+  float _touch_y;
 
   /** Text views showing the candidates in [_items]. Text views visibility is
       set to [GONE] when there are less than [NUM_CANDIDATES] suggestions. */
@@ -41,6 +56,15 @@ public class CandidatesView extends LinearLayout
   boolean should_show_dictionary_switch = false;
 
   TextView _lang_name_view;
+
+  /** Button to add the current word to the personal dictionary. */
+  TextView _add_word_btn;
+  /** Word currently being typed, pre-filled when [_add_word_btn] is tapped. */
+  String _current_word = null;
+  /** Set when backspace undoes an autocorrect: the word the user typed and the
+      correction that was inserted. Takes priority over [_current_word]. */
+  String _pending_word = null;
+  String _pending_replacement = null;
 
   public CandidatesView(Context context, AttributeSet attrs)
   {
@@ -57,17 +81,89 @@ public class CandidatesView extends LinearLayout
     setup_item_view(3, R.id.candidates_emoji);
     setup_dictionary_switch_button();
     _lang_name_view = (TextView)findViewById(R.id.candidates_lang_name);
+    setup_add_word_button();
+    _page_view = (TextView)findViewById(R.id.candidates_page);
+    _page_view.setOnClickListener(new View.OnClickListener()
+        {
+          @Override
+          public void onClick(View _v) { turn_page(1); }
+        });
+  }
+
+  /** Called with the word being typed, or [null] when no word is typed. */
+  public void set_current_word(String word)
+  {
+    _current_word = word;
+  }
+
+  /** Called when backspace undoes an autocorrect. Highlights the add-word
+      button and remembers the words to pre-fill. */
+  public void on_autocorrect_undone(String original, String corrected)
+  {
+    _pending_word = original;
+    _pending_replacement = corrected;
+    set_add_word_highlight(true);
+  }
+
+  void set_add_word_highlight(boolean highlighted)
+  {
+    TypedValue tv = new TypedValue();
+    getContext().getTheme().resolveAttribute(
+        highlighted ? R.attr.colorLabelActivated : R.attr.colorLabel, tv, true);
+    _add_word_btn.setTextColor(tv.data);
+  }
+
+  void setup_add_word_button()
+  {
+    _add_word_btn = (TextView)findViewById(R.id.candidates_add_word);
+    _add_word_btn.setOnClickListener(new View.OnClickListener()
+        {
+          @Override
+          public void onClick(View _v)
+          {
+            Intent i = new Intent(getContext(), PersonalDictionaryActivity.class);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            String word = (_pending_word != null) ? _pending_word : _current_word;
+            if (word != null && !word.isEmpty())
+              i.putExtra(PersonalDictionaryActivity.EXTRA_WORD, word);
+            if (_pending_replacement != null)
+              i.putExtra(PersonalDictionaryActivity.EXTRA_REPLACEMENT, _pending_replacement);
+            _pending_word = null;
+            _pending_replacement = null;
+            set_add_word_highlight(false);
+            getContext().startActivity(i);
+          }
+        });
   }
 
   public void set_candidates(Suggestions s)
   {
-    int s_count = s.count;
+    _all_count = s.count;
     for (int i = 0; i < Suggestions.MAX_COUNT; i++)
-      _items[i] = (i < s_count) ? s.suggestions[i] : null;
+      _all[i] = (i < s.count) ? s.suggestions[i] : null;
+    _page = 0;
     _items[3] = s.emoji_suggestion;
     // Hide the status message when showing candidates.
-    if (s_count != 0 && _status_no_dict != null)
+    if (s.count != 0 && _status_no_dict != null)
       _status_no_dict.setVisibility(View.GONE);
+    show_page();
+    int dict_vis =
+      (should_show_dictionary_switch && s.count == 0) ? View.VISIBLE : View.GONE;
+    _dictionary_switch_button.setVisibility(dict_vis);
+    _lang_name_view.setVisibility(dict_vis);
+  }
+
+  int page_count()
+  {
+    return (_all_count + Suggestions.PAGE_SIZE - 1) / Suggestions.PAGE_SIZE;
+  }
+
+  /** Show the suggestions of page [_page]. */
+  void show_page()
+  {
+    int first = _page * Suggestions.PAGE_SIZE;
+    for (int i = 0; i < Suggestions.PAGE_SIZE; i++)
+      _items[i] = (first + i < _all_count) ? _all[first + i] : null;
     for (int i = 0; i < _item_views.length; i++)
     {
       TextView v = _item_views[i];
@@ -81,14 +177,75 @@ public class CandidatesView extends LinearLayout
         v.setVisibility(View.GONE);
       }
     }
-    int dict_vis =
-      (should_show_dictionary_switch && s.count == 0) ? View.VISIBLE : View.GONE;
-    _dictionary_switch_button.setVisibility(dict_vis);
-    _lang_name_view.setVisibility(dict_vis);
+    int pages = page_count();
+    if (pages > 1)
+    {
+      _page_view.setText((_page + 1) + "/" + pages);
+      _page_view.setVisibility(View.VISIBLE);
+    }
+    else
+      _page_view.setVisibility(View.GONE);
+  }
+
+  /** Go to the next ([delta] = 1) or previous ([delta] = -1) page, wrapping
+      around. */
+  void turn_page(int delta)
+  {
+    int pages = page_count();
+    if (pages <= 1)
+      return;
+    _page = (_page + delta + pages) % pages;
+    show_page();
+  }
+
+  /** Swiping horizontally on the bar turns the page. The swipe is taken from
+      the suggestion it started on so it doesn't count as a tap. */
+  @Override
+  public boolean onInterceptTouchEvent(MotionEvent ev)
+  {
+    switch (ev.getActionMasked())
+    {
+      case MotionEvent.ACTION_DOWN:
+        _touch_x = ev.getX();
+        _touch_y = ev.getY();
+        return false;
+      case MotionEvent.ACTION_MOVE:
+        float dx = ev.getX() - _touch_x, dy = ev.getY() - _touch_y;
+        return page_count() > 1 && Math.abs(dx) > swipe_threshold()
+          && Math.abs(dx) > Math.abs(dy);
+      default:
+        return false;
+    }
+  }
+
+  @Override
+  public boolean onTouchEvent(MotionEvent ev)
+  {
+    switch (ev.getActionMasked())
+    {
+      case MotionEvent.ACTION_DOWN:
+        _touch_x = ev.getX();
+        _touch_y = ev.getY();
+        return true;
+      case MotionEvent.ACTION_UP:
+        float dx = ev.getX() - _touch_x;
+        if (Math.abs(dx) > swipe_threshold())
+          turn_page(dx < 0 ? 1 : -1);
+        return true;
+      default:
+        return true;
+    }
+  }
+
+  float swipe_threshold()
+  {
+    return 24 * getResources().getDisplayMetrics().density;
   }
 
   void clear_candidates()
   {
+    _all_count = 0;
+    _page_view.setVisibility(View.GONE);
     for (int i = 0; i < _item_views.length; i++)
     {
       _items[i] = null;
