@@ -8,6 +8,7 @@ import android.util.TypedValue;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 import juloo.cdict.Cdict;
 import juloo.keyboard2.dict.Dictionaries;
 import juloo.keyboard2.prefs.CustomExtraKeysPreference;
@@ -342,7 +343,7 @@ public final class Config
 
   /** Config migrations. */
 
-  private static int CONFIG_VERSION = 4;
+  private static int CONFIG_VERSION = 5;
 
   public static void migrate(SharedPreferences prefs)
   {
@@ -383,9 +384,29 @@ public final class Config
             prefs.getBoolean("switch_input_immediate", false) ? "prev" : "picker");
         // Fallthrough
       case 4:
+        migrate_extra_keys(prefs, e);
+        // Fallthrough
+      case 5:
       default: break;
     }
     e.apply();
+  }
+
+  /** The [extra_key_<name>] options are merged into the new ExtraKeys option.
+      Only the keys that the user changed are kept, the other keys keep using
+      their default value. */
+  private static void migrate_extra_keys(SharedPreferences prefs,
+      SharedPreferences.Editor e)
+  {
+    Map<String, Boolean> sel = new TreeMap<String, Boolean>();
+    for (String key_name : ExtraKeysPreference.extra_keys)
+    {
+      String key = "extra_key_" + key_name;
+      if (prefs.contains(key))
+        sel.put(key_name, prefs.getBoolean(key, false));
+      e.remove(key);
+    }
+    ExtraKeysPreference.save_to_preferences(e, sel);
   }
 
   private static LayoutsPreference.Layout migrate_layout(String name)
