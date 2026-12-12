@@ -29,6 +29,7 @@ import juloo.cdict.Cdict;
 import juloo.keyboard2.dict.Dictionaries;
 import juloo.keyboard2.dict.DictionariesActivity;
 import juloo.keyboard2.dict.DictionarySwitcher;
+import juloo.keyboard2.dict.PersonalDictionary;
 import juloo.keyboard2.prefs.LayoutsPreference;
 import juloo.keyboard2.suggestions.CandidatesView;
 import juloo.keyboard2.suggestions.Suggestions;
@@ -130,6 +131,7 @@ public class Keyboard2 extends InputMethodService
   public void onCreate()
   {
     super.onCreate();
+    Logs.init(this);
     SharedPreferences prefs = DirectBootAwarePreferences.get_shared_preferences(this);
     _handler = new Handler(getMainLooper());
     _foldStateTracker = new FoldStateTracker(this);
@@ -137,6 +139,7 @@ public class Keyboard2 extends InputMethodService
     Config.initGlobalConfig(prefs, getResources(),
         _foldStateTracker.isUnfolded(), _dictionaries);
     _config = Config.globalConfig();
+    _config.personal_dictionary = PersonalDictionary.instance(this);
     Receiver recvr = this.new Receiver();
     _suggestions = new Suggestions(recvr, _config);
     _keyeventhandler = new KeyEventHandler(_config, recvr, _suggestions);
@@ -153,6 +156,8 @@ public class Keyboard2 extends InputMethodService
   @Override
   public void onDestroy() {
     super.onDestroy();
+    Logs.stop_watchdog();
+    Logs.persist("Keyboard service destroyed");
 
     _foldStateTracker.close();
   }
@@ -195,6 +200,8 @@ public class Keyboard2 extends InputMethodService
       dict_name = (_config.device_locales.default_ != null) ?
         _config.device_locales.default_.dictionary : null;
     _dictionaries.set_current_dictionary(_config, dict_name);
+    if (_suggestions != null && _currentSpecialLayout == null)
+      _suggestions.set_layout(current_layout_unmodified());
   }
 
   /** Remember and apply the dictionary chosen by the user for the current
@@ -269,6 +276,7 @@ public class Keyboard2 extends InputMethodService
     _keyeventhandler.started();
     setInputView(_keyboard_container_view);
     Logs.debug_startup_input_view(info, _config);
+    Logs.start_watchdog();
   }
 
   @Override
@@ -374,6 +382,7 @@ public class Keyboard2 extends InputMethodService
   {
     super.onFinishInputView(finishingInput);
     _keyboard_layout_view.reset();
+    Logs.stop_watchdog();
   }
 
   @Override
@@ -551,6 +560,16 @@ public class Keyboard2 extends InputMethodService
     public void set_suggestions(Suggestions suggestions)
     {
       _candidates_view.set_candidates(suggestions);
+    }
+
+    public void set_current_word(String word)
+    {
+      _candidates_view.set_current_word(word);
+    }
+
+    public void on_autocorrect_undone(String original, String corrected)
+    {
+      _candidates_view.on_autocorrect_undone(original, corrected);
     }
 
     public String provide_stateful_key_symbol(KeyValue.Stateful q)
