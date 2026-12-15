@@ -13,6 +13,12 @@
       <meta-data android:name="android.view.im" android:resource="@xml/method"/>
     </service>
 
+    <service android:name="juloo.keyboard2.ShowKeyboardTileService" android:label="@string/tile_show_keyboard" android:icon="@drawable/ic_keyboard" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE" android:exported="true" android:directBootAware="true">
+      <intent-filter>
+        <action android:name="android.service.quicksettings.action.QS_TILE"/>
+      </intent-filter>
+    </service>
+
     <activity android:name="juloo.keyboard2.SettingsActivity" android:icon="@mipmap/ic_launcher" android:theme="@style/settingsTheme" android:exported="true" android:directBootAware="true">
       <intent-filter>
         <action android:name="android.intent.action.MAIN"/>
