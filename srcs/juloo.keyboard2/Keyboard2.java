@@ -56,6 +56,11 @@ public class Keyboard2 extends InputMethodService
 
   private FoldStateTracker _foldStateTracker;
 
+  /** The running keyboard. [null] if it's not the current input method. */
+  private static Keyboard2 _instance = null;
+  /** Whether to show the keyboard as soon as a window gets the focus. */
+  private boolean _show_on_next_input = false;
+
   /** Layout currently visible before it has been modified. */
   KeyboardData current_layout_unmodified()
   {
@@ -148,12 +153,14 @@ public class Keyboard2 extends InputMethodService
     create_keyboard_view();
     ClipboardHistoryService.on_startup(this, _keyeventhandler);
     _foldStateTracker.setChangedCallback(() -> { refresh_config(); });
+    _instance = this;
   }
 
   @Override
   public void onDestroy() {
     super.onDestroy();
 
+    _instance = null;
     _foldStateTracker.close();
   }
 
@@ -257,6 +264,48 @@ public class Keyboard2 extends InputMethodService
       }
     }
     return null;
+  }
+
+  static boolean is_running()
+  {
+    return _instance != null;
+  }
+
+  /** Show the keyboard when the window below the current one gets the focus
+      back. Showing it right now would have no effect as the system hides the
+      keyboard when the focus changes. */
+  static void show_on_next_input()
+  {
+    final Keyboard2 k = _instance;
+    if (k == null)
+      return;
+    k._show_on_next_input = true;
+    // Some windows never start input, like the lock screen. Do not show the
+    // keyboard later in an unrelated window.
+    k._handler.postDelayed(() -> { k._show_on_next_input = false; }, 2000);
+  }
+
+  /** Show the keyboard even if no text box is focused. */
+  void show_self()
+  {
+    // No app has been connected to the keyboard yet.
+    if (getCurrentInputEditorInfo() == null)
+      return;
+    if (VERSION.SDK_INT < 28)
+      get_imm().showSoftInputFromInputMethod(getConnectionToken(), 0);
+    else
+      requestShowSelf(0);
+  }
+
+  @Override
+  public void onStartInput(EditorInfo info, boolean restarting)
+  {
+    super.onStartInput(info, restarting);
+    if (_show_on_next_input)
+    {
+      _show_on_next_input = false;
+      show_self();
+    }
   }
 
   @Override
