@@ -19,21 +19,21 @@ def preferences():
           Custom("juloo.keyboard2.prefs.ExtraKeysPreference"),
         ]),
       ]),
-      Enum("number_row", [
+      One_of("number_row", [
         ("no_number_row", "pref_show_number_row_no_number_row"),
         ("no_symbols", "pref_show_number_row_no_symbols"),
         ("symbols", "pref_show_number_row_symbols"),
       ], title="pref_number_row_title"),
-      Enum("show_numpad", [
+      One_of("show_numpad", [
         ("never", "pref_show_numpad_never"),
         ("landscape", "pref_show_numpad_landscape"),
         ("always", "pref_show_numpad_always"),
       ], title="pref_show_numpad_title"),
-      Enum("numpad_layout", [
+      One_of("numpad_layout", [
         ("high_first", "pref_numpad_layout_e_high_first"),
         ("low_first", "pref_numpad_layout_e_low_first"),
       ], title="pref_numpad_layout"),
-      Enum("split_layout", [
+      One_of("split_layout", [
         ("wide", "pref_split_layout_wide"),
         ("landscape", "pref_split_layout_landscape"),
         ("never", "pref_split_layout_never"),
@@ -52,7 +52,7 @@ def preferences():
     ]),
 
     Category("pref_category_typing", [
-      Enum("swipe_dist", [
+      One_of("swipe_dist", [
         ("5", "pref_swipe_dist_e_very_short"),
         ("7.5", "pref_swipe_dist_e_short"),
         ("15", "pref_swipe_dist_e_default"),
@@ -61,13 +61,13 @@ def preferences():
       ], default="15", type_=TYPE.float_of_string,
          title="pref_swipe_dist_title",
          summary="@string/pref_swipe_dist_summary"),
-      Enum("circle_sensitivity", [
+      One_of("circle_sensitivity", [
         ("2", "pref_circle_sensitivity_e_high"),
         ("3", "pref_circle_sensitivity_e_medium"),
         ("4", "pref_circle_sensitivity_e_low"),
         ("12", "pref_circle_sensitivity_e_disabled"),
       ], type_=TYPE.int_of_string, title="pref_circle_sensitivity_title"),
-      Enum("slider_sensitivity", [
+      One_of("slider_sensitivity", [
         ("60", "pref_slider_sensitivity_slow"),
         ("30", "pref_slider_sensitivity_medium"),
         ("15", "pref_slider_sensitivity_fast"),
@@ -81,7 +81,7 @@ def preferences():
           dependency="keyrepeat_enabled"),
       Bool("lock_double_tap", False, title="pref_lock_double_tap_title",
            summary="@string/pref_lock_double_tap_summary"),
-      Enum("physical_keyboard_behavior", [
+      One_of("physical_keyboard_behavior", [
         ("hide", "pref_physical_keyboard_behavior_hide"),
         ("show", "pref_physical_keyboard_behavior_show"),
       ], title="pref_physical_keyboard_behavior"),
@@ -90,7 +90,7 @@ def preferences():
     Category("pref_category_behavior", [
       Bool("autocapitalisation", True, title="pref_autocapitalisation_title",
            summary="@string/pref_autocapitalisation_summary"),
-      Enum("change_method_key_replacement", [
+      One_of("change_method_key_replacement", [
         ("picker", "pref_change_method_key_replacement_e_picker"),
         ("prev", "pref_change_method_key_replacement_e_prev"),
         ("next", "pref_change_method_key_replacement_e_next"),
@@ -99,7 +99,7 @@ def preferences():
       Int("vibrate_duration", 20, 0, 100,
           title="pref_vibrate_duration_title", summary="%sms",
           dependency="vibrate_custom"),
-      Enum("number_entry_layout", [
+      One_of("number_entry_layout", [
         ("pin", "pref_number_entry_layout_pin"),
         ("number", "pref_number_entry_layout_number"),
         ("normal", "pref_number_entry_layout_normal"),
@@ -107,7 +107,7 @@ def preferences():
     ]),
 
     Category("pref_category_style", [
-      Enum("theme", [
+      One_of("theme", [
         ("system", "pref_theme_e_system"),
         ("dark", "pref_theme_e_dark"),
         ("light", "pref_theme_e_light"),
@@ -183,7 +183,7 @@ def preferences():
     ]),
 
     Category("pref_category_clipboard", [
-      Enum("clipboard_history_duration", [
+      One_of("clipboard_history_duration", [
         ("1", "pref_clipboard_history_duration_1"),
         ("5", "pref_clipboard_history_duration_5"),
         ("30", "pref_clipboard_history_duration_30"),
@@ -199,20 +199,22 @@ def float_value(v): return "%rf" % float(v)
 def string_value(v): return '"%s"' % v
 
 class Type:
-    def __init__(self, typ, getter, java_value, xml_value):
+    def __init__(self, typ, getter, java_value, xml_value, conv_code=None):
         self.typ = typ
         self.getter = getter
         self.java_value = java_value
         self.xml_value = xml_value
+        self.conv_code = conv_code
 
     def java_load(self, key, default):
         return 'prefs.%s("%s", %s)' % (
                 self.getter, key, self.java_value(default))
 
 class ConvType(Type):
-    def __init__(self, type_, stored, conv):
+    def __init__(self, type_, stored, conv, conv_code):
         super().__init__(
-                type_.typ, stored.getter, type_.java_value, stored.xml_value)
+                type_.typ, stored.getter, type_.java_value, stored.xml_value,
+                conv_code=conv_code)
         self.stored = stored
         self.conv = conv
 
@@ -221,13 +223,51 @@ class ConvType(Type):
                 self.conv, self.stored.java_load(key, default),
                 self.java_value(default))
 
+def enum_type(name, values):
+    name = name.capitalize()
+    def value(c): return "%s.%s" % (name, c.capitalize())
+    type_ = Type(name, "", value, str)
+    constrs = [ ( k, k.capitalize() ) for k, _ in values ]
+    return ConvType(type_, TYPE.string, "%s.of_string" % name, """
+  static enum %(name)s
+  {
+    %(constrs)s;
+
+    static %(name)s of_string(String s, %(name)s def)
+    {
+      switch (s)
+      {
+        %(cases)s
+        default: return def;
+      }
+    }
+  }""" % {
+      "name": name,
+      "constrs": ",\n    ".join(( c for _, c in constrs )),
+      "cases": "\n        ".join((
+          "case \"%s\": return %s;" % (s, c) for s, c in constrs
+          ))
+      })
+
 class TYPE:
     boolean = Type("boolean", "getBoolean", bool_value, bool_value)
     int = Type("int", "getInt", int_value, str)
     float = Type("float", "getFloat", float_value, str)
     string = Type("String", "getString", string_value, str)
-    int_of_string = ConvType(int, string, "int_of_string")
-    float_of_string = ConvType(float, string, "float_of_string")
+
+    int_of_string = ConvType(int, string, "int_of_string", """
+  static int int_of_string(String s, int def)
+  {
+    try { return Integer.parseInt(s); }
+    catch (Exception _e) { return def; }
+  }""")
+
+    float_of_string = ConvType(float, string, "float_of_string", """
+  static float float_of_string(String s, float def)
+  {
+    try { return Float.parseFloat(s); }
+    catch (Exception _e) { return def; }
+  }""")
 
 class BasePref:
     def __init__(self, pref_class, attrs={}, title=None, summary=None,
@@ -283,7 +323,7 @@ class Float(ValuePref):
                 "juloo.keyboard2.prefs.SlideBarPreference", key, default,
                 TYPE.float, attrs=attrs, **kw)
 
-class Enum(ValuePref):
+class One_of(ValuePref):
     """Generate a value in ConfigPrefs.java and arrays in prefs_values.xml."""
 
     def __init__(self, key, values, default=None, type_=TYPE.string,
@@ -309,6 +349,12 @@ class Enum(ValuePref):
             arr = ET.SubElement(parent, "string-array", attrib={ "name": name })
             for it in items:
                 ET.SubElement(arr, "item").text = it
+
+class Enum(One_of):
+    """Like One_of but also generate a Java enum."""
+
+    def __init__(self, key, values, **kw):
+        super().__init__(key, values, type_=enum_type(key, values), **kw)
 
 class Custom(BasePref): pass
 
@@ -365,11 +411,14 @@ def gen_arrays_xml():
 def gen_config_prefs_java():
     fields = []
     loads = []
+    types = set()
     for o in java_bindings():
         type_ = o["type"]
         fields.append("public %s %s;" % (type_.typ, o["key"]))
         loads.append("%s = %s;" % (
                 o["key"], type_.java_load(o["key"], o["default"])))
+        types.add(type_)
+    convs = [ t.conv_code for t in sorted(types, key=lambda t: t.typ) if t.conv_code is not None ]
     return """package juloo.keyboard2;
 
 import android.content.SharedPreferences;
@@ -383,23 +432,13 @@ public class ConfigPrefs
   {
     %(loads)s
   }
-
-  static int int_of_string(String s, int def)
-  {
-    try { return Integer.parseInt(s); }
-    catch (Exception _e) { return def; }
-  }
-
-  static float float_of_string(String s, float def)
-  {
-    try { return Float.parseFloat(s); }
-    catch (Exception _e) { return def; }
-  }
+%(convs)s
 }
 """ % {
         "warning": GENERATED_WARNING,
         "fields": "\n  ".join(fields),
-        "loads": "\n    ".join(loads)
+        "loads": "\n    ".join(loads),
+        "convs": "\n".join(convs)
         }
 
 def write_text(path, contents):

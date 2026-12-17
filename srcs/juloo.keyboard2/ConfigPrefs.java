@@ -98,15 +98,15 @@ public class ConfigPrefs
     clipboard_history_duration = int_of_string(prefs.getString("clipboard_history_duration", "5"), 5);
   }
 
-  static int int_of_string(String s, int def)
-  {
-    try { return Integer.parseInt(s); }
-    catch (Exception _e) { return def; }
-  }
-
   static float float_of_string(String s, float def)
   {
     try { return Float.parseFloat(s); }
+    catch (Exception _e) { return def; }
+  }
+
+  static int int_of_string(String s, int def)
+  {
+    try { return Integer.parseInt(s); }
     catch (Exception _e) { return def; }
   }
 }
