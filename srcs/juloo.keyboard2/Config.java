@@ -305,19 +305,17 @@ public final class Config extends ConfigPrefs
 
   public static void migrate(SharedPreferences prefs)
   {
-    int saved_version = prefs.getInt("version", 0);
-    Logs.debug_config_migration(saved_version, CONFIG_VERSION);
+    int saved_version = prefs.getInt("version", CONFIG_VERSION);
     if (saved_version == CONFIG_VERSION)
       return;
+    Logs.debug_config_migration(saved_version, CONFIG_VERSION);
     SharedPreferences.Editor e = prefs.edit();
     e.putInt("version", CONFIG_VERSION);
-    // Migrations might run on an empty [prefs] for new installs, in this case
-    // they set the default values of complex options.
     switch (saved_version)
     {
       case 0:
         // Primary, secondary and custom layout options are merged into the new
-        // Layouts option. This also sets the default value.
+        // Layouts option.
         List<LayoutsPreference.Layout> l = new ArrayList<LayoutsPreference.Layout>();
         l.add(migrate_layout(prefs.getString("layout", "system")));
         String snd_layout = prefs.getString("second_layout", "none");
