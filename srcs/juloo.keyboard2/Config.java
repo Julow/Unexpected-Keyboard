@@ -39,8 +39,6 @@ public final class Config extends ConfigPrefs
   /** [null] represent the [system] layout. */
   public List<KeyboardData> layouts;
   public boolean show_numpad = false;
-  // From the 'numpad_layout' option, also apply to the numeric pane.
-  public boolean inverse_numpad = false;
   public float swipe_dist_px;
   public float slide_step_px;
   public float margin_bottom;
@@ -113,19 +111,16 @@ public final class Config extends ConfigPrefs
     orientation_landscape = res.getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
     foldable_unfolded = foldableUnfolded;
 
-    float characterSizeScale = 1.f;
-    show_numpad = super.show_numpad.equals("always");
-    if (orientation_landscape)
+    switch (super.show_numpad)
     {
-      if (super.show_numpad.equals("landscape"))
-        show_numpad = true;
-      characterSizeScale = 1.25f;
+      case Always: show_numpad = true; break;
+      case Landscape: show_numpad = orientation_landscape; break;
+      case Never: show_numpad = false; break;
     }
     int keyboardHeightPercent = (int)oriented(
         keyboard_height, keyboard_height_landscape,
         keyboard_height_unfolded, keyboard_height_landscape_unfolded);
     layouts = LayoutsPreference.load_from_preferences(res, _prefs);
-    inverse_numpad = numpad_layout.equals("low_first");
     // The baseline for the swipe distance correspond to approximately the
     // width of a key in portrait mode, as most layouts have 10 columns.
     // Multipled by the DPI ratio because most swipes are made in the diagonals.
@@ -157,6 +152,7 @@ public final class Config extends ConfigPrefs
     horizontal_margin = dip_to_px(dm, oriented(
           horizontal_margin_portrait, horizontal_margin_landscape,
           horizontal_margin_portrait_unfolded, horizontal_margin_landscape_unfolded));
+    float characterSizeScale = orientation_landscape ? 1.25f : 1.f;
     characterSize = character_size * characterSizeScale;
     theme = getThemeId(res, super.theme);
     change_method_key_replacement = get_change_method_key_replacement();
@@ -170,7 +166,12 @@ public final class Config extends ConfigPrefs
     current_layout_wide = _prefs.getInt("current_layout_landscape", 0);
     float screen_width_dp = dm.widthPixels / dm.density;
     wide_screen = screen_width_dp >= WIDE_DEVICE_THRESHOLD;
-    split_layout = get_split_layout();
+    switch (super.split_layout)
+    {
+      case Wide: split_layout = wide_screen; break;
+      case Landscape: split_layout = orientation_landscape; break;
+      case Never: split_layout = false; break;
+    }
   }
 
   public int get_current_layout()
@@ -254,16 +255,6 @@ public final class Config extends ConfigPrefs
       case "next": return KeyValue.CHANGE_METHOD_NEXT;
       default:
       case "picker": return KeyValue.CHANGE_METHOD;
-    }
-  }
-
-  boolean get_split_layout()
-  {
-    switch (super.split_layout)
-    {
-      case "wide": return wide_screen;
-      case "landscape": return orientation_landscape;
-      default: return false;
     }
   }
 

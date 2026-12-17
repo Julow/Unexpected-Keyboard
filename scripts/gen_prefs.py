@@ -24,16 +24,16 @@ def preferences():
         ("no_symbols", "pref_show_number_row_no_symbols"),
         ("symbols", "pref_show_number_row_symbols"),
       ], title="pref_number_row_title"),
-      One_of("show_numpad", [
+      Enum("show_numpad", [
         ("never", "pref_show_numpad_never"),
         ("landscape", "pref_show_numpad_landscape"),
         ("always", "pref_show_numpad_always"),
       ], title="pref_show_numpad_title"),
-      One_of("numpad_layout", [
+      Enum("numpad_layout", [
         ("high_first", "pref_numpad_layout_e_high_first"),
         ("low_first", "pref_numpad_layout_e_low_first"),
       ], title="pref_numpad_layout"),
-      One_of("split_layout", [
+      Enum("split_layout", [
         ("wide", "pref_split_layout_wide"),
         ("landscape", "pref_split_layout_landscape"),
         ("never", "pref_split_layout_never"),

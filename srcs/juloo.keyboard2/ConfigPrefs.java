@@ -6,9 +6,9 @@ import android.content.SharedPreferences;
 public class ConfigPrefs
 {
   public Number_row number_row;
-  public String show_numpad;
-  public String numpad_layout;
-  public String split_layout;
+  public Show_numpad show_numpad;
+  public Numpad_layout numpad_layout;
+  public Split_layout split_layout;
   public boolean suggestions;
   public boolean space_bar_auto_complete;
   public boolean suggestions_add_space;
@@ -53,9 +53,9 @@ public class ConfigPrefs
   protected void load(SharedPreferences prefs)
   {
     number_row = Number_row.of_string(prefs.getString("number_row", "no_number_row"), Number_row.No_number_row);
-    show_numpad = prefs.getString("show_numpad", "never");
-    numpad_layout = prefs.getString("numpad_layout", "high_first");
-    split_layout = prefs.getString("split_layout", "wide");
+    show_numpad = Show_numpad.of_string(prefs.getString("show_numpad", "never"), Show_numpad.Never);
+    numpad_layout = Numpad_layout.of_string(prefs.getString("numpad_layout", "high_first"), Numpad_layout.High_first);
+    split_layout = Split_layout.of_string(prefs.getString("split_layout", "wide"), Split_layout.Wide);
     suggestions = prefs.getBoolean("suggestions", true);
     space_bar_auto_complete = prefs.getBoolean("space_bar_auto_complete", false);
     suggestions_add_space = prefs.getBoolean("suggestions_add_space", true);
@@ -111,6 +111,58 @@ public class ConfigPrefs
         case "no_number_row": return No_number_row;
         case "no_symbols": return No_symbols;
         case "symbols": return Symbols;
+        default: return def;
+      }
+    }
+  }
+
+  static enum Numpad_layout
+  {
+    High_first,
+    Low_first;
+
+    static Numpad_layout of_string(String s, Numpad_layout def)
+    {
+      switch (s)
+      {
+        case "high_first": return High_first;
+        case "low_first": return Low_first;
+        default: return def;
+      }
+    }
+  }
+
+  static enum Show_numpad
+  {
+    Never,
+    Landscape,
+    Always;
+
+    static Show_numpad of_string(String s, Show_numpad def)
+    {
+      switch (s)
+      {
+        case "never": return Never;
+        case "landscape": return Landscape;
+        case "always": return Always;
+        default: return def;
+      }
+    }
+  }
+
+  static enum Split_layout
+  {
+    Wide,
+    Landscape,
+    Never;
+
+    static Split_layout of_string(String s, Split_layout def)
+    {
+      switch (s)
+      {
+        case "wide": return Wide;
+        case "landscape": return Landscape;
+        case "never": return Never;
         default: return def;
       }
     }

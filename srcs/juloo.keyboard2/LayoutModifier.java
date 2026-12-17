@@ -110,7 +110,7 @@ public final class LayoutModifier
           case Char:
             char prev_c = key.getChar();
             char c = prev_c;
-            if (globalConfig.inverse_numpad)
+            if (globalConfig.numpad_layout.equals(Config.Numpad_layout.Low_first))
               c = inverse_numpad_char(c);
             if (map_digit != -1)
             {
