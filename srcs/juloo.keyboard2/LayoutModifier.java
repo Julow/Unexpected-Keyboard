@@ -172,7 +172,12 @@ public final class LayoutModifier
         switch (orig.getEvent())
         {
           case CHANGE_METHOD_PICKER:
-            return globalConfig.change_method_key_replacement;
+            switch (globalConfig.change_method_key_replacement)
+            {
+              case Prev: return KeyValue.CHANGE_METHOD_PREV;
+              case Next: return KeyValue.CHANGE_METHOD_NEXT;
+              case Picker: return KeyValue.CHANGE_METHOD;
+            }
           case ACTION:
             return ec.action_key_replacement;
           case SWITCH_FORWARD:

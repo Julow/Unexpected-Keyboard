@@ -55,9 +55,6 @@ public final class Config extends ConfigPrefs
   public int keyActivatedOpacity; // 0 - 255
   public float characterSize; // Ratio
   public int theme; // Values are R.style.*
-  public KeyValue change_method_key_replacement;
-  public NumberLayout selected_number_layout;
-  public boolean physical_keyboard_hide;
   public boolean clipboard_history_enabled;
 
   // Dynamically set
@@ -155,11 +152,8 @@ public final class Config extends ConfigPrefs
     float characterSizeScale = orientation_landscape ? 1.25f : 1.f;
     characterSize = character_size * characterSizeScale;
     theme = getThemeId(res, super.theme);
-    change_method_key_replacement = get_change_method_key_replacement();
     extra_keys_param = ExtraKeysPreference.get_extra_keys(_prefs);
     extra_keys_custom = CustomExtraKeysPreference.get(_prefs);
-    selected_number_layout = NumberLayout.of_string(number_entry_layout);
-    physical_keyboard_hide = physical_keyboard_behavior.equals("hide");
     // Set by the keyboard itself, these have no UI and no entry in [ConfigPrefs].
     clipboard_history_enabled = _prefs.getBoolean("clipboard_history_enabled", false);
     current_layout_narrow = _prefs.getInt("current_layout_portrait", 0);
@@ -244,17 +238,6 @@ public final class Config extends ConfigPrefs
         if ((night_mode & Configuration.UI_MODE_NIGHT_NO) != 0)
           return R.style.Light;
         return R.style.Dark;
-    }
-  }
-
-  private KeyValue get_change_method_key_replacement()
-  {
-    switch (super.change_method_key_replacement)
-    {
-      case "prev": return KeyValue.CHANGE_METHOD_PREV;
-      case "next": return KeyValue.CHANGE_METHOD_NEXT;
-      default:
-      case "picker": return KeyValue.CHANGE_METHOD;
     }
   }
 

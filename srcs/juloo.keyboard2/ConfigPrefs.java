@@ -19,12 +19,12 @@ public class ConfigPrefs
   public boolean keyrepeat_enabled;
   public int longpress_interval;
   public boolean lock_double_tap;
-  public String physical_keyboard_behavior;
+  public Physical_keyboard_behavior physical_keyboard_behavior;
   public boolean autocapitalisation;
-  public String change_method_key_replacement;
+  public Change_method_key_replacement change_method_key_replacement;
   public boolean vibrate_custom;
   public int vibrate_duration;
-  public String number_entry_layout;
+  public Number_entry_layout number_entry_layout;
   public String theme;
   public int label_brightness;
   public int keyboard_opacity;
@@ -66,12 +66,12 @@ public class ConfigPrefs
     keyrepeat_enabled = prefs.getBoolean("keyrepeat_enabled", true);
     longpress_interval = prefs.getInt("longpress_interval", 65);
     lock_double_tap = prefs.getBoolean("lock_double_tap", false);
-    physical_keyboard_behavior = prefs.getString("physical_keyboard_behavior", "hide");
+    physical_keyboard_behavior = Physical_keyboard_behavior.of_string(prefs.getString("physical_keyboard_behavior", "hide"), Physical_keyboard_behavior.Hide);
     autocapitalisation = prefs.getBoolean("autocapitalisation", true);
-    change_method_key_replacement = prefs.getString("change_method_key_replacement", "prev");
+    change_method_key_replacement = Change_method_key_replacement.of_string(prefs.getString("change_method_key_replacement", "prev"), Change_method_key_replacement.Prev);
     vibrate_custom = prefs.getBoolean("vibrate_custom", false);
     vibrate_duration = prefs.getInt("vibrate_duration", 20);
-    number_entry_layout = prefs.getString("number_entry_layout", "pin");
+    number_entry_layout = Number_entry_layout.of_string(prefs.getString("number_entry_layout", "pin"), Number_entry_layout.Pin);
     theme = prefs.getString("theme", "system");
     label_brightness = prefs.getInt("label_brightness", 100);
     keyboard_opacity = prefs.getInt("keyboard_opacity", 100);
@@ -96,6 +96,42 @@ public class ConfigPrefs
     custom_border_radius = prefs.getInt("custom_border_radius", 0);
     custom_border_line_width = prefs.getFloat("custom_border_line_width", 0.0f);
     clipboard_history_duration = int_of_string(prefs.getString("clipboard_history_duration", "5"), 5);
+  }
+
+  static enum Change_method_key_replacement
+  {
+    Picker,
+    Prev,
+    Next;
+
+    static Change_method_key_replacement of_string(String s, Change_method_key_replacement def)
+    {
+      switch (s)
+      {
+        case "picker": return Picker;
+        case "prev": return Prev;
+        case "next": return Next;
+        default: return def;
+      }
+    }
+  }
+
+  static enum Number_entry_layout
+  {
+    Pin,
+    Number,
+    Normal;
+
+    static Number_entry_layout of_string(String s, Number_entry_layout def)
+    {
+      switch (s)
+      {
+        case "pin": return Pin;
+        case "number": return Number;
+        case "normal": return Normal;
+        default: return def;
+      }
+    }
   }
 
   static enum Number_row
@@ -127,6 +163,22 @@ public class ConfigPrefs
       {
         case "high_first": return High_first;
         case "low_first": return Low_first;
+        default: return def;
+      }
+    }
+  }
+
+  static enum Physical_keyboard_behavior
+  {
+    Hide,
+    Show;
+
+    static Physical_keyboard_behavior of_string(String s, Physical_keyboard_behavior def)
+    {
+      switch (s)
+      {
+        case "hide": return Hide;
+        case "show": return Show;
         default: return def;
       }
     }

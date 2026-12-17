@@ -247,12 +247,12 @@ public class Keyboard2 extends InputMethodService
   {
     if (_config.editor_config.numeric_layout)
     {
-      switch (_config.selected_number_layout)
+      switch (_config.number_entry_layout)
       {
-        case PIN:
+        case Pin:
           return loadPinentry(_config.orientation_landscape ?
               R.xml.pin_landscape : R.xml.pin);
-        case NUMBER:
+        case Number:
           return loadNumericLayout();
       }
     }
@@ -398,7 +398,8 @@ public class Keyboard2 extends InputMethodService
       return true;
     if (getResources().getConfiguration().hardKeyboardHidden
         == Configuration.HARDKEYBOARDHIDDEN_NO
-        && _config.physical_keyboard_hide)
+        && _config.physical_keyboard_behavior.equals(
+          ConfigPrefs.Physical_keyboard_behavior.Hide))
     {
       Logs.debug("Physical keyboard is present");
       return false;

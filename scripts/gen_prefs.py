@@ -81,7 +81,7 @@ def preferences():
           dependency="keyrepeat_enabled"),
       Bool("lock_double_tap", False, title="pref_lock_double_tap_title",
            summary="@string/pref_lock_double_tap_summary"),
-      One_of("physical_keyboard_behavior", [
+      Enum("physical_keyboard_behavior", [
         ("hide", "pref_physical_keyboard_behavior_hide"),
         ("show", "pref_physical_keyboard_behavior_show"),
       ], title="pref_physical_keyboard_behavior"),
@@ -90,7 +90,7 @@ def preferences():
     Category("pref_category_behavior", [
       Bool("autocapitalisation", True, title="pref_autocapitalisation_title",
            summary="@string/pref_autocapitalisation_summary"),
-      One_of("change_method_key_replacement", [
+      Enum("change_method_key_replacement", [
         ("picker", "pref_change_method_key_replacement_e_picker"),
         ("prev", "pref_change_method_key_replacement_e_prev"),
         ("next", "pref_change_method_key_replacement_e_next"),
@@ -99,7 +99,7 @@ def preferences():
       Int("vibrate_duration", 20, 0, 100,
           title="pref_vibrate_duration_title", summary="%sms",
           dependency="vibrate_custom"),
-      One_of("number_entry_layout", [
+      Enum("number_entry_layout", [
         ("pin", "pref_number_entry_layout_pin"),
         ("number", "pref_number_entry_layout_number"),
         ("normal", "pref_number_entry_layout_normal"),
