@@ -1,34 +1,22 @@
 package juloo.keyboard2.prefs;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.preference.Preference;
-import android.preference.PreferenceGroup;
 import android.util.AttributeSet;
 import android.view.View;
 import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.List;
 import juloo.keyboard2.*;
-import org.json.JSONArray;
-import org.json.JSONException;
 
 /** A list of preferences where the users can add items to the end and modify
-    and remove items. Backed by a string list. Implement user selection in
-    [select()]. */
-public abstract class ListGroupPreference<E> extends PreferenceGroup
+    and remove items. Implement user selection in [select()]. */
+public abstract class ListGroupPreference<E> extends JsonListPreference<E>
 {
-  boolean _attached = false;
-  List<E> _values;
   /** The "add" button currently displayed. */
   AddButton _add_button = null;
 
   public ListGroupPreference(Context context, AttributeSet attrs)
   {
     super(context, attrs);
-    setOrderingAsAdded(true);
-    setLayoutResource(R.layout.pref_listgroup_group);
-    _values = new ArrayList<E>();
   }
 
   /** Overrideable */
@@ -58,76 +46,7 @@ public abstract class ListGroupPreference<E> extends PreferenceGroup
       item is being added. */
   abstract void select(SelectionCallback<E> callback, E old_value);
 
-  /** A separate class is used as the same serializer must be used in the
-      static context. See [Serializer] below. */
-  abstract Serializer<E> get_serializer();
-
-  /** Load/save utils */
-
-  /** Read a value saved by preference from a [SharedPreferences] object.
-      [serializer] must be the same that is returned by [get_serializer()].
-      Returns [null] on error. */
-  static <E> List<E> load_from_preferences(String key,
-      SharedPreferences prefs, List<E> def, Serializer<E> serializer)
-  {
-    String s = prefs.getString(key, null);
-    return (s != null) ? load_from_string(s, serializer) : def;
-  }
-
-  /** Save items into the preferences. Does not call [prefs.commit()]. */
-  static <E> void save_to_preferences(String key, SharedPreferences.Editor prefs, List<E> items, Serializer<E> serializer)
-  {
-    prefs.putString(key, save_to_string(items, serializer));
-  }
-
-  /** Decode a list of string previously encoded with [save_to_string]. Returns
-      [null] on error. */
-  static <E> List<E> load_from_string(String inp, Serializer<E> serializer)
-  {
-    try
-    {
-      List<E> l = new ArrayList<E>();
-      JSONArray arr = new JSONArray(inp);
-      for (int i = 0; i < arr.length(); i++)
-        l.add(serializer.load_item(arr.get(i)));
-      return l;
-    }
-    catch (JSONException e)
-    {
-      Logs.exn("load_from_string", e);
-      return null;
-    }
-  }
-
-  /** Encode a list of string so it can be passed to
-      [Preference.persistString()]. Decode with [load_from_string]. */
-  static <E> String save_to_string(List<E> items, Serializer<E> serializer)
-  {
-    List<Object> serialized_items = new ArrayList<Object>();
-    for (E it : items)
-    {
-      try
-      {
-        serialized_items.add(serializer.save_item(it));
-      }
-      catch (JSONException e)
-      {
-        Logs.exn("save_to_string", e);
-      }
-    }
-    return (new JSONArray(serialized_items)).toString();
-  }
-
   /** Protected API */
-
-  /** Set the values. If [persist] is [true], persist into the store. */
-  void set_values(List<E> vs, boolean persist)
-  {
-    _values = vs;
-    reattach();
-    if (persist)
-      persistString(save_to_string(vs, get_serializer()));
-  }
 
   void add_item(E v)
   {
@@ -150,32 +69,8 @@ public abstract class ListGroupPreference<E> extends PreferenceGroup
   /** Internal */
 
   @Override
-  protected void onSetInitialValue(boolean restoreValue, Object defaultValue)
+  void build_items()
   {
-    String input = (restoreValue) ? getPersistedString(null) : (String)defaultValue;
-    if (input != null)
-    {
-      List<E> values = load_from_string(input, get_serializer());
-      if (values != null)
-        set_values(values, false);
-    }
-  }
-
-  @Override
-  protected void onAttachedToActivity()
-  {
-    super.onAttachedToActivity();
-    if (_attached)
-      return;
-    _attached = true;
-    reattach();
-  }
-
-  void reattach()
-  {
-    if (!_attached)
-      return;
-    removeAll();
     int i = 0;
     for (E v : _values)
     {
@@ -267,23 +162,5 @@ public abstract class ListGroupPreference<E> extends PreferenceGroup
     /** If this method returns [true], [null] might be passed to [select] to
         remove the item. */
     public boolean allow_remove();
-  }
-
-  /** Methods for serializing and deserializing abstract items.
-      [StringSerializer] is an implementation. */
-  public interface Serializer<E>
-  {
-    /** [obj] is an object returned by [save_item()]. */
-    E load_item(Object obj) throws JSONException;
-
-    /** Serialize an item into JSON. Might return an object that can be inserted
-        in a [JSONArray]. */
-    Object save_item(E v) throws JSONException;
-  }
-
-  public static class StringSerializer implements Serializer<String>
-  {
-    public String load_item(Object obj) { return (String)obj; }
-    public Object save_item(String v) { return v; }
   }
 }
