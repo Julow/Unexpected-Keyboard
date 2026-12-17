@@ -19,7 +19,7 @@ def preferences():
           Custom("juloo.keyboard2.prefs.ExtraKeysPreference"),
         ]),
       ]),
-      One_of("number_row", [
+      Enum("number_row", [
         ("no_number_row", "pref_show_number_row_no_number_row"),
         ("no_symbols", "pref_show_number_row_no_symbols"),
         ("symbols", "pref_show_number_row_symbols"),

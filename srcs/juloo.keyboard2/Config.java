@@ -41,8 +41,6 @@ public final class Config extends ConfigPrefs
   public boolean show_numpad = false;
   // From the 'numpad_layout' option, also apply to the numeric pane.
   public boolean inverse_numpad = false;
-  public boolean add_number_row;
-  public boolean number_row_symbols;
   public float swipe_dist_px;
   public float slide_step_px;
   public float margin_bottom;
@@ -128,8 +126,6 @@ public final class Config extends ConfigPrefs
         keyboard_height_unfolded, keyboard_height_landscape_unfolded);
     layouts = LayoutsPreference.load_from_preferences(res, _prefs);
     inverse_numpad = numpad_layout.equals("low_first");
-    add_number_row = !number_row.equals("no_number_row");
-    number_row_symbols = number_row.equals("symbols");
     // The baseline for the swipe distance correspond to approximately the
     // width of a key in portrait mode, as most layouts have 10 columns.
     // Multipled by the DPI ratio because most swipes are made in the diagonals.
