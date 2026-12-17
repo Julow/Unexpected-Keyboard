@@ -414,7 +414,7 @@ public final class Pointers implements Handler.Callback
   {
     int what = (uniqueTimeoutWhat++);
     ptr.timeoutWhat = what;
-    _longpress_handler.sendEmptyMessageDelayed(what, _config.longPressTimeout);
+    _longpress_handler.sendEmptyMessageDelayed(what, _config.longpress_timeout);
   }
 
   private void stopLongPress(Pointer ptr)
@@ -457,7 +457,7 @@ public final class Pointers implements Handler.Callback
     {
       _handler.onPointerHold(kv, ptr.modifiers, VibratorCompat.Mode.NONE);
       _longpress_handler.sendEmptyMessageDelayed(ptr.timeoutWhat,
-          _config.longPressInterval);
+          _config.longpress_interval);
     }
   }
 
@@ -486,7 +486,7 @@ public final class Pointers implements Handler.Callback
         flags |= FLAG_P_CLEAR_LATCHED | FLAG_P_CANT_LOCK;
       flags |= FLAG_P_LATCHABLE;
     }
-    if (_config.double_tap_lock_shift &&
+    if (_config.lock_double_tap &&
         kv.hasFlagsAny(KeyValue.FLAG_DOUBLE_TAP_LOCK))
       flags |= FLAG_P_DOUBLE_TAP_LOCK;
     return flags;
