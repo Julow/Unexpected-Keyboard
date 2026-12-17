@@ -1,8 +1,11 @@
 package juloo.keyboard2.dict;
 
 import android.content.res.Resources;
+import android.text.TextUtils;
 import android.util.Base64;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import juloo.keyboard2.R;
 
 /** Access arrays in [dictionaries.xml]. */
@@ -46,8 +49,18 @@ public class SupportedDictionaries
   public String display_name(int i) { return names[i]; }
   public int size(int i) { return get_sizes()[i]; }
 
+  /** Also works for groups of dictionaries, see
+      [Dictionaries.group_of_names]. */
   public String get_display_name(String dict_name)
   {
+    List<String> group = Dictionaries.names_of_group(dict_name);
+    if (group.size() > 1)
+    {
+      List<String> display_names = new ArrayList<String>();
+      for (String n : group)
+        display_names.add(get_display_name(n));
+      return TextUtils.join(" + ", display_names);
+    }
     int i = find(dict_name);
     return (i >= 0) ? names[i] : dict_name;
   }
