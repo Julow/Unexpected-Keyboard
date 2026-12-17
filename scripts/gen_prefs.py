@@ -7,6 +7,192 @@
 import xml.etree.ElementTree as ET
 from itertools import chain
 
+def preferences():
+  return [
+    Category("pref_category_layout", [
+      Custom("juloo.keyboard2.prefs.LayoutsPreference"),
+      Screen("pref_extra_keys_title", [
+        Category("pref_extra_keys_custom", [
+          Custom("juloo.keyboard2.prefs.CustomExtraKeysPreference"),
+        ]),
+        Category("pref_extra_keys_internal", [
+          Custom("juloo.keyboard2.prefs.ExtraKeysPreference"),
+        ]),
+      ]),
+      Enum("number_row", [
+        ("no_number_row", "pref_show_number_row_no_number_row"),
+        ("no_symbols", "pref_show_number_row_no_symbols"),
+        ("symbols", "pref_show_number_row_symbols"),
+      ], title="pref_number_row_title"),
+      Enum("show_numpad", [
+        ("never", "pref_show_numpad_never"),
+        ("landscape", "pref_show_numpad_landscape"),
+        ("always", "pref_show_numpad_always"),
+      ], title="pref_show_numpad_title"),
+      Enum("numpad_layout", [
+        ("high_first", "pref_numpad_layout_e_high_first"),
+        ("low_first", "pref_numpad_layout_e_low_first"),
+      ], title="pref_numpad_layout"),
+      Enum("split_layout", [
+        ("wide", "pref_split_layout_wide"),
+        ("landscape", "pref_split_layout_landscape"),
+        ("never", "pref_split_layout_never"),
+      ], title="pref_split_layout"),
+    ]),
+
+    Category("pref_category_suggestions", [
+      Bool("suggestions", True, title="pref_suggestions_title",
+           summary="@string/pref_suggestions_summary"),
+      Bool("space_bar_auto_complete", False,
+           title="pref_space_bar_auto_complete_title",
+           summary="@string/pref_space_bar_auto_complete_summary"),
+      Bool("suggestions_add_space", True,
+           title="pref_suggestions_add_space_title",
+           summary="@string/pref_suggestions_add_space_summary"),
+    ]),
+
+    Category("pref_category_typing", [
+      Enum("swipe_dist", [
+        ("5", "pref_swipe_dist_e_very_short"),
+        ("7.5", "pref_swipe_dist_e_short"),
+        ("15", "pref_swipe_dist_e_default"),
+        ("25", "pref_swipe_dist_e_far"),
+        ("35", "pref_swipe_dist_e_very_far"),
+      ], default="15", type_=TYPE.float_of_string,
+         title="pref_swipe_dist_title",
+         summary="@string/pref_swipe_dist_summary"),
+      Enum("circle_sensitivity", [
+        ("2", "pref_circle_sensitivity_e_high"),
+        ("3", "pref_circle_sensitivity_e_medium"),
+        ("4", "pref_circle_sensitivity_e_low"),
+        ("12", "pref_circle_sensitivity_e_disabled"),
+      ], type_=TYPE.int_of_string, title="pref_circle_sensitivity_title"),
+      Enum("slider_sensitivity", [
+        ("60", "pref_slider_sensitivity_slow"),
+        ("30", "pref_slider_sensitivity_medium"),
+        ("15", "pref_slider_sensitivity_fast"),
+      ], default="30", type_=TYPE.float_of_string,
+         title="pref_slider_sensitivity_title"),
+      Int("longpress_timeout", 600, 50, 2000,
+          title="pref_long_timeout_title", summary="%sms"),
+      Bool("keyrepeat_enabled", True, title="pref_keyrepeat_enabled"),
+      Int("longpress_interval", 65, 5, 100,
+          title="pref_long_interval_title", summary="%sms",
+          dependency="keyrepeat_enabled"),
+      Bool("lock_double_tap", False, title="pref_lock_double_tap_title",
+           summary="@string/pref_lock_double_tap_summary"),
+      Enum("physical_keyboard_behavior", [
+        ("hide", "pref_physical_keyboard_behavior_hide"),
+        ("show", "pref_physical_keyboard_behavior_show"),
+      ], title="pref_physical_keyboard_behavior"),
+    ]),
+
+    Category("pref_category_behavior", [
+      Bool("autocapitalisation", True, title="pref_autocapitalisation_title",
+           summary="@string/pref_autocapitalisation_summary"),
+      Enum("change_method_key_replacement", [
+        ("picker", "pref_change_method_key_replacement_e_picker"),
+        ("prev", "pref_change_method_key_replacement_e_prev"),
+        ("next", "pref_change_method_key_replacement_e_next"),
+      ], default="prev", title="pref_change_method_key_replacement_title"),
+      Bool("vibrate_custom", False, title="pref_vibrate_custom"),
+      Int("vibrate_duration", 20, 0, 100,
+          title="pref_vibrate_duration_title", summary="%sms",
+          dependency="vibrate_custom"),
+      Enum("number_entry_layout", [
+        ("pin", "pref_number_entry_layout_pin"),
+        ("number", "pref_number_entry_layout_number"),
+        ("normal", "pref_number_entry_layout_normal"),
+      ], title="pref_number_entry_title"),
+    ]),
+
+    Category("pref_category_style", [
+      Enum("theme", [
+        ("system", "pref_theme_e_system"),
+        ("dark", "pref_theme_e_dark"),
+        ("light", "pref_theme_e_light"),
+        ("black", "pref_theme_e_black"),
+        ("altblack", "pref_theme_e_altblack"),
+        ("white", "pref_theme_e_white"),
+        ("epaper", "pref_theme_e_epaper"),
+        ("desert", "pref_theme_e_desert"),
+        ("jungle", "pref_theme_e_jungle"),
+        ("monet", "pref_theme_e_monet"),
+        ("monetlight", "pref_theme_e_monetlight"),
+        ("monetdark", "pref_theme_e_monetdark"),
+        ("rosepine", "pref_theme_e_rosepine"),
+        ("everforestlight", "pref_theme_e_everforestlight"),
+        ("cobalt", "pref_theme_e_cobalt"),
+        ("pine", "pref_theme_e_pine"),
+        ("epaperblack", "pref_theme_e_epaperblack"),
+        ("dracula", "pref_theme_e_dracula"),
+        ("gradientpurplepink", "pref_theme_e_gradientpurplepink"),
+      ], title="pref_theme"),
+      Int("label_brightness", 100, 50, 100,
+          title="pref_label_brightness", summary="%s%%"),
+      Int("keyboard_opacity", 100, 0, 100,
+          title="pref_keyboard_opacity", summary="%s%%"),
+      Int("key_opacity", 100, 0, 100,
+          title="pref_key_opacity", summary="%s%%"),
+      Int("key_activated_opacity", 100, 0, 100,
+          title="pref_key_activated_opacity", summary="%s%%"),
+      Screen("pref_margin_bottom_title", [
+        Int("margin_bottom_portrait", 7, 0, 250,
+            title="pref_portrait", summary="%sdp"),
+        Int("margin_bottom_landscape", 3, 0, 120,
+            title="pref_landscape", summary="%sdp"),
+        Int("margin_bottom_portrait_unfolded", 7, 0, 250,
+            title="pref_portrait_unfolded", summary="%sdp"),
+        Int("margin_bottom_landscape_unfolded", 3, 0, 250,
+            title="pref_landscape_unfolded", summary="%sdp"),
+      ]),
+      Screen("pref_keyboard_height_title", [
+        Int("keyboard_height", 35, 10, 100,
+            title="pref_portrait", summary="%s%%"),
+        Int("keyboard_height_landscape", 50, 20, 65,
+            title="pref_landscape", summary="%s%%"),
+        Int("keyboard_height_unfolded", 35, 10, 50,
+            title="pref_portrait_unfolded", summary="%s%%"),
+        Int("keyboard_height_landscape_unfolded", 50, 20, 65,
+            title="pref_landscape_unfolded", summary="%s%%"),
+      ]),
+      Screen("pref_horizontal_margin_title", [
+        Int("horizontal_margin_portrait", 3, 0, 30,
+            title="pref_portrait", summary="%sdp"),
+        Int("horizontal_margin_landscape", 28, 0, 200,
+            title="pref_landscape", summary="%sdp"),
+        Int("horizontal_margin_portrait_unfolded", 3, 0, 30,
+            title="pref_portrait_unfolded", summary="%sdp"),
+        Int("horizontal_margin_landscape_unfolded", 28, 0, 200,
+            title="pref_landscape_unfolded", summary="%sdp"),
+      ]),
+      Float("character_size", 1.15, 0.75, 1.5,
+            title="pref_character_size_title",
+            summary="@string/pref_character_size_summary"),
+      Float("key_vertical_margin", 1.5, 0, 5,
+            title="pref_key_vertical_space", summary="%s%%"),
+      Float("key_horizontal_margin", 2, 0, 5,
+            title="pref_key_horizontal_space", summary="%s%%"),
+      Bool("border_config", False, title="pref_border_config_title"),
+      Int("custom_border_radius", 0, 0, 100,
+          title="pref_corners_radius_title", summary="%s%%",
+          dependency="border_config"),
+      Float("custom_border_line_width", 0, 0, 5,
+            title="pref_border_width_title", summary="%sdp",
+            dependency="border_config"),
+    ]),
+
+    Category("pref_category_clipboard", [
+      Enum("clipboard_history_duration", [
+        ("1", "pref_clipboard_history_duration_1"),
+        ("5", "pref_clipboard_history_duration_5"),
+        ("30", "pref_clipboard_history_duration_30"),
+        ("-1", "pref_clipboard_history_duration_stop"),
+      ], default="5", type_=TYPE.int_of_string,
+         title="pref_clipboard_history_duration"),
+    ]),
+  ]
+
 def bool_value(v): return "true" if v else "false"
 def int_value(v): return str(int(v))
 def float_value(v): return "%rf" % float(v)
@@ -153,202 +339,17 @@ class Screen(Group):
     def __init__(self, title, children):
         super().__init__("PreferenceScreen", title, children)
 
-PREFERENCES = [
-  Category("pref_category_layout", [
-    Custom("juloo.keyboard2.prefs.LayoutsPreference"),
-    Screen("pref_extra_keys_title", [
-      Category("pref_extra_keys_custom", [
-        Custom("juloo.keyboard2.prefs.CustomExtraKeysPreference"),
-      ]),
-      Category("pref_extra_keys_internal", [
-        Custom("juloo.keyboard2.prefs.ExtraKeysPreference"),
-      ]),
-    ]),
-    Enum("number_row", [
-      ("no_number_row", "pref_show_number_row_no_number_row"),
-      ("no_symbols", "pref_show_number_row_no_symbols"),
-      ("symbols", "pref_show_number_row_symbols"),
-    ], title="pref_number_row_title"),
-    Enum("show_numpad", [
-      ("never", "pref_show_numpad_never"),
-      ("landscape", "pref_show_numpad_landscape"),
-      ("always", "pref_show_numpad_always"),
-    ], title="pref_show_numpad_title"),
-    Enum("numpad_layout", [
-      ("high_first", "pref_numpad_layout_e_high_first"),
-      ("low_first", "pref_numpad_layout_e_low_first"),
-    ], title="pref_numpad_layout"),
-    Enum("split_layout", [
-      ("wide", "pref_split_layout_wide"),
-      ("landscape", "pref_split_layout_landscape"),
-      ("never", "pref_split_layout_never"),
-    ], title="pref_split_layout"),
-  ]),
-
-  Category("pref_category_suggestions", [
-    Bool("suggestions", True, title="pref_suggestions_title",
-         summary="@string/pref_suggestions_summary"),
-    Bool("space_bar_auto_complete", False,
-         title="pref_space_bar_auto_complete_title",
-         summary="@string/pref_space_bar_auto_complete_summary"),
-    Bool("suggestions_add_space", True,
-         title="pref_suggestions_add_space_title",
-         summary="@string/pref_suggestions_add_space_summary"),
-  ]),
-
-  Category("pref_category_typing", [
-    Enum("swipe_dist", [
-      ("5", "pref_swipe_dist_e_very_short"),
-      ("7.5", "pref_swipe_dist_e_short"),
-      ("15", "pref_swipe_dist_e_default"),
-      ("25", "pref_swipe_dist_e_far"),
-      ("35", "pref_swipe_dist_e_very_far"),
-    ], default="15", type_=TYPE.float_of_string,
-       title="pref_swipe_dist_title",
-       summary="@string/pref_swipe_dist_summary"),
-    Enum("circle_sensitivity", [
-      ("2", "pref_circle_sensitivity_e_high"),
-      ("3", "pref_circle_sensitivity_e_medium"),
-      ("4", "pref_circle_sensitivity_e_low"),
-      ("12", "pref_circle_sensitivity_e_disabled"),
-    ], type_=TYPE.int_of_string, title="pref_circle_sensitivity_title"),
-    Enum("slider_sensitivity", [
-      ("60", "pref_slider_sensitivity_slow"),
-      ("30", "pref_slider_sensitivity_medium"),
-      ("15", "pref_slider_sensitivity_fast"),
-    ], default="30", type_=TYPE.float_of_string,
-       title="pref_slider_sensitivity_title"),
-    Int("longpress_timeout", 600, 50, 2000,
-        title="pref_long_timeout_title", summary="%sms"),
-    Bool("keyrepeat_enabled", True, title="pref_keyrepeat_enabled"),
-    Int("longpress_interval", 65, 5, 100,
-        title="pref_long_interval_title", summary="%sms",
-        dependency="keyrepeat_enabled"),
-    Bool("lock_double_tap", False, title="pref_lock_double_tap_title",
-         summary="@string/pref_lock_double_tap_summary"),
-    Enum("physical_keyboard_behavior", [
-      ("hide", "pref_physical_keyboard_behavior_hide"),
-      ("show", "pref_physical_keyboard_behavior_show"),
-    ], title="pref_physical_keyboard_behavior"),
-  ]),
-
-  Category("pref_category_behavior", [
-    Bool("autocapitalisation", True, title="pref_autocapitalisation_title",
-         summary="@string/pref_autocapitalisation_summary"),
-    Enum("change_method_key_replacement", [
-      ("picker", "pref_change_method_key_replacement_e_picker"),
-      ("prev", "pref_change_method_key_replacement_e_prev"),
-      ("next", "pref_change_method_key_replacement_e_next"),
-    ], default="prev", title="pref_change_method_key_replacement_title"),
-    Bool("vibrate_custom", False, title="pref_vibrate_custom"),
-    Int("vibrate_duration", 20, 0, 100,
-        title="pref_vibrate_duration_title", summary="%sms",
-        dependency="vibrate_custom"),
-    Enum("number_entry_layout", [
-      ("pin", "pref_number_entry_layout_pin"),
-      ("number", "pref_number_entry_layout_number"),
-      ("normal", "pref_number_entry_layout_normal"),
-    ], title="pref_number_entry_title"),
-  ]),
-
-  Category("pref_category_style", [
-    Enum("theme", [
-      ("system", "pref_theme_e_system"),
-      ("dark", "pref_theme_e_dark"),
-      ("light", "pref_theme_e_light"),
-      ("black", "pref_theme_e_black"),
-      ("altblack", "pref_theme_e_altblack"),
-      ("white", "pref_theme_e_white"),
-      ("epaper", "pref_theme_e_epaper"),
-      ("desert", "pref_theme_e_desert"),
-      ("jungle", "pref_theme_e_jungle"),
-      ("monet", "pref_theme_e_monet"),
-      ("monetlight", "pref_theme_e_monetlight"),
-      ("monetdark", "pref_theme_e_monetdark"),
-      ("rosepine", "pref_theme_e_rosepine"),
-      ("everforestlight", "pref_theme_e_everforestlight"),
-      ("cobalt", "pref_theme_e_cobalt"),
-      ("pine", "pref_theme_e_pine"),
-      ("epaperblack", "pref_theme_e_epaperblack"),
-      ("dracula", "pref_theme_e_dracula"),
-      ("gradientpurplepink", "pref_theme_e_gradientpurplepink"),
-    ], title="pref_theme"),
-    Int("label_brightness", 100, 50, 100,
-        title="pref_label_brightness", summary="%s%%"),
-    Int("keyboard_opacity", 100, 0, 100,
-        title="pref_keyboard_opacity", summary="%s%%"),
-    Int("key_opacity", 100, 0, 100,
-        title="pref_key_opacity", summary="%s%%"),
-    Int("key_activated_opacity", 100, 0, 100,
-        title="pref_key_activated_opacity", summary="%s%%"),
-    Screen("pref_margin_bottom_title", [
-      Int("margin_bottom_portrait", 7, 0, 250,
-          title="pref_portrait", summary="%sdp"),
-      Int("margin_bottom_landscape", 3, 0, 120,
-          title="pref_landscape", summary="%sdp"),
-      Int("margin_bottom_portrait_unfolded", 7, 0, 250,
-          title="pref_portrait_unfolded", summary="%sdp"),
-      Int("margin_bottom_landscape_unfolded", 3, 0, 250,
-          title="pref_landscape_unfolded", summary="%sdp"),
-    ]),
-    Screen("pref_keyboard_height_title", [
-      Int("keyboard_height", 35, 10, 100,
-          title="pref_portrait", summary="%s%%"),
-      Int("keyboard_height_landscape", 50, 20, 65,
-          title="pref_landscape", summary="%s%%"),
-      Int("keyboard_height_unfolded", 35, 10, 50,
-          title="pref_portrait_unfolded", summary="%s%%"),
-      Int("keyboard_height_landscape_unfolded", 50, 20, 65,
-          title="pref_landscape_unfolded", summary="%s%%"),
-    ]),
-    Screen("pref_horizontal_margin_title", [
-      Int("horizontal_margin_portrait", 3, 0, 30,
-          title="pref_portrait", summary="%sdp"),
-      Int("horizontal_margin_landscape", 28, 0, 200,
-          title="pref_landscape", summary="%sdp"),
-      Int("horizontal_margin_portrait_unfolded", 3, 0, 30,
-          title="pref_portrait_unfolded", summary="%sdp"),
-      Int("horizontal_margin_landscape_unfolded", 28, 0, 200,
-          title="pref_landscape_unfolded", summary="%sdp"),
-    ]),
-    Float("character_size", 1.15, 0.75, 1.5,
-          title="pref_character_size_title",
-          summary="@string/pref_character_size_summary"),
-    Float("key_vertical_margin", 1.5, 0, 5,
-          title="pref_key_vertical_space", summary="%s%%"),
-    Float("key_horizontal_margin", 2, 0, 5,
-          title="pref_key_horizontal_space", summary="%s%%"),
-    Bool("border_config", False, title="pref_border_config_title"),
-    Int("custom_border_radius", 0, 0, 100,
-        title="pref_corners_radius_title", summary="%s%%",
-        dependency="border_config"),
-    Float("custom_border_line_width", 0, 0, 5,
-          title="pref_border_width_title", summary="%sdp",
-          dependency="border_config"),
-  ]),
-
-  Category("pref_category_clipboard", [
-    Enum("clipboard_history_duration", [
-      ("1", "pref_clipboard_history_duration_1"),
-      ("5", "pref_clipboard_history_duration_5"),
-      ("30", "pref_clipboard_history_duration_30"),
-      ("-1", "pref_clipboard_history_duration_stop"),
-    ], default="5", type_=TYPE.int_of_string,
-       title="pref_clipboard_history_duration"),
-  ]),
-]
-
 GENERATED_WARNING = "Generated by scripts/gen_prefs.py, do not edit. Run 'gradle test' to update."
 
 def java_bindings():
-    return list(chain.from_iterable( p.java_bindings() for p in PREFERENCES ))
+    return list(chain.from_iterable( p.java_bindings() for p in preferences() ))
 
 # res/xml/settings.xml
 def gen_settings_xml():
     root = ET.Element("PreferenceScreen", attrib={
             "xmlns:android": "http://schemas.android.com/apk/res/android" })
     root.append(ET.Comment(text=" %s " % GENERATED_WARNING))
-    for p in PREFERENCES:
+    for p in preferences():
         p.settings_element(root)
     return root
 
@@ -356,7 +357,7 @@ def gen_settings_xml():
 def gen_arrays_xml():
     root = ET.Element("resources")
     root.append(ET.Comment(text=" %s " % GENERATED_WARNING))
-    for p in PREFERENCES:
+    for p in preferences():
         p.arrays_elements(root)
     return root
 
