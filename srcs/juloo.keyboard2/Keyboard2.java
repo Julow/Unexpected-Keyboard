@@ -209,7 +209,7 @@ public class Keyboard2 extends InputMethodService
   private void refresh_candidates_view()
   {
     boolean should_show =
-      _config.suggestions_enabled
+      _config.suggestions
       && _config.editor_config.should_show_candidates_view
       && !_config.split_layout;
     if (should_show)
