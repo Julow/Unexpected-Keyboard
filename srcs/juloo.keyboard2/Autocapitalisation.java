@@ -1,9 +1,10 @@
 package juloo.keyboard2;
 
 import android.os.Handler;
-import android.text.InputType;
 import android.view.inputmethod.InputConnection;
 import android.view.KeyEvent;
+
+import java.util.Set;
 
 public final class Autocapitalisation
 {
@@ -19,6 +20,8 @@ public final class Autocapitalisation
 
   /** Keep track of the cursor to recognize cursor movements from typing. */
   int _cursor;
+
+  private static Set<Character> additional_end_of_sentence_characters = Set.of('…');
 
   public Autocapitalisation(Handler h, Callback cb)
   {
@@ -133,7 +136,8 @@ public final class Autocapitalisation
     {
       if (_should_update_caps_mode && _ic != null)
       {
-        _should_enable_shift = _enabled && (_ic.getCursorCapsMode(_caps_mode) != 0);
+        _should_enable_shift = _enabled && ((_ic.getCursorCapsMode(_caps_mode) != 0)
+            || ends_sentence_with_additional_characters());
         _should_update_caps_mode = false;
       }
       _callback.update_shift_state(_should_enable_shift, _should_disable_shift);
@@ -177,5 +181,21 @@ public final class Autocapitalisation
       default:
         return false;
     }
+  }
+
+  /** Android's [InputConnection.getCursorCapsMode()] only recognizes simple punctuation as end
+   *  of sentence.
+   */
+  boolean ends_sentence_with_additional_characters()
+  {
+    CharSequence before = _ic.getTextBeforeCursor(20, 0);
+    if (before == null) {
+      return false;
+    }
+    int i = before.length();
+    while (i > 0 && (Character.isWhitespace(before.charAt(i - 1)))) {
+      i--;
+    }
+    return i > 0 && additional_end_of_sentence_characters.contains(before.charAt(i - 1));
   }
 }
