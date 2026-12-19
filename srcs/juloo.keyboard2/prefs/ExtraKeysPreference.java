@@ -5,18 +5,23 @@ import android.content.SharedPreferences;
 import android.content.res.Resources;
 import android.os.Build.VERSION;
 import android.preference.CheckBoxPreference;
-import android.preference.PreferenceCategory;
+import android.preference.Preference;
 import android.util.AttributeSet;
 import android.view.View;
 import android.widget.TextView;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
-import java.util.Set;
+import java.util.TreeMap;
 import juloo.keyboard2.*;
+import org.json.JSONArray;
+import org.json.JSONException;
 
 /** This class implements the "extra keys" preference but also defines the
     possible extra keys. */
-public class ExtraKeysPreference extends PreferenceCategory
+public class ExtraKeysPreference
+  extends JsonListPreference<ExtraKeysPreference.ExtraKey>
 {
   /** Array of the keys that can be selected. */
   public static String[] extra_keys = new String[]
@@ -350,45 +355,97 @@ public class ExtraKeysPreference extends PreferenceCategory
   /** Get the set of enabled extra keys. */
   public static Map<KeyValue, KeyboardData.PreferredPos> get_extra_keys(SharedPreferences prefs)
   {
+    Map<String, Boolean> sel = selection_of_preferences(prefs);
     Map<KeyValue, KeyboardData.PreferredPos> ks =
       new HashMap<KeyValue, KeyboardData.PreferredPos>();
     for (String key_name : extra_keys)
     {
-      if (prefs.getBoolean(pref_key_of_key_name(key_name),
-            default_checked(key_name)))
+      if (is_enabled(sel, key_name))
         ks.put(KeyValue.getKeyByName(key_name), key_preferred_pos(key_name));
     }
     return ks;
   }
 
-  boolean _attached = false; /** Whether it has already been attached. */
+  /** Preference implementation. */
+
+  static final String KEY = "extra_keys";
+
+  /** Whether a key is enabled by the user or is enabled by default. */
+  static boolean is_enabled(Map<String, Boolean> sel, String key_name)
+  {
+    Boolean b = sel.get(key_name);
+    return (b == null) ? default_checked(key_name) : b.booleanValue();
+  }
+
+  static Map<String, Boolean> selection_of_preferences(SharedPreferences prefs)
+  {
+    return map_of_values(load_from_preferences(KEY, prefs, null, SERIALIZER));
+  }
+
+  public static final class ExtraKey
+  {
+    public final String name;
+    public final boolean enabled;
+
+    public ExtraKey(String name_, boolean enabled_)
+    {
+      name = name_;
+      enabled = enabled_;
+    }
+  }
+
+  static Map<String, Boolean> map_of_values(List<ExtraKey> vs)
+  {
+    // TreeMap for reproducible order
+    Map<String, Boolean> sel = new TreeMap<String, Boolean>();
+    if (vs != null)
+      for (ExtraKey v : vs)
+        sel.put(v.name, v.enabled);
+    return sel;
+  }
+
+  static List<ExtraKey> values_of_map(Map<String, Boolean> sel)
+  {
+    List<ExtraKey> vs = new ArrayList<ExtraKey>();
+    for (Map.Entry<String, Boolean> v : sel.entrySet())
+      vs.add(new ExtraKey(v.getKey(), v.getValue()));
+    return vs;
+  }
+
+  /** Does not call [prefs.commit()]. */
+  public static void save_to_preferences(SharedPreferences.Editor prefs,
+      Map<String, Boolean> sel)
+  {
+    save_to_preferences(KEY, prefs, values_of_map(sel), SERIALIZER);
+  }
 
   public ExtraKeysPreference(Context context, AttributeSet attrs)
   {
     super(context, attrs);
-    setOrderingAsAdded(true);
+    setKey(KEY);
   }
 
   @Override
-  protected void onAttachedToActivity()
+  void build_items()
   {
-    if (_attached)
-      return;
-    _attached = true;
+    Map<String, Boolean> sel = map_of_values(_values);
     for (String key_name : extra_keys)
-      addPreference(new ExtraKeyCheckBoxPreference(getContext(), key_name,
-            default_checked(key_name)));
+      addPreference(this.new ExtraKeyCheckBoxPreference(getContext(),
+            key_name, is_enabled(sel, key_name)));
   }
 
-  public static String pref_key_of_key_name(String key_name)
+  void key_toggled(String key_name, boolean enabled)
   {
-    return "extra_key_" + key_name;
+    Map<String, Boolean> sel = map_of_values(_values);
+    sel.put(key_name, enabled);
+    _values = values_of_map(sel);
+    persist_values(); // Don't call set_values to avoid unecessary reattach().
   }
 
-  static class ExtraKeyCheckBoxPreference extends CheckBoxPreference
+  class ExtraKeyCheckBoxPreference extends CheckBoxPreference
   {
-    public ExtraKeyCheckBoxPreference(Context ctx, String key_name,
-        boolean default_checked)
+    public ExtraKeyCheckBoxPreference(Context ctx, final String key_name,
+        boolean checked)
     {
       super(ctx);
       KeyValue kv = KeyValue.getKeyByName(key_name);
@@ -396,11 +453,19 @@ public class ExtraKeysPreference extends PreferenceCategory
       String descr = key_description(ctx.getResources(), key_name);
       if (descr != null)
         title += " (" + descr + ")";
-      setKey(pref_key_of_key_name(key_name));
-      setDefaultValue(default_checked);
+      setPersistent(false);
+      setChecked(checked);
       setTitle(title);
       if (VERSION.SDK_INT >= 26)
         setSingleLineTitle(false);
+      setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener()
+      {
+        public boolean onPreferenceChange(Preference pref, Object new_value)
+        {
+          key_toggled(key_name, (Boolean)new_value);
+          return true;
+        }
+      });
     }
 
     @Override
@@ -411,4 +476,24 @@ public class ExtraKeysPreference extends PreferenceCategory
       title.setTypeface(Theme.getKeyFont(getContext()));
     }
   }
+
+  /** Extra keys are encoded as a JSON array of tuples:
+      [["tab",true],["é",false]]. */
+  static final JsonListPreference.Serializer<ExtraKey> SERIALIZER =
+    new JsonListPreference.Serializer<ExtraKey>()
+    {
+      public ExtraKey load_item(Object obj) throws JSONException
+      {
+        JSONArray i = (JSONArray)obj;
+        return new ExtraKey(i.getString(0), i.getBoolean(1));
+      }
+
+      public Object save_item(ExtraKey v) throws JSONException
+      {
+        return new JSONArray().put(v.name).put(v.enabled);
+      }
+    };
+
+  @Override
+  Serializer<ExtraKey> get_serializer() { return SERIALIZER; }
 }

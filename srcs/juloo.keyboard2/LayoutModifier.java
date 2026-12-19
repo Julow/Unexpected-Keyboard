@@ -44,12 +44,18 @@ public final class LayoutModifier
     {
       added_numpad = modify_numpad(num_pad, kw);
     }
-    else if (globalConfig.add_number_row && !kw.embedded_number_row) // The numpad removes the number row
+    else if (!kw.embedded_number_row) // The numpad removes the number row
     {
-      added_number_row = modify_number_row(globalConfig.number_row_symbols ? number_row_symbols : number_row_no_symbols, kw);
-      if (globalConfig.split_layout)
-        added_number_row = LayoutLandscapeModifier.transform_number_row(added_number_row);
-      remove_keys.addAll(added_number_row.getKeys(0).keySet());
+      switch (globalConfig.number_row)
+      {
+        case No_number_row: break;
+        case No_symbols:
+          added_number_row = add_number_row(number_row_no_symbols, kw, remove_keys);
+          break;
+        case Symbols:
+          added_number_row = add_number_row(number_row_symbols, kw, remove_keys);
+          break;
+      }
     }
     // Add the bottom row before computing the extra keys
     if (kw.bottom_row)
@@ -104,7 +110,7 @@ public final class LayoutModifier
           case Char:
             char prev_c = key.getChar();
             char c = prev_c;
-            if (globalConfig.inverse_numpad)
+            if (globalConfig.numpad_layout.equals(Config.Numpad_layout.Low_first))
               c = inverse_numpad_char(c);
             if (map_digit != -1)
             {
@@ -130,11 +136,15 @@ public final class LayoutModifier
   }
 
   /** Modify the number row according to [main_kw]'s script. */
-  static KeyboardData.Row modify_number_row(KeyboardData.Row row,
-      KeyboardData main_kw)
+  static KeyboardData.Row add_number_row(KeyboardData.Row row,
+      KeyboardData main_kw, Set<KeyValue> remove_keys)
   {
     KeyboardData.MapKeyValues m = numpad_script_map(main_kw.numpad_script);
-    return m == null ? row : row.mapKeys(m);
+    KeyboardData.Row r = (m == null) ? row : row.mapKeys(m);
+    if (globalConfig.split_layout)
+      r = LayoutLandscapeModifier.transform_number_row(r);
+    remove_keys.addAll(r.getKeys(0).keySet());
+    return r;
   }
 
   static KeyboardData.MapKeyValues numpad_script_map(String numpad_script)
@@ -162,7 +172,12 @@ public final class LayoutModifier
         switch (orig.getEvent())
         {
           case CHANGE_METHOD_PICKER:
-            return globalConfig.change_method_key_replacement;
+            switch (globalConfig.change_method_key_replacement)
+            {
+              case Prev: return KeyValue.CHANGE_METHOD_PREV;
+              case Next: return KeyValue.CHANGE_METHOD_NEXT;
+              case Picker: return KeyValue.CHANGE_METHOD;
+            }
           case ACTION:
             return ec.action_key_replacement;
           case SWITCH_FORWARD:

@@ -8,13 +8,14 @@ import android.util.TypedValue;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 import juloo.cdict.Cdict;
 import juloo.keyboard2.dict.Dictionaries;
 import juloo.keyboard2.prefs.CustomExtraKeysPreference;
 import juloo.keyboard2.prefs.ExtraKeysPreference;
 import juloo.keyboard2.prefs.LayoutsPreference;
 
-public final class Config
+public final class Config extends ConfigPrefs
 {
   /**
    * Width of the Android phones is around 300-600dp in portrait, 600-1400dp in landscape,
@@ -38,45 +39,23 @@ public final class Config
   /** [null] represent the [system] layout. */
   public List<KeyboardData> layouts;
   public boolean show_numpad = false;
-  // From the 'numpad_layout' option, also apply to the numeric pane.
-  public boolean inverse_numpad = false;
-  public boolean add_number_row;
-  public boolean number_row_symbols;
   public float swipe_dist_px;
   public float slide_step_px;
-  public boolean suggestions_enabled;
-  public boolean suggestions_add_space;
-  // Let the system handle vibration when false.
-  public boolean vibrate_custom;
-  // Control the vibration if [vibrate_custom] is true.
-  public long vibrate_duration;
-  public long longPressTimeout;
-  public long longPressInterval;
-  public boolean keyrepeat_enabled;
   public float margin_bottom;
   public int keyboard_rows_height_pixels;
   public int screenHeightPixels;
   public float horizontal_margin;
-  public float key_vertical_margin;
-  public float key_horizontal_margin;
+  public float key_vertical_margin_ratio;
+  public float key_horizontal_margin_ratio;
   public int labelBrightness; // 0 - 255
   public int keyboardOpacity; // 0 - 255
   public float customBorderRadius; // 0 - 1
   public float customBorderLineWidth; // dp
   public int keyOpacity; // 0 - 255
   public int keyActivatedOpacity; // 0 - 255
-  public boolean double_tap_lock_shift;
   public float characterSize; // Ratio
   public int theme; // Values are R.style.*
-  public boolean autocapitalisation;
-  public KeyValue change_method_key_replacement;
-  public NumberLayout selected_number_layout;
-  public boolean borderConfig;
-  public int circle_sensitivity;
   public boolean clipboard_history_enabled;
-  public int clipboard_history_duration;
-  public boolean space_bar_auto_complete;
-  public boolean physical_keyboard_hide;
 
   // Dynamically set
   /** Configuration options implied by the connected editor. */
@@ -124,88 +103,69 @@ public final class Config
    */
   public void refresh(Resources res, Boolean foldableUnfolded, Dictionaries dicts)
   {
+    load(_prefs);
     DisplayMetrics dm = res.getDisplayMetrics();
     orientation_landscape = res.getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
     foldable_unfolded = foldableUnfolded;
 
-    float characterSizeScale = 1.f;
-    String show_numpad_s = _prefs.getString("show_numpad", "never");
-    show_numpad = "always".equals(show_numpad_s);
-    int keyboardHeightPercent;
-    if (orientation_landscape)
+    switch (super.show_numpad)
     {
-      if ("landscape".equals(show_numpad_s))
-        show_numpad = true;
-      keyboardHeightPercent = _prefs.getInt(foldable_unfolded ? "keyboard_height_landscape_unfolded" : "keyboard_height_landscape", 50);
-      characterSizeScale = 1.25f;
+      case Always: show_numpad = true; break;
+      case Landscape: show_numpad = orientation_landscape; break;
+      case Never: show_numpad = false; break;
     }
-    else
-    {
-      keyboardHeightPercent = _prefs.getInt(foldable_unfolded ? "keyboard_height_unfolded" : "keyboard_height", 35);
-    }
+    int keyboardHeightPercent = (int)oriented(
+        keyboard_height, keyboard_height_landscape,
+        keyboard_height_unfolded, keyboard_height_landscape_unfolded);
     layouts = LayoutsPreference.load_from_preferences(res, _prefs);
-    inverse_numpad = _prefs.getString("numpad_layout", "default").equals("low_first");
-    String number_row = _prefs.getString("number_row", "no_number_row");
-    add_number_row = !number_row.equals("no_number_row");
-    number_row_symbols = number_row.equals("symbols");
-    suggestions_enabled = _prefs.getBoolean("suggestions", true);
-    suggestions_add_space = _prefs.getBoolean("suggestions_add_space", true);
     // The baseline for the swipe distance correspond to approximately the
     // width of a key in portrait mode, as most layouts have 10 columns.
     // Multipled by the DPI ratio because most swipes are made in the diagonals.
     // The option value uses an unnamed scale where the baseline is around 25.
     float dpi_ratio = Math.max(dm.xdpi, dm.ydpi) / Math.min(dm.xdpi, dm.ydpi);
     float swipe_scaling = Math.min(dm.widthPixels, dm.heightPixels) / 10.f * dpi_ratio;
-    float swipe_dist_value = Float.valueOf(_prefs.getString("swipe_dist", "15"));
-    swipe_dist_px = swipe_dist_value / 25.f * swipe_scaling;
-    float slider_sensitivity = Float.valueOf(_prefs.getString("slider_sensitivity", "30")) / 100.f;
-    slide_step_px = slider_sensitivity * swipe_scaling;
-    vibrate_custom = _prefs.getBoolean("vibrate_custom", false);
-    vibrate_duration = _prefs.getInt("vibrate_duration", 20);
-    longPressTimeout = _prefs.getInt("longpress_timeout", 600);
-    longPressInterval = _prefs.getInt("longpress_interval", 65);
-    keyrepeat_enabled = _prefs.getBoolean("keyrepeat_enabled", true);
-    margin_bottom = get_dip_pref_oriented(dm, "margin_bottom", 7, 3);
-    key_vertical_margin = get_dip_pref(dm, "key_vertical_margin", 1.5f) / 100;
-    key_horizontal_margin = get_dip_pref(dm, "key_horizontal_margin", 2) / 100;
+    swipe_dist_px = swipe_dist / 25.f * swipe_scaling;
+    slide_step_px = slider_sensitivity / 100.f * swipe_scaling;
+    margin_bottom = dip_to_px(dm, oriented(
+          margin_bottom_portrait, margin_bottom_landscape,
+          margin_bottom_portrait_unfolded, margin_bottom_landscape_unfolded));
+    key_vertical_margin_ratio = dip_to_px(dm, key_vertical_margin) / 100;
+    key_horizontal_margin_ratio = dip_to_px(dm, key_horizontal_margin) / 100;
     // Label brightness is used as the alpha channel
-    labelBrightness = _prefs.getInt("label_brightness", 100) * 255 / 100;
+    labelBrightness = label_brightness * 255 / 100;
     // Keyboard opacity
-    keyboardOpacity = _prefs.getInt("keyboard_opacity", 100) * 255 / 100;
-    keyOpacity = _prefs.getInt("key_opacity", 100) * 255 / 100;
-    keyActivatedOpacity = _prefs.getInt("key_activated_opacity", 100) * 255 / 100;
+    keyboardOpacity = keyboard_opacity * 255 / 100;
+    keyOpacity = key_opacity * 255 / 100;
+    keyActivatedOpacity = key_activated_opacity * 255 / 100;
     // keyboard border settings
-    borderConfig = _prefs.getBoolean("border_config", false);
-    customBorderRadius = _prefs.getInt("custom_border_radius", 0) / 100.f;
-    customBorderLineWidth = get_dip_pref(dm, "custom_border_line_width", 0);
+    customBorderRadius = custom_border_radius / 100.f;
+    customBorderLineWidth = dip_to_px(dm, custom_border_line_width);
     screenHeightPixels = dm.heightPixels;
     // Row height is proportional to the screen size.
     // The keyboard is keyboardHeightPercent of the screen height on 16/9
     // screens (or less) and with a 3.95 high layout (in KeyboardData unit)
     float base_height = Math.min(dm.heightPixels, dm.widthPixels * 16.f / 9.f);
     keyboard_rows_height_pixels = (int)(base_height * keyboardHeightPercent / 395);
-    horizontal_margin =
-      get_dip_pref_oriented(dm, "horizontal_margin", 3, 28);
-    double_tap_lock_shift = _prefs.getBoolean("lock_double_tap", false);
-    characterSize =
-      _prefs.getFloat("character_size", 1.15f)
-      * characterSizeScale;
-    theme = getThemeId(res, _prefs.getString("theme", ""));
-    autocapitalisation = _prefs.getBoolean("autocapitalisation", true);
-    change_method_key_replacement = get_change_method_key_replacement(_prefs);
+    horizontal_margin = dip_to_px(dm, oriented(
+          horizontal_margin_portrait, horizontal_margin_landscape,
+          horizontal_margin_portrait_unfolded, horizontal_margin_landscape_unfolded));
+    float characterSizeScale = orientation_landscape ? 1.25f : 1.f;
+    characterSize = character_size * characterSizeScale;
+    theme = getThemeId(res, super.theme);
     extra_keys_param = ExtraKeysPreference.get_extra_keys(_prefs);
     extra_keys_custom = CustomExtraKeysPreference.get(_prefs);
-    selected_number_layout = NumberLayout.of_string(_prefs.getString("number_entry_layout", "pin"));
+    // Set by the keyboard itself, these have no UI and no entry in [ConfigPrefs].
+    clipboard_history_enabled = _prefs.getBoolean("clipboard_history_enabled", false);
     current_layout_narrow = _prefs.getInt("current_layout_portrait", 0);
     current_layout_wide = _prefs.getInt("current_layout_landscape", 0);
-    circle_sensitivity = Integer.valueOf(_prefs.getString("circle_sensitivity", "2"));
-    clipboard_history_enabled = _prefs.getBoolean("clipboard_history_enabled", false);
-    clipboard_history_duration = Integer.parseInt(_prefs.getString("clipboard_history_duration", "5"));
-    space_bar_auto_complete = _prefs.getBoolean("space_bar_auto_complete", false);
-    physical_keyboard_hide = _prefs.getString("physical_keyboard_behavior", "hide").equals("hide");
     float screen_width_dp = dm.widthPixels / dm.density;
     wide_screen = screen_width_dp >= WIDE_DEVICE_THRESHOLD;
-    split_layout = get_split_layout();
+    switch (super.split_layout)
+    {
+      case Wide: split_layout = wide_screen; break;
+      case Landscape: split_layout = orientation_landscape; break;
+      case Never: split_layout = false; break;
+    }
   }
 
   public int get_current_layout()
@@ -233,31 +193,21 @@ public final class Config
     _prefs.edit().putBoolean("clipboard_history_enabled", e).apply();
   }
 
-  private float get_dip_pref(DisplayMetrics dm, String pref_name, float def)
+  private static float dip_to_px(DisplayMetrics dm, float value)
   {
-    float value;
-    try { value = _prefs.getInt(pref_name, -1); }
-    catch (Exception e) { value = _prefs.getFloat(pref_name, -1f); }
-    if (value < 0f)
-      value = def;
-    return (TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value, dm));
+    return TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value, dm);
   }
 
-  /** [get_dip_pref] depending on orientation. */
-  float get_dip_pref_oriented(DisplayMetrics dm, String pref_base_name, float def_port, float def_land)
+  /** Select the value matching the orientation and the fold state. */
+  private float oriented(float port, float land, float port_unfolded,
+      float land_unfolded)
   {
-    final String suffix;
-    if (foldable_unfolded) {
-      suffix = orientation_landscape ? "_landscape_unfolded" : "_portrait_unfolded";
-    } else {
-      suffix = orientation_landscape ? "_landscape" : "_portrait";
-    }
-
-    float def = orientation_landscape ? def_land : def_port;
-    return get_dip_pref(dm, pref_base_name + suffix, def);
+    if (foldable_unfolded)
+      return orientation_landscape ? land_unfolded : port_unfolded;
+    return orientation_landscape ? land : port;
   }
 
-  private int getThemeId(Resources res, String theme_name)
+  private static int getThemeId(Resources res, String theme_name)
   {
     int night_mode = res.getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
     switch (theme_name)
@@ -291,27 +241,6 @@ public final class Config
     }
   }
 
-  private static KeyValue get_change_method_key_replacement(SharedPreferences prefs)
-  {
-    switch (prefs.getString("change_method_key_replacement", "prev"))
-    {
-      case "prev": return KeyValue.CHANGE_METHOD_PREV;
-      case "next": return KeyValue.CHANGE_METHOD_NEXT;
-      default:
-      case "picker": return KeyValue.CHANGE_METHOD;
-    }
-  }
-
-  final boolean get_split_layout()
-  {
-    switch (_prefs.getString("split_layout", "wide"))
-    {
-      case "wide": return wide_screen;
-      case "landscape": return orientation_landscape;
-      default: return false;
-    }
-  }
-
   private static Config _globalConfig = null;
 
   public static void initGlobalConfig(SharedPreferences prefs, Resources res,
@@ -342,23 +271,21 @@ public final class Config
 
   /** Config migrations. */
 
-  private static int CONFIG_VERSION = 4;
+  private static int CONFIG_VERSION = 6;
 
   public static void migrate(SharedPreferences prefs)
   {
-    int saved_version = prefs.getInt("version", 0);
-    Logs.debug_config_migration(saved_version, CONFIG_VERSION);
+    int saved_version = prefs.getInt("version", CONFIG_VERSION);
     if (saved_version == CONFIG_VERSION)
       return;
+    Logs.debug_config_migration(saved_version, CONFIG_VERSION);
     SharedPreferences.Editor e = prefs.edit();
     e.putInt("version", CONFIG_VERSION);
-    // Migrations might run on an empty [prefs] for new installs, in this case
-    // they set the default values of complex options.
     switch (saved_version)
     {
       case 0:
         // Primary, secondary and custom layout options are merged into the new
-        // Layouts option. This also sets the default value.
+        // Layouts option.
         List<LayoutsPreference.Layout> l = new ArrayList<LayoutsPreference.Layout>();
         l.add(migrate_layout(prefs.getString("layout", "system")));
         String snd_layout = prefs.getString("second_layout", "none");
@@ -383,9 +310,63 @@ public final class Config
             prefs.getBoolean("switch_input_immediate", false) ? "prev" : "picker");
         // Fallthrough
       case 4:
+        migrate_extra_keys(prefs, e);
+        // Fallthrough
+      case 5:
+        migrate_to_int(prefs, e, "margin_bottom_portrait");
+        migrate_to_int(prefs, e, "margin_bottom_landscape");
+        migrate_to_int(prefs, e, "margin_bottom_portrait_unfolded");
+        migrate_to_int(prefs, e, "margin_bottom_landscape_unfolded");
+        migrate_to_int(prefs, e, "horizontal_margin_portrait");
+        migrate_to_int(prefs, e, "horizontal_margin_landscape");
+        migrate_to_int(prefs, e, "horizontal_margin_portrait_unfolded");
+        migrate_to_int(prefs, e, "horizontal_margin_landscape_unfolded");
+        migrate_to_float(prefs, e, "key_vertical_margin");
+        migrate_to_float(prefs, e, "key_horizontal_margin");
+        migrate_to_float(prefs, e, "custom_border_line_width");
+        if ("1".equals(prefs.getString("show_numpad", null)))
+          e.putString("show_numpad", "never");
+        // Fallthrough
+      case 6:
       default: break;
     }
     e.apply();
+  }
+
+  /** Migrate preference previously stored as float to int. */
+  private static void migrate_to_int(SharedPreferences prefs,
+      SharedPreferences.Editor e, String key)
+  {
+    if (!prefs.contains(key))
+      return;
+    try { prefs.getInt(key, 0); }
+    catch (Exception _e) { e.putInt(key, (int)prefs.getFloat(key, 0.f)); }
+  }
+
+  private static void migrate_to_float(SharedPreferences prefs,
+      SharedPreferences.Editor e, String key)
+  {
+    if (!prefs.contains(key))
+      return;
+    try { prefs.getFloat(key, 0.f); }
+    catch (Exception _e) { e.putFloat(key, (float)prefs.getInt(key, 0)); }
+  }
+
+  /** The [extra_key_<name>] options are merged into the new ExtraKeys option.
+      Only the keys that the user changed are kept, the other keys keep using
+      their default value. */
+  private static void migrate_extra_keys(SharedPreferences prefs,
+      SharedPreferences.Editor e)
+  {
+    Map<String, Boolean> sel = new TreeMap<String, Boolean>();
+    for (String key_name : ExtraKeysPreference.extra_keys)
+    {
+      String key = "extra_key_" + key_name;
+      if (prefs.contains(key))
+        sel.put(key_name, prefs.getBoolean(key, false));
+      e.remove(key);
+    }
+    ExtraKeysPreference.save_to_preferences(e, sel);
   }
 
   private static LayoutsPreference.Layout migrate_layout(String name)
