@@ -153,8 +153,6 @@
     <string name="pref_clipboard_history_duration_5">En fazla 5 dakika</string>
     <string name="pref_clipboard_history_duration_30">En fazla 30 dakika</string>
     <string name="pref_clipboard_history_duration_stop">Uygulama durana kadar</string>
-    <string name="dictionaries_from_internet">İnternetten bir sözlük yükle</string>
-    <string name="dictionaries_download_success">Sözlük yüklendi</string>
     <string name="dictionaries_download_failed">Yükleme başarısız oldu: Lütfen internet erişimine izin verin</string>
     <string name="candidates_status_click_to_install">%s dilinde bir sözlük indirmek için tıklayın</string>
     <string name="dictionary_switcher_title">Dil değiştir</string>
