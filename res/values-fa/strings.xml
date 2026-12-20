@@ -130,6 +130,4 @@
     <string name="pref_clipboard_history_duration_5">حداکثر ۵ دقیقه</string>
     <string name="pref_clipboard_history_duration_30">حداکثر ۳۰ دقیقه</string>
     <string name="pref_clipboard_history_duration_stop">تا زمان بسته شدن برنامه</string>
-    <string name="dictionaries_from_internet">دانلود دیکشنری از اینترنت</string>
-    <string name="dictionaries_download_success">دیکشنری نصب شد</string>
 </resources>
