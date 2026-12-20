@@ -161,8 +161,6 @@
     <string name="pref_clipboard_history_duration_30">Legfeljebb 30 percig</string>
     <string name="pref_clipboard_history_duration_stop">Az alkalmazás leállásáig</string>
     <string name="pref_dialog_edit_text">Egyéni meghatározás</string>
-    <string name="dictionaries_from_internet">Szótár letöltése az internetről</string>
-    <string name="dictionaries_download_success">A szótár telepítve</string>
     <string name="dictionaries_download_failed">A letöltés sikertelen. Engedélyezd az internet-hozzáférést.</string>
     <string name="candidates_status_click_to_install">Koppints a szótár telepítéséhez (%s)</string>
     <string name="dictionary_switcher_title">Nyelvváltás</string>
