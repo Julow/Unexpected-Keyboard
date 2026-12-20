@@ -158,8 +158,6 @@
     <string name="pref_clipboard_history_duration_30">30 دقيقة كحد أقصى</string>
     <string name="pref_clipboard_history_duration_stop">إلى أن يتوقف التطبيق</string>
     <string name="pref_dialog_edit_text">مخصص</string>
-    <string name="dictionaries_from_internet">تنزيل قاموس من الإنترنت</string>
-    <string name="dictionaries_download_success">قاموس مثبت</string>
     <string name="dictionaries_download_failed">فشل التنزيل: يُرجى السماح بالوصول إلى الإنترنت</string>
     <string name="candidates_status_click_to_install">انقر لتثبيت قاموس لـ %s</string>
     <string name="dictionary_switcher_title">تغيير اللغة</string>
