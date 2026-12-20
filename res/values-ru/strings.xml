@@ -156,8 +156,6 @@
     <string name="pref_clipboard_history_duration_5">Не более 5 минут</string>
     <string name="pref_clipboard_history_duration_30">Не более 30 минут</string>
     <string name="pref_clipboard_history_duration_stop">До остановки приложения</string>
-    <string name="dictionaries_from_internet">Загрузить словарь из Интернета</string>
-    <string name="dictionaries_download_success">Словарь установлен</string>
     <string name="pref_dialog_edit_text">Собственное определение</string>
     <string name="candidates_status_click_to_install">Нажмите, чтобы установить словарь для %s</string>
     <string name="pref_physical_keyboard_behavior">Если подключена физическая клавиатура</string>
