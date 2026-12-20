@@ -158,8 +158,6 @@
     <string name="pref_clipboard_history_duration_30">நிறைந்த அளவு 30 நிமிடம்</string>
     <string name="pref_clipboard_history_duration_stop">செயலி நிற்கும் வரை</string>
     <string name="pref_dialog_edit_text">தனித்துவ வரையறை</string>
-    <string name="dictionaries_from_internet">இணையத்திலிருந்து ஒரு அகராதியை பதிவிறக்கவும்</string>
-    <string name="dictionaries_download_success">அகராதி நிறுவப்பட்டது</string>
     <string name="dictionaries_download_failed">பதிவிறக்கம் தோல்வியுற்றது:தயவுசெய்து இணைய அணுகல் அனுமதி</string>
     <string name="candidates_status_click_to_install">%sஒரு அகராதியை நிறுவ சொடுக்கு</string>
     <string name="dictionary_switcher_title">மொழியை மாற்று</string>
