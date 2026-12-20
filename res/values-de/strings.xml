@@ -152,8 +152,6 @@
     <string name="pref_clipboard_history_duration_30">Maximal 30 Minuten</string>
     <string name="pref_clipboard_history_duration_stop">Bis die App stoppt</string>
     <string name="pref_dialog_edit_text">Eigene Definition</string>
-    <string name="dictionaries_from_internet">Wörterbuch aus dem Internet herunterladen</string>
-    <string name="dictionaries_download_success">Wörterbuch installiert</string>
     <string name="pref_portrait_unfolded">Im Hochformat aufgeklappt</string>
     <string name="pref_landscape_unfolded">Im Querformat aufgeklappt</string>
     <string name="pref_number_entry_layout_number">Zahlenbereich</string>
@@ -167,10 +165,15 @@
     <string name="pref_split_layout_landscape">Im Querformat</string>
     <string name="pref_split_layout_wide">Bei breiten Bildschirmen</string>
     <string name="pref_split_layout">Geteiltes Layout</string>
-    <string name="dictionaries_download_failed">Download fehlgeschlagen: Bitte Internetzugriff erlauben</string>
+    <string name="dictionaries_download_failed">Download fehlgeschlagen</string>
     <string name="pref_theme_e_dracula">Dracula</string>
     <string name="dictionary_switcher_title">Sprache ändern</string>
     <string name="pref_suggestions_add_space_title">Leerzeichen automatisch hinzufügen</string>
     <string name="pref_suggestions_add_space_summary">Ein Leerzeichen hinter dem ausgewählten Wort einfügen</string>
     <string name="pref_theme_e_gradientpurplepink">Lila-Rosa-Farbverlauf</string>
+    <string name="dictionaries_available">Die Tastatur verfügt über keinen Internetzugang, daher muss das Wörterbuch über den Webbrowser herunterladen werden. Folgende Schritte dazu ausführen:\n\n1. Unten auf eine Sprache tippen, um es auf das Gerät herunterzuladen.\n2. Oben auf die Schaltfläche tippen, um es zu importieren.\n\nVerfügbare Wörterbücher:</string>
+    <string name="dictionaries_import_button">Wörterbuchdatei importieren</string>
+    <string name="dictionaries_import_success">Wörterbuch wurde importiert</string>
+    <string name="dictionaries_import_failed">Importieren fehlgeschlagen: Kein gültiges Wörterbuch</string>
+    <string name="dictionaries_installed">Installierte Wörterbücher:</string>
 </resources>
