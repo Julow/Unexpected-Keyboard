@@ -130,7 +130,6 @@
     <string name="pref_category_clipboard">Starpliktuve</string>
     <string name="pref_theme_e_epaperblack">ePapīrs melns</string>
     <string name="launcher_button_dictionaries">Uzstādīt vārdnīcas</string>
-    <string name="dictionaries_download_success">Vārdnīca uzstādīta</string>
     <string name="key_descr_delete_word">Dzēst vārdu</string>
     <string name="pref_clipboard_history_duration">Starpliktuves glabāšanas ilgums</string>
     <string name="pref_change_method_key_replacement_e_prev">Pārslēgties uz pēdējo izmantoto</string>
@@ -143,7 +142,6 @@
     <string name="toast_no_voice_input">Nav uzstādīta neviena runas atpazīšanas lietotne</string>
     <string name="pref_suggestions_summary">Iespējo automātisko vārdu ieteikšanu un pareizrakstības pārbaudi</string>
     <string name="key_descr_forward_delete_word">Dzēst vārdu pa labi</string>
-    <string name="dictionaries_from_internet">Lejupielādēt vārdnīcu no interneta</string>
     <string name="pref_space_bar_auto_complete_summary">Ievada labāko ieteikumu ar atstarpes taustiņa nospiešanu</string>
     <string name="pref_change_method_key_replacement_e_picker">Rādīt ievades metodes atlasītāju (ilgi nospiediet)</string>
     <string name="pref_change_method_key_replacement_e_next">Pārslēgties uz nākamo sarakstā</string>
