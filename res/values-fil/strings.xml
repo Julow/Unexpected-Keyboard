@@ -158,8 +158,6 @@
     <string name="pref_clipboard_history_duration_30">Hanggang 30 minuto</string>
     <string name="pref_clipboard_history_duration_stop">Hanggang tumigil ang app</string>
     <string name="pref_dialog_edit_text">Personalisadong kahulugan</string>
-    <string name="dictionaries_from_internet">Mag-download ng dictionary sa Internet</string>
-    <string name="dictionaries_download_success">Na-install na ang dictionary</string>
     <string name="dictionaries_download_failed">Nabigo ang pag-download: Payagan ang akses sa internet</string>
     <string name="candidates_status_click_to_install">Pindutin para mag-install ng dictionary sa %s</string>
     <string name="dictionary_switcher_title">Palitan ang wika</string>
