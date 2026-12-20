@@ -3,7 +3,7 @@
     <string name="app_name_release">Unexpected Keyboard</string>
     <string name="app_name_debug">Unexpected Keyboard (Debug)</string>
     <string name="short_description">适用于 Android 的轻量级、注重隐私的虚拟键盘。</string>
-    <string name="store_description">你可以通过向角落滑动按键，输出更多字符。\n此应用程序最初是为 Termux 的使用者设计的。\n现在非常适合日常使用。\n\n此应用程序不包含广告，是开源的。</string>
+    <string name="store_description">你可以通过向角落滑动按键，输出更多字符。\n\n此应用程序最初是为 Termux 的使用者设计的。\n现在非常适合日常使用。\n\n此应用程序不包含广告，是开源的。</string>
     <string name="pref_portrait">在竖屏模式下</string>
     <string name="pref_landscape">在横屏模式下</string>
     <string name="pref_category_layout">布局</string>
@@ -137,7 +137,7 @@
     <string name="pref_physical_keyboard_behavior">物理键盘连接时</string>
     <string name="pref_physical_keyboard_behavior_hide">隐藏所有</string>
     <string name="pref_physical_keyboard_behavior_show">显示所有</string>
-    <string name="pref_split_layout_never">用不</string>
+    <string name="pref_split_layout_never">从不</string>
     <string name="pref_slider_sensitivity_fast">快</string>
     <string name="key_descr_delete_word">删除一个词</string>
     <string name="key_descr_forward_delete_word">删除右侧的一个词</string>
@@ -154,12 +154,10 @@
     <string name="pref_clipboard_history_duration_5">最多五分钟</string>
     <string name="pref_clipboard_history_duration_30">最多半小时</string>
     <string name="pref_clipboard_history_duration_stop">直到程序退出</string>
-    <string name="dictionaries_from_internet">从互联网下载词典</string>
-    <string name="dictionaries_download_success">词典安装成功</string>
     <string name="dictionaries_download_failed">下载失败: 请授予网络访问权限</string>
     <string name="pref_split_layout_wide">在宽屏上</string>
     <string name="pref_category_suggestions">建议</string>
-    <string name="pref_theme_e_everforestlight">Everforest Light</string>
+    <string name="pref_theme_e_everforestlight">Everforest 浅色</string>
     <string name="pref_theme_e_cobalt">钴蓝</string>
     <string name="pref_portrait_unfolded">竖屏展开模式</string>
     <string name="pref_landscape_unfolded">横屏展开模式</string>
@@ -167,4 +165,10 @@
     <string name="pref_theme_e_epaperblack">电子墨黑</string>
     <string name="pref_split_layout_landscape">横屏模式下</string>
     <string name="pref_split_layout">分体布局</string>
+    <string name="pref_suggestions_add_space_title">自动添加空格</string>
+    <string name="pref_suggestions_add_space_summary">在所选词后添加空格符号</string>
+    <string name="pref_theme_e_dracula">Dracula</string>
+    <string name="pref_theme_e_gradientpurplepink">紫粉渐变</string>
+    <string name="pref_dialog_edit_text">自定义</string>
+    <string name="dictionary_switcher_title">切换语言</string>
 </resources>
