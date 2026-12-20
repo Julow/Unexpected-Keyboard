@@ -157,8 +157,6 @@
     <string name="pref_clipboard_history_duration_30">Щонайбільше 30 хвилин</string>
     <string name="pref_clipboard_history_duration_stop">Допоки не зупиниться застосунок</string>
     <string name="pref_dialog_edit_text">Власне визначення</string>
-    <string name="dictionaries_from_internet">Завантажте словник з інтернету</string>
-    <string name="dictionaries_download_success">Словник встановлено</string>
     <string name="dictionaries_download_failed">Завантаження не вдалося: Будь ласка, дозвольте доступ до мережі</string>
     <string name="candidates_status_click_to_install">Натисніть, щоб встановити словник для %s</string>
     <string name="pref_physical_keyboard_behavior">Коли фізичну клавіатуру під\'єднано</string>
