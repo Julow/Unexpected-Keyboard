@@ -158,9 +158,7 @@
     <string name="pref_clipboard_history_duration_30">Največ 30 minut</string>
     <string name="pref_clipboard_history_duration_stop">Dokler se aplikacija ne ustavi</string>
     <string name="pref_dialog_edit_text">Določitev po meri</string>
-    <string name="dictionaries_from_internet">Prenesi slovar iz interneta</string>
-    <string name="dictionaries_download_success">Slovar je nameščen</string>
-    <string name="dictionaries_download_failed">Prenos ni uspel: Omogočite dostop do interneta</string>
+    <string name="dictionaries_download_failed">Prenos je spodletel</string>
     <string name="candidates_status_click_to_install">Kliknite za namestitev slovarja za %s</string>
     <string name="dictionary_switcher_title">Spremeni jezik</string>
     <string name="pref_physical_keyboard_behavior">Ko je priključena fizična tipkovnica</string>
@@ -173,4 +171,9 @@
     <string name="pref_suggestions_add_space_title">Samodejno dodaj presledek</string>
     <string name="pref_suggestions_add_space_summary">Za izbrano besedo dodajte znak za presledek</string>
     <string name="pref_theme_e_gradientpurplepink">Vijolično-roza preliv</string>
+    <string name="dictionaries_installed">Nameščeni slovarji:</string>
+    <string name="dictionaries_available">Tipkovnica nima dostopa do interneta, zato jo boste morali prenesti s spletnim brskalnikom. Sledite tem dvema korakoma:\n\n1. Spodaj tapnite jezik, da ga prenesete v napravo.\n2. Tapnite gumb zgoraj, da ga uvozite.\n\nRazpoložljivi slovarji:</string>
+    <string name="dictionaries_import_button">Uvozi datoteko slovarja</string>
+    <string name="dictionaries_import_success">Slovar je uvožen</string>
+    <string name="dictionaries_import_failed">Uvoz je spodletel: Ni veljaven slovar</string>
 </resources>
