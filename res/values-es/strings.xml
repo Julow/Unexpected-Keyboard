@@ -165,10 +165,15 @@
     <string name="pref_split_layout_landscape">En orientación horizontal</string>
     <string name="pref_split_layout">Diseño dividido</string>
     <string name="pref_split_layout_wide">En pantallas anchas</string>
-    <string name="dictionaries_download_failed">Error de descarga: Por favor, permite el acceso a Internet</string>
+    <string name="dictionaries_download_failed">Error en la descarga</string>
     <string name="dictionary_switcher_title">Cambiar idioma</string>
     <string name="pref_theme_e_dracula">Drácula</string>
     <string name="pref_suggestions_add_space_title">Añadir un espacio automáticamente</string>
     <string name="pref_suggestions_add_space_summary">Añadir un carácter de espacio después de la palabra seleccionada</string>
     <string name="pref_theme_e_gradientpurplepink">Degradado de morado a rosa</string>
+    <string name="dictionaries_installed">Diccionarios instalados:</string>
+    <string name="dictionaries_import_button">Importar archivo de diccionario</string>
+    <string name="dictionaries_import_success">Diccionario importado</string>
+    <string name="dictionaries_import_failed">Error al importar: no es un diccionario válido</string>
+    <string name="dictionaries_available">El teclado no tiene acceso a Internet, así que tendrás que descargarlo utilizando tu navegador web. Sigue estos dos pasos:\n\n1. Toca un idioma a continuación para descargarlo en tu dispositivo.\n2. Toca el botón de arriba para importarlo.\n\nDiccionarios disponibles:</string>
 </resources>
