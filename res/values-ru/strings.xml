@@ -165,10 +165,15 @@
     <string name="pref_split_layout_never">Никогда</string>
     <string name="pref_split_layout_landscape">В ландшафтном режиме</string>
     <string name="pref_split_layout_wide">На широком экране</string>
-    <string name="dictionaries_download_failed">Ошибка загрузки: разрешите доступ к интернету</string>
+    <string name="dictionaries_download_failed">Ошибка загрузки</string>
     <string name="dictionary_switcher_title">Изменить язык</string>
     <string name="pref_theme_e_dracula">Дракула</string>
     <string name="pref_suggestions_add_space_title">Автодобавление пробела</string>
     <string name="pref_suggestions_add_space_summary">Добавить пробел после выбранного слова</string>
     <string name="pref_theme_e_gradientpurplepink">Фиолетово-розовый градиент</string>
+    <string name="dictionaries_installed">Установленные словари:</string>
+    <string name="dictionaries_available">Приложение не имеет доступа к Интернету, поэтому загрузка выполняется через браузер. Выполните следующие два шага:\n\n1. Нажмите на язык ниже, чтобы загрузить словарь на свое устройство.\n2. Нажмите кнопку выше, чтобы импортировать его в приложение.\n\nДоступные словари:</string>
+    <string name="dictionaries_import_button">Импортировать файл словаря</string>
+    <string name="dictionaries_import_success">Словарь импортирован</string>
+    <string name="dictionaries_import_failed">Ошибка импорта: неправильный файл словаря</string>
 </resources>
