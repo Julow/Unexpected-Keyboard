@@ -157,7 +157,7 @@
     <string name="pref_clipboard_history_duration_30">Щонайбільше 30 хвилин</string>
     <string name="pref_clipboard_history_duration_stop">Допоки не зупиниться застосунок</string>
     <string name="pref_dialog_edit_text">Власне визначення</string>
-    <string name="dictionaries_download_failed">Завантаження не вдалося: Будь ласка, дозвольте доступ до мережі</string>
+    <string name="dictionaries_download_failed">Завантаження не вдалося</string>
     <string name="candidates_status_click_to_install">Натисніть, щоб встановити словник для %s</string>
     <string name="pref_physical_keyboard_behavior">Коли фізичну клавіатуру під\'єднано</string>
     <string name="pref_physical_keyboard_behavior_hide">Сховати усе</string>
@@ -168,4 +168,12 @@
     <string name="pref_split_layout_wide">На широких екранах</string>
     <string name="pref_theme_e_dracula">Дракула</string>
     <string name="dictionary_switcher_title">Змінити мову</string>
+    <string name="pref_suggestions_add_space_title">Автоматично додавати пробіл</string>
+    <string name="pref_suggestions_add_space_summary">Додавати пробіл після вибраного слова</string>
+    <string name="pref_theme_e_gradientpurplepink">Фіолетово-рожевий градієнт</string>
+    <string name="dictionaries_installed">Встановлені словники:</string>
+    <string name="dictionaries_available">Клавіатура не має доступу до Інтернету, тому вам доведеться завантажити її за допомогою браузера. Зробіть ці два кроки:\n\n1. Натисніть на мову нижче, щоб завантажити її на свій пристрій.\n2. Натисніть кнопку вище, щоб імпортувати її.\n\nДоступні словники:</string>
+    <string name="dictionaries_import_button">Імпортувати файл словника</string>
+    <string name="dictionaries_import_success">Словник імпортовано</string>
+    <string name="dictionaries_import_failed">Помилка імпорту: Недійсний словник</string>
 </resources>
