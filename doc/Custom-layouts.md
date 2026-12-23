@@ -51,6 +51,8 @@ The `<keyboard>`...`</keyboard>` pair follows the declaration tag and encloses t
 
 * `locale_extra_keys`: Whether Unexpected should add language-dependent extra keys from [method.xml](../res/xml/method.xml) to this layout. It accepts `true` or `false`, and defaults to `true`. To disable these automatic additions, specify `locale_extra_keys="false"`.
 
+* `autocapitalisation`: If set to `false`, auto-capitalisation at the beginning of sentences is disbled. It accepts `true` or `false`, and defaults to `true`.
+
 ## Row
 The `<row>`...`</row>` pair encloses one row on the keyboard. It has the following optional property:
 * `height`: The height of the row: a positive floating-point value.
