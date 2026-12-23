@@ -29,7 +29,6 @@ import juloo.cdict.Cdict;
 import juloo.keyboard2.dict.Dictionaries;
 import juloo.keyboard2.dict.DictionariesActivity;
 import juloo.keyboard2.dict.DictionarySwitcher;
-import juloo.keyboard2.prefs.LayoutsPreference;
 import juloo.keyboard2.suggestions.CandidatesView;
 import juloo.keyboard2.suggestions.Suggestions;
 
@@ -42,10 +41,7 @@ public class Keyboard2 extends InputMethodService
   private CandidatesView _candidates_view;
   private Suggestions _suggestions;
   private KeyEventHandler _keyeventhandler;
-  /** If not 'null', the layout to use instead of [_config.current_layout]. */
-  private KeyboardData _currentSpecialLayout;
-  /** Layout associated with the currently selected locale. Not 'null'. */
-  private KeyboardData _localeTextLayout;
+
   /** Installed and current locales. */
   private Dictionaries _dictionaries;
   private ViewGroup _emojiPane = null;
@@ -56,74 +52,19 @@ public class Keyboard2 extends InputMethodService
 
   private FoldStateTracker _foldStateTracker;
 
-  /** Layout currently visible before it has been modified. */
-  KeyboardData current_layout_unmodified()
+  void incrTextLayout(int delta)
   {
-    if (_currentSpecialLayout != null)
-      return _currentSpecialLayout;
-    KeyboardData layout = null;
-    int layout_i = _config.get_current_layout();
-    if (layout_i >= _config.layouts.size())
-      layout_i = 0;
-    if (layout_i < _config.layouts.size())
-      layout = _config.layouts.get(layout_i);
-    if (layout == null)
-      layout = _localeTextLayout;
-    return layout;
-  }
-
-  /** Layout currently visible. */
-  KeyboardData current_layout()
-  {
-    if (_currentSpecialLayout != null)
-      return _currentSpecialLayout;
-    return LayoutModifier.modify_layout(current_layout_unmodified());
-  }
-
-  void setTextLayout(int l)
-  {
-    _config.set_current_layout(l);
-    _currentSpecialLayout = null;
+    _config.incr_current_layout(delta);
     // The active dictionary depends on the current layout.
     refresh_current_dictionary();
     refresh_candidates_view();
-    _keyboard_layout_view.setKeyboard(current_layout());
-  }
-
-  void incrTextLayout(int delta)
-  {
-    int s = _config.layouts.size();
-    setTextLayout((_config.get_current_layout() + delta + s) % s);
+    _keyboard_layout_view.setKeyboard(_config.current_layout());
   }
 
   void setSpecialLayout(KeyboardData l)
   {
-    _currentSpecialLayout = l;
+    _config.set_special_layout(l);
     _keyboard_layout_view.setKeyboard(l);
-  }
-
-  KeyboardData loadLayout(int layout_id)
-  {
-    return KeyboardData.load(getResources(), layout_id);
-  }
-
-  /** Load a layout that contains a numpad. */
-  KeyboardData loadNumpad(int layout_id)
-  {
-    return LayoutModifier.modify_numpad(KeyboardData.load(getResources(), layout_id),
-        current_layout_unmodified());
-  }
-
-  KeyboardData loadNumericLayout()
-  {
-    return loadNumpad(_config.orientation_landscape ?
-        R.xml.numeric_landscape : R.xml.numeric);
-  }
-
-  KeyboardData loadPinentry(int layout_id)
-  {
-    return LayoutModifier.modify_pinentry(KeyboardData.load(getResources(), layout_id),
-        current_layout_unmodified());
   }
 
   @Override
@@ -171,19 +112,7 @@ public class Keyboard2 extends InputMethodService
 
   private void refreshSubtypeImm()
   {
-    _config.shouldOfferVoiceTyping = true;
-    KeyboardData default_layout = null;
-    _config.device_locales = DeviceLocales.load(this);
-    if (_config.device_locales.default_ != null)
-    {
-      String layout_name = _config.device_locales.default_.default_layout;
-      if (layout_name != null)
-        default_layout = LayoutsPreference.layout_of_string(getResources(), layout_name);
-    }
-    _config.extra_keys_subtype = _config.device_locales.extra_keys();
-    if (default_layout == null)
-      default_layout = loadLayout(R.xml.latn_qwerty_us);
-    _localeTextLayout = default_layout;
+    _config.refresh_device_locale(getResources(), DeviceLocales.load(this));
   }
 
   private void refresh_current_dictionary()
@@ -243,29 +172,13 @@ public class Keyboard2 extends InputMethodService
     refresh_candidates_view();
   }
 
-  private KeyboardData refresh_special_layout()
-  {
-    if (_config.editor_config.numeric_layout)
-    {
-      switch (_config.number_entry_layout)
-      {
-        case Pin:
-          return loadPinentry(_config.orientation_landscape ?
-              R.xml.pin_landscape : R.xml.pin);
-        case Number:
-          return loadNumericLayout();
-      }
-    }
-    return null;
-  }
-
   @Override
   public void onStartInputView(EditorInfo info, boolean restarting)
   {
     _config.editor_config.refresh(info, getResources());
     refresh_config();
-    _currentSpecialLayout = refresh_special_layout();
-    _keyboard_layout_view.setKeyboard(current_layout());
+    _config.refresh_special_layout(getResources());
+    _keyboard_layout_view.setKeyboard(_config.current_layout());
     _keyeventhandler.started();
     setInputView(_keyboard_container_view);
     Logs.debug_startup_input_view(info, _config);
@@ -357,7 +270,7 @@ public class Keyboard2 extends InputMethodService
     refreshSubtypeImm();
     refresh_current_dictionary();
     refresh_candidates_view();
-    _keyboard_layout_view.setKeyboard(current_layout());
+    _keyboard_layout_view.setKeyboard(_config.current_layout());
   }
 
   @Override
@@ -380,7 +293,7 @@ public class Keyboard2 extends InputMethodService
   public void onSharedPreferenceChanged(SharedPreferences _prefs, String _key)
   {
     refresh_config();
-    _keyboard_layout_view.setKeyboard(current_layout());
+    _keyboard_layout_view.setKeyboard(_config.current_layout());
   }
 
   @Override
@@ -438,12 +351,12 @@ public class Keyboard2 extends InputMethodService
           break;
 
         case SWITCH_TEXT:
-          _currentSpecialLayout = null;
-          _keyboard_layout_view.setKeyboard(current_layout());
+          _config.set_special_layout(null);
+          _keyboard_layout_view.setKeyboard(_config.current_layout());
           break;
 
         case SWITCH_NUMERIC:
-          setSpecialLayout(loadNumericLayout());
+          setSpecialLayout(_config.load_numeric_layout(getResources()));
           break;
 
         case SWITCH_EMOJI:
@@ -496,7 +409,7 @@ public class Keyboard2 extends InputMethodService
           break;
 
         case SWITCH_GREEKMATH:
-          setSpecialLayout(loadNumpad(R.xml.greekmath));
+          setSpecialLayout(_config.load_numpad(getResources(), R.xml.greekmath));
           break;
 
         case CAPS_LOCK:
