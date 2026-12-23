@@ -47,6 +47,12 @@ public final class Autocapitalisation
     callback_now(true);
   }
 
+  public void layout_changed(KeyboardData l)
+  {
+    if (!l.autocapitalisation)
+      _enabled = false;
+  }
+
   public void typed(CharSequence c)
   {
     for (int i = 0; i < c.length(); i++)
