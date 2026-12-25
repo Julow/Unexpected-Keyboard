@@ -170,6 +170,6 @@ public final class Dictionaries
   {
     String lang_tag = (config.device_locales.default_ != null) ?
       config.device_locales.default_.lang_tag : "";
-    return "selection:" + lang_tag + "-" + config.get_current_layout();
+    return "selection:" + lang_tag + "-" + config.current_layout_index();
   }
 }

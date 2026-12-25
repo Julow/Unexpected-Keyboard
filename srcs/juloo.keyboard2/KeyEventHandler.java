@@ -166,6 +166,11 @@ public final class KeyEventHandler
     _suggestions.currently_typed_word(_typedword.get());
   }
 
+  public void layout_changed(KeyboardData l)
+  {
+    _autocap.layout_changed(_config, l);
+  }
+
   /** Update [_mods] to be consistent with the [mods], sending key events if
       needed. */
   void update_meta_state(Pointers.Modifiers mods)
