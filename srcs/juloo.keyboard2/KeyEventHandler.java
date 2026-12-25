@@ -168,7 +168,7 @@ public final class KeyEventHandler
 
   public void layout_changed(KeyboardData l)
   {
-    _autocap.layout_changed(l);
+    _autocap.layout_changed(_config, l);
   }
 
   /** Update [_mods] to be consistent with the [mods], sending key events if
