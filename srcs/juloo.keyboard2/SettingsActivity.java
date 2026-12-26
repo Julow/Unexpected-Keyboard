@@ -24,6 +24,9 @@ public class SettingsActivity extends PreferenceActivity
     catch (Exception _e) { fallbackEncrypted(); return; }
     addPreferencesFromResource(R.xml.settings);
 
+    // See [Keyboard2.refresh_navigation_buttons].
+    findPreference("hide_navigation_buttons").setEnabled(Build.VERSION.SDK_INT >= 35);
+
     boolean foldableDevice = FoldStateTracker.isFoldableDevice(this);
     findPreference("margin_bottom_portrait_unfolded").setEnabled(foldableDevice);
     findPreference("margin_bottom_landscape_unfolded").setEnabled(foldableDevice);

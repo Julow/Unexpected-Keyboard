@@ -240,6 +240,7 @@ public class Keyboard2 extends InputMethodService
     bg.setAlpha(_config.keyboardOpacity);
     _keyboard_container_view.setBackground(bg);
     _keyboard_layout_view.reset();
+    refresh_navigation_buttons();
     refresh_candidates_view();
   }
 
@@ -316,6 +317,24 @@ public class Keyboard2 extends InputMethodService
                     : ViewGroup.LayoutParams.WRAP_CONTENT);
     updateLayoutGravityOf((View) inputArea.getParent(), Gravity.BOTTOM);
 
+  }
+
+  /** Show or hide the bar containing the "close" and "switch keyboard" buttons
+      that Android draws at the bottom of the keyboard window when gesture
+      navigation is used. It is exposed as the caption bar of the window. Hiding
+      it has no effect before API 35. */
+  private void refresh_navigation_buttons()
+  {
+    if (VERSION.SDK_INT < 35)
+      return;
+    WindowInsetsController controller =
+      getWindow().getWindow().getInsetsController();
+    if (controller == null)
+      return;
+    if (_config.hide_navigation_buttons)
+      controller.hide(WindowInsets.Type.captionBar());
+    else
+      controller.show(WindowInsets.Type.captionBar());
   }
 
   private static void updateLayoutHeightOf(final Window window, final int layoutHeight) {

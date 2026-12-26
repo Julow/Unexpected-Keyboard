@@ -50,6 +50,7 @@
       <juloo.keyboard2.prefs.IntSlideBarPreference android:key="margin_bottom_portrait_unfolded" android:defaultValue="7" min="0" max="250" android:title="@string/pref_portrait_unfolded" android:summary="%sdp" />
       <juloo.keyboard2.prefs.IntSlideBarPreference android:key="margin_bottom_landscape_unfolded" android:defaultValue="3" min="0" max="250" android:title="@string/pref_landscape_unfolded" android:summary="%sdp" />
     </PreferenceScreen>
+    <CheckBoxPreference android:key="hide_navigation_buttons" android:defaultValue="true" android:title="@string/pref_hide_navigation_buttons_title" android:summary="@string/pref_hide_navigation_buttons_summary" />
     <PreferenceScreen android:title="@string/pref_keyboard_height_title">
       <juloo.keyboard2.prefs.IntSlideBarPreference android:key="keyboard_height" android:defaultValue="35" min="10" max="100" android:title="@string/pref_portrait" android:summary="%s%%" />
       <juloo.keyboard2.prefs.IntSlideBarPreference android:key="keyboard_height_landscape" android:defaultValue="50" min="20" max="65" android:title="@string/pref_landscape" android:summary="%s%%" />

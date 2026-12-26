@@ -146,6 +146,9 @@ def preferences():
         Int("margin_bottom_landscape_unfolded", 3, 0, 250,
             title="pref_landscape_unfolded", summary="%sdp"),
       ]),
+      Bool("hide_navigation_buttons", True,
+           title="pref_hide_navigation_buttons_title",
+           summary="@string/pref_hide_navigation_buttons_summary"),
       Screen("pref_keyboard_height_title", [
         Int("keyboard_height", 35, 10, 100,
             title="pref_portrait", summary="%s%%"),
