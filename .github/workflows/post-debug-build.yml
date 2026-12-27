@@ -33,7 +33,7 @@ jobs:
           // Get the URL to the artifact
           const run_id = context.payload.workflow_run.id;
           const artifacts = await github.rest.actions.listWorkflowRunArtifacts({ ...args, run_id: run_id });
-          const artifact = artifacts.data.artifacts[0]
+          const artifact = artifacts.data.artifacts.find(a => a.name.startsWith('Unexpected-Keyboard-debug-'));
           if (!artifact) { core.setFailed('Artifact not found.'); return; }
           const artifact_url = `https://github.com/${args.owner}/${args.repo}/actions/runs/${run_id}/artifacts/${artifact.id}`;
           // Post link to debug APK as a comment
