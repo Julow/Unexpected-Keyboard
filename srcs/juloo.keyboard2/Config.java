@@ -75,9 +75,12 @@ public final class Config extends ConfigPrefs
   public boolean foldable_unfolded = false;
   public boolean wide_screen = false;
   /** Index in 'layouts' of the currently used layout. See
-      [get_current_layout()] and [set_current_layout()]. */
-  int current_layout_narrow;
-  int current_layout_wide;
+      [current_layout_index()]. */
+  int _current_layout_id_narrow;
+  int _current_layout_id_wide;
+  /** Override [_current_layout] when not null. */
+  KeyboardData _current_special_layout = null;
+  KeyboardData _current_layout;
   /** Whether to automatically split the layout. */
   public boolean split_layout;
 
@@ -156,8 +159,8 @@ public final class Config extends ConfigPrefs
     extra_keys_custom = CustomExtraKeysPreference.get(_prefs);
     // Set by the keyboard itself, these have no UI and no entry in [ConfigPrefs].
     clipboard_history_enabled = _prefs.getBoolean("clipboard_history_enabled", false);
-    current_layout_narrow = _prefs.getInt("current_layout_portrait", 0);
-    current_layout_wide = _prefs.getInt("current_layout_landscape", 0);
+    _current_layout_id_narrow = _prefs.getInt("current_layout_portrait", 0);
+    _current_layout_id_wide = _prefs.getInt("current_layout_landscape", 0);
     float screen_width_dp = dm.widthPixels / dm.density;
     wide_screen = screen_width_dp >= WIDE_DEVICE_THRESHOLD;
     switch (super.split_layout)
@@ -168,24 +171,116 @@ public final class Config extends ConfigPrefs
     }
   }
 
-  public int get_current_layout()
+  /** Current layout. */
+
+  public void refresh_device_locale(Resources res, DeviceLocales locs)
+  {
+    shouldOfferVoiceTyping = true;
+    device_locales = locs;
+    KeyboardData default_layout = null;
+    if (locs.default_ != null)
+    {
+      String layout_name = locs.default_.default_layout;
+      if (layout_name != null)
+        default_layout = LayoutsPreference.layout_of_string(res, layout_name);
+    }
+    extra_keys_subtype = locs.extra_keys();
+    if (default_layout == null)
+      default_layout = KeyboardData.load(res, R.xml.latn_qwerty_us);
+    _current_layout = default_layout;
+  }
+
+  /** Not taking special layout into account. */
+  KeyboardData current_layout_unmodified()
+  {
+    KeyboardData layout = null;
+    int layout_i = current_layout_index();
+    if (layout_i >= layouts.size())
+      layout_i = 0;
+    if (layout_i < layouts.size())
+      layout = layouts.get(layout_i);
+    if (layout == null)
+      layout = _current_layout;
+    return layout;
+  }
+
+  /** Layout currently visible. */
+  public KeyboardData current_layout()
+  {
+    if (_current_special_layout != null)
+      return _current_special_layout;
+    return LayoutModifier.modify_layout(current_layout_unmodified());
+  }
+
+  public int current_layout_index()
   {
     return (wide_screen)
-            ? current_layout_wide : current_layout_narrow;
+            ? _current_layout_id_wide : _current_layout_id_narrow;
   }
 
   public void set_current_layout(int l)
   {
     if (wide_screen)
-      current_layout_wide = l;
+      _current_layout_id_wide = l;
     else
-      current_layout_narrow = l;
-
+      _current_layout_id_narrow = l;
+    _current_special_layout = null;
     SharedPreferences.Editor e = _prefs.edit();
-    e.putInt("current_layout_portrait", current_layout_narrow);
-    e.putInt("current_layout_landscape", current_layout_wide);
+    e.putInt("current_layout_portrait", _current_layout_id_narrow);
+    e.putInt("current_layout_landscape", _current_layout_id_wide);
     e.apply();
   }
+
+  public void incr_current_layout(int delta)
+  {
+    int s = layouts.size();
+    set_current_layout((current_layout_index() + delta + s) % s);
+  }
+
+  public void set_special_layout(KeyboardData l)
+  {
+    _current_special_layout = l;
+  }
+
+  /** Select the special layout implied by the connected editor, if any.
+      [editor_config] must be up to date. */
+  public void refresh_special_layout(Resources res)
+  {
+    _current_special_layout = null;
+    if (!editor_config.numeric_layout)
+      return;
+    switch (number_entry_layout)
+    {
+      case Pin:
+        _current_special_layout = load_pinentry(res, orientation_landscape ?
+            R.xml.pin_landscape : R.xml.pin);
+        break;
+      case Number:
+        _current_special_layout = load_numeric_layout(res);
+        break;
+    }
+  }
+
+  /** Load a layout that contains a numpad. */
+  public KeyboardData load_numpad(Resources res, int layout_id)
+  {
+    return LayoutModifier.modify_numpad(KeyboardData.load(res, layout_id),
+        current_layout_unmodified());
+  }
+
+  public KeyboardData load_numeric_layout(Resources res)
+  {
+    return load_numpad(res, orientation_landscape ?
+        R.xml.numeric_landscape : R.xml.numeric);
+  }
+
+  private KeyboardData load_pinentry(Resources res, int layout_id)
+  {
+    return LayoutModifier.modify_pinentry(KeyboardData.load(res, layout_id),
+        current_layout_unmodified());
+  }
+
+  /** - */
 
   public void set_clipboard_history_enabled(boolean e)
   {
