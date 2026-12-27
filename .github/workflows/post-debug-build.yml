@@ -5,7 +5,6 @@ on:
     workflows: [ "Make Apk CI" ]
     types: [ "completed" ]
 
-
 jobs:
   post:
     runs-on: ubuntu-latest
@@ -19,10 +18,15 @@ jobs:
       with:
         script: |
           const args = {
-            issue_number: context.issue.number,
             owner: context.repo.owner,
             repo: context.repo.repo
           };
+          // Get the PR number
+          // https://stackoverflow.com/questions/59077079/how-to-get-pull-request-number-within-github-actions-workflow
+          const head_sha = "${{ github.event.workflow_run.head_sha }}";
+          const { data: prs } = await github.rest.repos.listPullRequestsAssociatedWithCommit({ ...args, commit_sha: head_sha });
+          if (!prs[0]) { core.setFailed('PR not found.'); return; }
+          args.issue_number = prs[0].number;
           // Get the URL to the artifact
           const run_id = context.payload.workflow_run.id;
           const artifacts = await github.rest.actions.listWorkflowRunArtifacts({ ...args, run_id: run_id });
@@ -31,7 +35,7 @@ jobs:
           const artifact_url = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${run_id}/artifacts/${artifact.id}`;
           // Post link to debug APK as a comment
           // https://octokit.github.io/rest.js/v22/
-          const body = `Debug build (${{ github.event.pull_request.head.sha }}): ${artifact_url}`;
+          const body = `Debug build (${head_sha}): ${artifact_url}`;
           // Update the existing comment if there's one
           const comments = await github.paginate(github.rest.issues.listComments, args);
           for (const cmt of comments)
