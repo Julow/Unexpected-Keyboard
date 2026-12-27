@@ -15,7 +15,6 @@ jobs:
 
     - name: Post artifact
       uses: actions/github-script@v9
-      if: ${{ github.event_name == 'pull_request' }}
       with:
         script: |
           const args = {
