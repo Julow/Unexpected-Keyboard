@@ -9,6 +9,7 @@ import android.inputmethodservice.InputMethodService;
 import android.os.Build.VERSION;
 import android.os.Handler;
 import android.os.IBinder;
+import android.os.SystemClock;
 import android.text.InputType;
 import android.util.Log;
 import android.util.LogPrinter;
@@ -52,10 +53,9 @@ public class Keyboard2 extends InputMethodService
 
   private FoldStateTracker _foldStateTracker;
 
-  /** The running keyboard. [null] if it's not the current input method. */
-  private static Keyboard2 _instance = null;
-  /** Whether to show the keyboard as soon as a window gets the focus. */
-  private boolean _show_on_next_input = false;
+  /** Show the keyboard as soon as a window gets the focus, until this time.
+      Static because the keyboard might not be running yet. */
+  private static long _show_on_next_input_until = 0;
 
   void set_layout(KeyboardData l)
   {
@@ -100,14 +100,12 @@ public class Keyboard2 extends InputMethodService
     create_keyboard_view();
     ClipboardHistoryService.on_startup(this, _keyeventhandler);
     _foldStateTracker.setChangedCallback(() -> { refresh_config(); });
-    _instance = this;
   }
 
   @Override
   public void onDestroy() {
     super.onDestroy();
 
-    _instance = null;
     _foldStateTracker.close();
   }
 
@@ -185,23 +183,15 @@ public class Keyboard2 extends InputMethodService
     refresh_candidates_view();
   }
 
-  static boolean is_running()
-  {
-    return _instance != null;
-  }
-
   /** Show the keyboard when the window below the current one gets the focus
       back. Showing it right now would have no effect as the system hides the
-      keyboard when the focus changes. */
+      keyboard when the focus changes. If the keyboard is not running, the
+      system starts it at that moment. */
   static void show_on_next_input()
   {
-    final Keyboard2 k = _instance;
-    if (k == null)
-      return;
-    k._show_on_next_input = true;
     // Some windows never start input, like the lock screen. Do not show the
     // keyboard later in an unrelated window.
-    k._handler.postDelayed(() -> { k._show_on_next_input = false; }, 2000);
+    _show_on_next_input_until = SystemClock.uptimeMillis() + 3000;
   }
 
   /** Show the keyboard even if no text box is focused. */
@@ -220,9 +210,9 @@ public class Keyboard2 extends InputMethodService
   public void onStartInput(EditorInfo info, boolean restarting)
   {
     super.onStartInput(info, restarting);
-    if (_show_on_next_input)
+    if (SystemClock.uptimeMillis() < _show_on_next_input_until)
     {
-      _show_on_next_input = false;
+      _show_on_next_input_until = 0;
       show_self();
     }
   }
