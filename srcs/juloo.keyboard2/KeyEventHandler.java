@@ -296,9 +296,8 @@ public final class KeyEventHandler
     conn.performContextMenuAction(id);
   }
 
-  /** Paste the clipboard into the editor. Editors which don't support the
-      context menu action (see [EditorConfig.should_paste_using_commit_text])
-      get the text inserted with [commitText], like the clipboard pane does. */
+  /** Paste the clipboard into the editor handling
+      [should_paste_using_commit_text]. */
   void paste(int context_menu_action_id)
   {
     if (_config.editor_config.should_paste_using_commit_text)
