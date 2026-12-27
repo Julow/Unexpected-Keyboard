@@ -9,6 +9,7 @@ import android.inputmethodservice.InputMethodService;
 import android.os.Build.VERSION;
 import android.os.Handler;
 import android.os.IBinder;
+import android.os.SystemClock;
 import android.text.InputType;
 import android.util.Log;
 import android.util.LogPrinter;
@@ -51,6 +52,10 @@ public class Keyboard2 extends InputMethodService
   private Config _config;
 
   private FoldStateTracker _foldStateTracker;
+
+  /** Show the keyboard as soon as a window gets the focus, until this time.
+      Static because the keyboard might not be running yet. */
+  private static long _show_on_next_input_until = 0;
 
   void set_layout(KeyboardData l)
   {
@@ -176,6 +181,40 @@ public class Keyboard2 extends InputMethodService
     _keyboard_container_view.setBackground(bg);
     _keyboard_layout_view.reset();
     refresh_candidates_view();
+  }
+
+  /** Show the keyboard when the window below the current one gets the focus
+      back. Showing it right now would have no effect as the system hides the
+      keyboard when the focus changes. If the keyboard is not running, the
+      system starts it at that moment. */
+  static void show_on_next_input()
+  {
+    // Some windows never start input, like the lock screen. Do not show the
+    // keyboard later in an unrelated window.
+    _show_on_next_input_until = SystemClock.uptimeMillis() + 3000;
+  }
+
+  /** Show the keyboard even if no text box is focused. */
+  void show_self()
+  {
+    // No app has been connected to the keyboard yet.
+    if (getCurrentInputEditorInfo() == null)
+      return;
+    if (VERSION.SDK_INT < 28)
+      get_imm().showSoftInputFromInputMethod(getConnectionToken(), 0);
+    else
+      requestShowSelf(0);
+  }
+
+  @Override
+  public void onStartInput(EditorInfo info, boolean restarting)
+  {
+    super.onStartInput(info, restarting);
+    if (SystemClock.uptimeMillis() < _show_on_next_input_until)
+    {
+      _show_on_next_input_until = 0;
+      show_self();
+    }
   }
 
   @Override
