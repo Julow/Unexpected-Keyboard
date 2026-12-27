@@ -140,9 +140,7 @@ public final class ClipboardHistoryService
   /** Add what is currently in the system clipboard into the history. */
   void add_current_clip()
   {
-    ClipData clip = null;
-    // getPrimaryClip might throw when the keyboard is disconnected.
-    try { clip = _cm.getPrimaryClip(); } catch (Exception _e) {}
+    ClipData clip = get_current_clip(_cm);
     if (clip == null)
       return;
     int count = clip.getItemCount();
@@ -160,13 +158,17 @@ public final class ClipboardHistoryService
   {
     if (_service == null)
       return null;
-    ClipData clip = null;
-    // getPrimaryClip might throw when the keyboard is disconnected.
-    try { clip = _service._cm.getPrimaryClip(); } catch (Exception _e) {}
+    ClipData clip = get_current_clip(_service._cm);
     if (clip == null || clip.getItemCount() == 0)
       return null;
     CharSequence text = clip.getItemAt(0).getText();
     return text == null ? null : text.toString();
+  }
+
+  static ClipData get_current_clip(ClipboardManager cm)
+  {
+    // getPrimaryClip might throw when the keyboard is disconnected.
+    try { return cm.getPrimaryClip(); } catch (Exception _e) { return null; }
   }
 
   int get_history_ttl_minutes() {
