@@ -1,0 +1,53 @@
+name: Post Debug Build
+
+on:
+  workflow_run:
+    workflows: [ "Make Apk CI" ]
+    types: [ "completed" ]
+
+jobs:
+  post:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pull-requests: write
+    steps:
+
+    - name: Post artifact
+      uses: actions/github-script@v9
+      with:
+        script: |
+          const args = {
+            owner: context.repo.owner,
+            repo: context.repo.repo
+          };
+          // Get the PR number
+          // https://stackoverflow.com/questions/59077079/how-to-get-pull-request-number-within-github-actions-workflow
+          const head_sha = context.payload.workflow_run.head_sha;
+          const { data: prs } = await github.rest.repos.listPullRequestsAssociatedWithCommit({ ...args, commit_sha: head_sha });
+          if (!prs[0]) { core.setFailed('PR not found.'); return; }
+          const issue_args = { ...args, issue_number: prs[0].number };
+          // Get the URL to the artifact
+          const run_id = context.payload.workflow_run.id;
+          const artifacts = await github.rest.actions.listWorkflowRunArtifacts({ ...args, run_id: run_id });
+          const artifact = artifacts.data.artifacts.find(a => a.name.startsWith('Unexpected-Keyboard-debug-'));
+          if (!artifact) { core.setFailed('Artifact not found.'); return; }
+          const artifact_url = `https://github.com/${args.owner}/${args.repo}/actions/runs/${run_id}/artifacts/${artifact.id}`;
+          // Post link to debug APK as a comment
+          // https://octokit.github.io/rest.js/v22/
+          const body = `Debug build (${head_sha}): ${artifact_url}`;
+          // Update the existing comment if there's one
+          const comments = await github.paginate(github.rest.issues.listComments, issue_args);
+          for (const cmt of comments)
+          {
+            if (cmt.user.login == 'github-actions[bot]' && cmt.body.includes('Debug build '))
+            {
+              await github.rest.issues.updateComment({ ...args, comment_id: cmt.id, body: body });
+              return;
+            }
+          }
+          // Post comment
+          await github.rest.issues.createComment({ ...issue_args, body: body })

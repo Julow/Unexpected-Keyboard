@@ -130,8 +130,8 @@ public class Theme
       // height of the candidates view into account.
       row_height = Math.min(config.keyboard_rows_height_pixels,
           (config.screenHeightPixels - config.keyboard_rows_height_pixels) / layout.keysHeight);
-      vertical_margin = config.key_vertical_margin * row_height;
-      horizontal_margin = config.key_horizontal_margin * keyWidth;
+      vertical_margin = config.key_vertical_margin_ratio * row_height;
+      horizontal_margin = config.key_horizontal_margin_ratio * keyWidth;
       // Add half of the key margin on the left and on the top as it's also
       // added on the right and on the bottom of every keys.
       margin_top = config.marginTop + vertical_margin / 2;
@@ -181,7 +181,7 @@ public class Theme
       public Key(Theme theme, Config config, float keyWidth, boolean activated,
           KeyboardData.Key.Role role)
       {
-        border_radius = config.borderConfig ? config.customBorderRadius * keyWidth : theme.keyBorderRadius;
+        border_radius = config.border_config ? config.customBorderRadius * keyWidth : theme.keyBorderRadius;
         if (activated)
         {
           border_width = theme.keyBorderWidthActivated;
@@ -208,7 +208,7 @@ public class Theme
               break;
             default:
               bg_paint.setColor(theme.colorKey);
-              border_width = config.borderConfig ? config.customBorderLineWidth : theme.keyBorderWidth;
+              border_width = config.border_config ? config.customBorderLineWidth : theme.keyBorderWidth;
               break;
           }
           bg_paint.setAlpha(bg_opacity);
