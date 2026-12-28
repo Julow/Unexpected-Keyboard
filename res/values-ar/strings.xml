@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name_release">الكيبورد المفاجئ</string>
-    <string name="app_name_debug">الكيبورد المفاجئ (تصحيح الأخطاء)</string>
+    <string name="app_name_release">لوحة المفاتيح المفاجئة</string>
+    <string name="app_name_debug">لوحة المفاتيح المفاجئة (تصحيح الأخطاء)</string>
     <string name="short_description">لوحة مفاتيح افتراضية خفيفة الوزن ومراعية للخصوصية لنظام أندرويد.</string>
     <string name="store_description">الميزة الرئيسة هي إمكانية كتابة المزيد من الأحرف عن طريق تمرير المفاتيح نحو الزوايا.\n\nصُمم هذا التطبيق في الأصل للمبرمجين الذين يستخدمون ترمكس.\nأصبح الآن مثاليًّا للاستخدام اليومي.\n\nهذا التطبيق خالٍ من الإعلانات ومفتوح المصدر.</string>
     <string name="pref_portrait">في الوضع الرأسي</string>
@@ -139,8 +139,6 @@
     <string name="pref_number_entry_layout_normal">استخدام التصميم الرئيس</string>
     <string name="candidates_status_click_to_install">انقر لتثبيت قاموسٍ لـ”%s“</string>
     <string name="dictionaries_download_failed">أخفق التنزيل: يُرجى السماح بالوصول إلى الإنترنت</string>
-    <string name="dictionaries_download_success">تم تثبيت القاموس</string>
-    <string name="dictionaries_from_internet">قم بتنزيل قاموس من الإنترنت</string>
     <string name="dictionary_switcher_title">غيّر اللغة</string>
     <string name="key_descr_delete_word">احذف كلمةً</string>
     <string name="key_descr_forward_delete_word">احذف كلمةً من اليمين</string>
@@ -170,4 +168,7 @@
     <string name="pref_split_layout_never">أبداً</string>
     <string name="pref_split_layout_landscape">في الوضع الأفقي</string>
     <string name="pref_split_layout_wide">على الشاشات العريضة</string>
+    <string name="pref_suggestions_add_space_summary">أضف مسافة بعد الكلمة المختارة</string>
+    <string name="pref_suggestions_add_space_title">إضافة مسافة تلقائيا</string>
+    <string name="pref_theme_e_gradientpurplepink">تدرج بنفسجي وردي</string>
 </resources>
