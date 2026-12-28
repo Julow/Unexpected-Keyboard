@@ -20,8 +20,8 @@ android {
     applicationId = "juloo.keyboard2"
     minSdk = 21
     targetSdk { version = release(36) }
-    versionCode = 58
-    versionName = "2.2.1"
+    versionCode = 59
+    versionName = "2.3.0"
     vectorDrawables.generatedDensities() // Reproducibility
   }
 

@@ -1,0 +1,6 @@
+Remove the internet permission.
+Add a quick settings tile to show the keyboard at any time.
+Word suggestion improvements.
+Bug fixes.
+
+Many thanks to the contributors: @Elanour @Startun4cz @T-3B
