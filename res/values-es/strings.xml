@@ -176,4 +176,6 @@
     <string name="dictionaries_import_success">Diccionario importado</string>
     <string name="dictionaries_import_failed">Error al importar: no es un diccionario válido</string>
     <string name="dictionaries_available">El teclado no tiene acceso a Internet, así que tendrás que descargarlo utilizando tu navegador web. Sigue estos dos pasos:\n\n1. Toca un idioma a continuación para descargarlo en tu dispositivo.\n2. Toca el botón de arriba para importarlo.\n\nDiccionarios disponibles:</string>
+    <string name="tile_show_keyboard">Mostrar teclado</string>
+    <string name="tile_keyboard_not_selected">Por favor, elige Unexpected Keyboard como tu teclado predeterminado del sistema</string>
 </resources>
