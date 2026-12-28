@@ -176,4 +176,6 @@
     <string name="dictionaries_import_success">Sõnastik on imporditud</string>
     <string name="dictionaries_import_failed">Importimine ei õnnestunud: see pole korrektne sõnastikufail</string>
     <string name="dictionaries_available">Sel klahvistikul puudub ligipääs internetile, seega pead laadima alla veebibrauserist. Toimi järgnevalt:\n\n1. Klõpsa järgnevat keelt ja laadi ta alla sinu seadmesse.\n2. Klõpsa nuppu allalaaditu importimiseks.\n\nSaadaval on sellised sõnastikud:</string>
+    <string name="tile_show_keyboard">Klahvistiku kuvamine</string>
+    <string name="tile_keyboard_not_selected">Palun vali Unexpected Keyboard oma süsteemi klahvistikuks</string>
 </resources>
