@@ -176,4 +176,6 @@
     <string name="dictionaries_import_success">Wörterbuch wurde importiert</string>
     <string name="dictionaries_import_failed">Importieren fehlgeschlagen: Kein gültiges Wörterbuch</string>
     <string name="dictionaries_installed">Installierte Wörterbücher:</string>
+    <string name="tile_keyboard_not_selected">Bitte Unexpected Keyboard als Systemtastatur auswählen</string>
+    <string name="tile_show_keyboard">Tastatur anzeigen</string>
 </resources>
