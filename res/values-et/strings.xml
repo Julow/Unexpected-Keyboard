@@ -134,7 +134,6 @@
     <string name="pref_clipboard_history_duration_30">Kuni 30 minutit</string>
     <string name="pref_clipboard_history_duration_stop">Kuni rakendus peatub</string>
     <string name="pref_dialog_edit_text">Sinu määratlus</string>
-    <string name="dictionaries_from_internet">Laadi sõnastik internetist alla</string>
     <string name="key_descr_º">Järgarvu tunnus</string>
     <string name="key_descr_superscript">Ülaindeks</string>
     <string name="key_descr_subscript">Alaindeks</string>
@@ -143,7 +142,6 @@
     <string name="key_descr_home">Algus</string>
     <string name="key_descr_end">Lõpp</string>
     <string name="key_descr_ª">Järgarvu tunnus</string>
-    <string name="dictionaries_download_success">Sõnastik on paigaldatud</string>
     <string name="key_descr_clipboard">Lõikelaua haldur</string>
     <string name="key_descr_combining">Täpitähemärkide kombineerimine</string>
     <string name="key_descr_dead_key">Surnud klahv</string>
@@ -167,10 +165,15 @@
     <string name="pref_split_layout_never">Mitte kunagi</string>
     <string name="pref_split_layout_landscape">Rõhtvaates</string>
     <string name="pref_split_layout_wide">Laia ekraani puhul</string>
-    <string name="dictionaries_download_failed">Allalaadimine ei õnnestunud: palun luba internetiühenduse kasutamine</string>
+    <string name="dictionaries_download_failed">Allalaadimine ei õnnestunud</string>
     <string name="pref_theme_e_dracula">Dracula</string>
     <string name="dictionary_switcher_title">Vaheta keelt</string>
     <string name="pref_suggestions_add_space_title">Lisa tühik automaatselt</string>
     <string name="pref_suggestions_add_space_summary">Lisa valitud sõna järele tühik</string>
     <string name="pref_theme_e_gradientpurplepink">Lillakasroosa gradiendiga kujundus</string>
+    <string name="dictionaries_installed">Paigaldatud sõnastikud:</string>
+    <string name="dictionaries_import_button">Impordi sõnastikufail</string>
+    <string name="dictionaries_import_success">Sõnastik on imporditud</string>
+    <string name="dictionaries_import_failed">Importimine ei õnnestunud: see pole korrektne sõnastikufail</string>
+    <string name="dictionaries_available">Sel klahvistikul puudub ligipääs internetile, seega pead laadima alla veebibrauserist. Toimi järgnevalt:\n\n1. Klõpsa järgnevat keelt ja laadi ta alla sinu seadmesse.\n2. Klõpsa nuppu allalaaditu importimiseks.\n\nSaadaval on sellised sõnastikud:</string>
 </resources>
