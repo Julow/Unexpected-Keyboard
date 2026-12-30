@@ -99,6 +99,16 @@ public class LayoutsPreference extends ListGroupPreference<LayoutsPreference.Lay
       set_values(new ArrayList<Layout>(DEFAULT), false);
   }
 
+  @Override
+  void remove_item(int i)
+  {
+    SharedPreferences prefs = getSharedPreferences();
+    if (prefs.contains(LayoutGroups.KEY))
+      prefs.edit().putStringSet(LayoutGroups.KEY, LayoutGroups.remove_layout(
+          prefs.getStringSet(LayoutGroups.KEY, Collections.emptySet()), i)).apply();
+    super.remove_item(i);
+  }
+
   String label_of_layout(Layout l)
   {
     if (l instanceof NamedLayout)

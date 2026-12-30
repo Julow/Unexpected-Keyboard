@@ -11,6 +11,12 @@ def preferences():
   return [
     Category("pref_category_layout", [
       Custom("juloo.keyboard2.prefs.LayoutsPreference"),
+      Screen("pref_app_layouts", [
+        Bool("app_layouts_enabled", False, title="pref_app_layouts_enable"),
+        Custom("juloo.keyboard2.prefs.LayoutGroupsPreference",
+          title="pref_layout_groups", summary="@string/pref_layout_groups_summary",
+          dependency="app_layouts_enabled"),
+      ]),
       Screen("pref_extra_keys_title", [
         Category("pref_extra_keys_custom", [
           Custom("juloo.keyboard2.prefs.CustomExtraKeysPreference"),

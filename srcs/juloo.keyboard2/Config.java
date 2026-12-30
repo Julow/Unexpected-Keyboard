@@ -6,6 +6,7 @@ import android.content.res.Resources;
 import android.util.DisplayMetrics;
 import android.util.TypedValue;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -38,6 +39,7 @@ public final class Config extends ConfigPrefs
   // From preferences
   /** [null] represent the [system] layout. */
   public List<KeyboardData> layouts;
+  private final LayoutGroups _groups = new LayoutGroups();
   public boolean show_numpad = false;
   public float swipe_dist_px;
   public float slide_step_px;
@@ -163,6 +165,9 @@ public final class Config extends ConfigPrefs
     _current_layout_id_wide = _prefs.getInt("current_layout_landscape", 0);
     float screen_width_dp = dm.widthPixels / dm.density;
     wide_screen = screen_width_dp >= WIDE_DEVICE_THRESHOLD;
+    _groups.refresh(app_layouts_enabled
+        ? _prefs.getStringSet(LayoutGroups.KEY, Collections.emptySet())
+        : Collections.emptySet(), editor_config.packageName, layouts.size(), wide_screen);
     switch (super.split_layout)
     {
       case Wide: split_layout = wide_screen; break;
@@ -214,17 +219,19 @@ public final class Config extends ConfigPrefs
 
   public int current_layout_index()
   {
-    return (wide_screen)
-            ? _current_layout_id_wide : _current_layout_id_narrow;
+    return _groups.current(wide_screen
+        ? _current_layout_id_wide : _current_layout_id_narrow);
   }
 
   public void set_current_layout(int l)
   {
+    _current_special_layout = null;
+    if (_groups.select_for_app(l))
+      return;
     if (wide_screen)
       _current_layout_id_wide = l;
     else
       _current_layout_id_narrow = l;
-    _current_special_layout = null;
     SharedPreferences.Editor e = _prefs.edit();
     e.putInt("current_layout_portrait", _current_layout_id_narrow);
     e.putInt("current_layout_landscape", _current_layout_id_wide);
@@ -234,7 +241,8 @@ public final class Config extends ConfigPrefs
   public void incr_current_layout(int delta)
   {
     int s = layouts.size();
-    set_current_layout((current_layout_index() + delta + s) % s);
+    if (s > 0)
+      set_current_layout(_groups.next(current_layout_index(), delta, s));
   }
 
   public void set_special_layout(KeyboardData l)

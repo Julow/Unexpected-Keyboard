@@ -14,6 +14,7 @@ public final class EditorConfig
   /** Key that replaces the "ENTER" key. Might be [null] to not replace the
       enter key. */
   public KeyValue enter_key_replacement = null;
+  public String packageName;
   public int actionId;
   /** Whether selection mode turns on automatically when text is selected. */
   public boolean selection_mode_enabled = true;
@@ -47,6 +48,7 @@ public final class EditorConfig
 
   public void refresh(EditorInfo info, Resources res)
   {
+    packageName = info.packageName;
     int inputType = info.inputType & InputType.TYPE_MASK_CLASS;
     int options = info.imeOptions;
     /* Selection mode.

@@ -10,6 +10,25 @@ Put initial contents into your file in one of these ways:
 
 When you have prepared suitable XML code in one of these ways, copy it to the clipboard and paste it into Unexpected Keyboard.
 
+## Per-app layouts
+
+In _Settings → Layout → Per-app layouts_, enable the feature and open
+_Choose apps and layouts_. Select an app or enter its Android package name.
+Choose one starting layout or select several to form a group. Use _All other
+apps_ to set a default group. _Clear rule_ removes a single assignment.
+
+For example, with four layouts, assign the first two to _All other apps_ and
+the last two to a remote desktop client. When the client requests the keyboard,
+it starts on layout 3. Switching forward goes to 4, then back to 3. Returning
+to an ordinary text field restores the previous choice from the default group.
+
+Groups follow the order of the layout list. Both `switch_forward` and
+`switch_backward` stay inside a group, including when used in macros. Selecting
+only one starting layout still allows switching through all layouts manually.
+The keyboard uses the package of the local input field, so apps running inside
+a remote session share the same rule. Numeric and PIN fields keep their usual
+keyboard behavior.
+
 ## XML language overview
 A layout XML file comprises tags that start with `<` and end with `>`.
 * Every layout file starts with this declaration:

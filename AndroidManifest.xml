@@ -37,8 +37,13 @@
     </activity>
   </application>
 
-  <!-- To query enabled input methods for voice IME detection -->
   <queries>
+    <!-- Only launchable apps are listed in the layout group picker. -->
+    <intent>
+      <action android:name="android.intent.action.MAIN" />
+      <category android:name="android.intent.category.LAUNCHER" />
+    </intent>
+    <!-- To query enabled input methods for voice IME detection -->
     <intent>
       <action android:name="android.view.InputMethod" />
     </intent>
