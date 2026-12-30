@@ -124,4 +124,13 @@
     <string name="pref_show_number_row_no_number_row">নম্বর সারি নেই</string>
     <string name="pref_show_number_row_no_symbols">প্রতীক ছাড়া নম্বর সারি</string>
     <string name="pref_show_number_row_symbols">প্রতীক সহ নম্বর সারি</string>
+    <string name="pref_category_suggestions">পরামর্শ</string>
+    <string name="pref_suggestions_summary">শব্দ সম্পূর্ণকরণ এবং বানান পরীক্ষণ সক্ষম করুন</string>
+    <string name="pref_space_bar_auto_complete_title">স্পেস বার দিয়ে অটোকমপ্লিট</string>
+    <string name="pref_space_bar_auto_complete_summary">স্পেস টিপে সেরা পরামর্শটি লিখুন</string>
+    <string name="pref_suggestions_add_space_title">স্বয়ংক্রিয়ভাবে একটি স্পেস যোগ হবে</string>
+    <string name="pref_suggestions_add_space_summary">নির্বাচিত শব্দটির পরে একটি স্পেস ক্যারেক্টার যোগ করুন</string>
+    <string name="pref_change_method_key_replacement_title">ইনপুট পদ্ধতিগুলোর মধ্যে অদলবদল করা</string>
+    <string name="pref_suggestions_title">পরামর্শ</string>
+    <string name="pref_slider_sensitivity_title">স্পেস বার স্লাইডারের সংবেদনশীলতা</string>
 </resources>
