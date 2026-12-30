@@ -4,6 +4,7 @@ import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.util.DisplayMetrics;
+import android.util.Log;
 import android.util.TypedValue;
 import java.util.ArrayList;
 import java.util.List;
@@ -469,5 +470,28 @@ public final class Config extends ConfigPrefs
     if (name == null || name.equals("system"))
       return new LayoutsPreference.SystemLayout();
     return new LayoutsPreference.NamedLayout(name);
+  }
+
+  public static int validate(String name, String type, String value) {
+    Class<?> typeClass;
+    /* -1: not found, 0: invalid, 1: valid */
+    int genResult = ConfigPrefs.validate(name, type, value);
+    if (genResult >= 0) {
+      return genResult;
+    }
+    boolean valid;
+    int intval;
+    switch (name) {
+      case "version":
+        valid = type.equals("int");
+        intval = ConfigPrefs.int_of_string(value, -1);
+        valid &= (intval >= 0 && intval <= CONFIG_VERSION);
+        break;
+      default:
+        /* Ignore superfluous preferences */
+        Log.w("Settings", "Unknown preference " + name);
+        return -1;
+    }
+    return valid ? 1 : 0;
   }
 }

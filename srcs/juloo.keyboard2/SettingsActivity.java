@@ -26,6 +26,7 @@ import java.io.OutputStreamWriter;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.InvalidPropertiesFormatException;
 import java.util.Map;
 import java.util.Set;
 
@@ -56,7 +57,7 @@ public class SettingsActivity extends PreferenceActivity
     importDataPreference.setOnPreferenceClickListener((Preference p) -> {
       Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
       intent.addCategory(Intent.CATEGORY_OPENABLE);
-      intent.setType("text/*");
+      intent.setType("text/plain");
       this.startActivityForResult(Intent.createChooser(intent, getString(R.string.pref_settings_import)), REQUEST_IMPORT);
 
       return true;
@@ -67,7 +68,7 @@ public class SettingsActivity extends PreferenceActivity
       Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
       intent.addCategory(Intent.CATEGORY_OPENABLE);
       intent.setType("text/plain");
-      intent.putExtra(Intent.EXTRA_TITLE, "unexpected-keyboard-prefs.txt");
+      intent.putExtra(Intent.EXTRA_TITLE, "unexpected-keyboard-prefs.json");
       this.startActivityForResult(Intent.createChooser(intent, getString(R.string.pref_settings_export)), REQUEST_EXPORT);
 
       return true;
@@ -123,7 +124,22 @@ public class SettingsActivity extends PreferenceActivity
       for (String key : allPrefs.keySet()) {
         Object value = allPrefs.get(key);
         if (value == null) continue;
-        String valueType = value.getClass().getSimpleName();
+        String valueType;
+        /* Store primitive typename */
+        switch (value.getClass().getSimpleName()) {
+          case "Integer":
+            valueType = "int";
+            break;
+          case "Float":
+            valueType = "float";
+            break;
+          case "Boolean":
+            valueType = "boolean";
+            break;
+          default:
+            valueType = value.getClass().getSimpleName();
+            break;
+        }
         JSONObject entry = new JSONObject();
         entry.put("key", key);
         entry.put("type", valueType);
@@ -141,7 +157,6 @@ public class SettingsActivity extends PreferenceActivity
     try (InputStream inputStream = this.getContentResolver().openInputStream(uri);
          BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8))) {
 
-      // Clear all existing preferences
       SharedPreferences.Editor editor = sharedPreferences.edit();
 
       StringBuilder fileContent = new StringBuilder();
@@ -156,14 +171,17 @@ public class SettingsActivity extends PreferenceActivity
         String key = entry.getString("key");
         String type = entry.getString("type");
         String value = entry.getString("value");
+        if (Config.validate(key, type, value) == 0) {
+          throw new InvalidPropertiesFormatException("Failed to validate " + key);
+        }
         switch (type) {
-          case "Integer":
+          case "int":
             editor.putInt(key, Integer.parseInt(value));
             break;
-          case "Float":
+          case "float":
             editor.putFloat(key, Float.parseFloat(value));
             break;
-          case "Boolean":
+          case "boolean":
             editor.putBoolean(key, Boolean.parseBoolean(value));
             break;
           case "String":
