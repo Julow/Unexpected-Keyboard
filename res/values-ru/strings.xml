@@ -176,4 +176,6 @@
     <string name="dictionaries_import_button">Импортировать файл словаря</string>
     <string name="dictionaries_import_success">Словарь импортирован</string>
     <string name="dictionaries_import_failed">Ошибка импорта: неправильный файл словаря</string>
+    <string name="tile_keyboard_not_selected">Выберите \"Unexpected Keyboard\" системной клавиатурой</string>
+    <string name="tile_show_keyboard">Показать клавиатуру</string>
 </resources>
