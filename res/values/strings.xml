@@ -63,6 +63,8 @@
     <string name="pref_number_entry_layout_normal">Use the main layout</string>
     <string name="pref_category_style">Style</string>
     <string name="pref_margin_bottom_title">Margin bottom</string>
+    <string name="pref_hide_navigation_buttons_title">Hide navigation buttons</string>
+    <string name="pref_hide_navigation_buttons_summary">Hide the buttons shown by Android below the keyboard to close it and to switch to another keyboard. Requires Android 15 and gesture navigation</string>
     <string name="pref_keyboard_height_title">Keyboard height</string>
     <string name="pref_horizontal_margin_title">Horizontal margin</string>
     <string name="pref_character_size_title">Label size</string>

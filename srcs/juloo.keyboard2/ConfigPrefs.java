@@ -34,6 +34,7 @@ public class ConfigPrefs
   public int margin_bottom_landscape;
   public int margin_bottom_portrait_unfolded;
   public int margin_bottom_landscape_unfolded;
+  public boolean hide_navigation_buttons;
   public int keyboard_height;
   public int keyboard_height_landscape;
   public int keyboard_height_unfolded;
@@ -81,6 +82,7 @@ public class ConfigPrefs
     margin_bottom_landscape = prefs.getInt("margin_bottom_landscape", 3);
     margin_bottom_portrait_unfolded = prefs.getInt("margin_bottom_portrait_unfolded", 7);
     margin_bottom_landscape_unfolded = prefs.getInt("margin_bottom_landscape_unfolded", 3);
+    hide_navigation_buttons = prefs.getBoolean("hide_navigation_buttons", true);
     keyboard_height = prefs.getInt("keyboard_height", 35);
     keyboard_height_landscape = prefs.getInt("keyboard_height_landscape", 50);
     keyboard_height_unfolded = prefs.getInt("keyboard_height_unfolded", 35);
