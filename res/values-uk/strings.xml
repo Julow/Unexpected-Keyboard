@@ -176,4 +176,6 @@
     <string name="dictionaries_import_button">Імпортувати файл словника</string>
     <string name="dictionaries_import_success">Словник імпортовано</string>
     <string name="dictionaries_import_failed">Помилка імпорту: Недійсний словник</string>
+    <string name="tile_keyboard_not_selected">Будь ласка, оберіть Unexpected Keyboard як систему клавіатуру</string>
+    <string name="tile_show_keyboard">Показувати клавіатуру</string>
 </resources>
