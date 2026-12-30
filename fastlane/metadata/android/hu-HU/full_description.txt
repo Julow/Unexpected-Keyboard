@@ -1,0 +1,6 @@
+A billentyűk sarkai felé húzva további karaktereket írhatsz be.
+
+Az alkalmazás eredetileg Termuxot használó programozóknak készült.
+Ma már a mindennapi gépeléshez is jól használható.
+
+Az alkalmazás reklámmentes és nyílt forráskódú.

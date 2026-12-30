@@ -8,6 +8,7 @@ import android.view.KeyEvent;
 public final class Autocapitalisation
 {
   boolean _enabled = false;
+  boolean _layout_enabled = true;
   boolean _should_enable_shift = false;
   boolean _should_disable_shift = false;
   boolean _should_update_caps_mode = false;
@@ -35,16 +36,27 @@ public final class Autocapitalisation
   {
     _ic = ic;
     EditorConfig ec = config.editor_config;
-    if (!config.autocapitalisation || ec.caps_mode == 0)
+    _caps_mode = ec.caps_mode;
+    if (!is_enabled(config))
     {
       _enabled = false;
       return;
     }
     _enabled = true;
-    _caps_mode = ec.caps_mode;
     _should_enable_shift = ec.caps_initially_enabled;
     _should_update_caps_mode = ec.caps_initially_updated;
     callback_now(true);
+  }
+
+  /** Re-apply the shift state after layout changes and handle the
+      [autocapitalisation] attribute. */
+  public void layout_changed(Config config, KeyboardData l)
+  {
+    _layout_enabled = l.autocapitalisation;
+    if (_layout_enabled)
+      unpause(is_enabled(config));
+    else
+      pause();
   }
 
   public void typed(CharSequence c)
@@ -56,12 +68,6 @@ public final class Autocapitalisation
 
   public void event_sent(int code, int meta)
   {
-    if (meta != 0)
-    {
-      _should_enable_shift = false;
-      _should_update_caps_mode = false;
-      return;
-    }
     switch (code)
     {
       case KeyEvent.KEYCODE_DEL:
@@ -70,6 +76,17 @@ public final class Autocapitalisation
         break;
       case KeyEvent.KEYCODE_ENTER:
         _cursor++;
+        break;
+      // Ignore shift key events to avoid interferences when it is disabled.
+      case KeyEvent.KEYCODE_SHIFT_LEFT:
+        return;
+      default:
+        if (meta != 0)
+        {
+          _should_enable_shift = false;
+          _should_update_caps_mode = false;
+          return;
+        }
         break;
     }
     callback(true);
@@ -134,6 +151,12 @@ public final class Autocapitalisation
       _callback.update_shift_state(_should_enable_shift, _should_disable_shift);
     }
   };
+
+  boolean is_enabled(Config config)
+  {
+    return _layout_enabled && config.autocapitalisation
+      && config.editor_config.caps_mode != 0;
+  }
 
   /** Update the shift state if [_should_update_caps_mode] is true, then call
       [_callback.update_shift_state]. This is done after a short delay to wait

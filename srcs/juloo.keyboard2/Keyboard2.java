@@ -9,6 +9,7 @@ import android.inputmethodservice.InputMethodService;
 import android.os.Build.VERSION;
 import android.os.Handler;
 import android.os.IBinder;
+import android.os.SystemClock;
 import android.text.InputType;
 import android.util.Log;
 import android.util.LogPrinter;
@@ -29,7 +30,6 @@ import juloo.cdict.Cdict;
 import juloo.keyboard2.dict.Dictionaries;
 import juloo.keyboard2.dict.DictionariesActivity;
 import juloo.keyboard2.dict.DictionarySwitcher;
-import juloo.keyboard2.prefs.LayoutsPreference;
 import juloo.keyboard2.suggestions.CandidatesView;
 import juloo.keyboard2.suggestions.Suggestions;
 
@@ -42,10 +42,7 @@ public class Keyboard2 extends InputMethodService
   private CandidatesView _candidates_view;
   private Suggestions _suggestions;
   private KeyEventHandler _keyeventhandler;
-  /** If not 'null', the layout to use instead of [_config.current_layout]. */
-  private KeyboardData _currentSpecialLayout;
-  /** Layout associated with the currently selected locale. Not 'null'. */
-  private KeyboardData _localeTextLayout;
+
   /** Installed and current locales. */
   private Dictionaries _dictionaries;
   private ViewGroup _emojiPane = null;
@@ -56,74 +53,29 @@ public class Keyboard2 extends InputMethodService
 
   private FoldStateTracker _foldStateTracker;
 
-  /** Layout currently visible before it has been modified. */
-  KeyboardData current_layout_unmodified()
-  {
-    if (_currentSpecialLayout != null)
-      return _currentSpecialLayout;
-    KeyboardData layout = null;
-    int layout_i = _config.get_current_layout();
-    if (layout_i >= _config.layouts.size())
-      layout_i = 0;
-    if (layout_i < _config.layouts.size())
-      layout = _config.layouts.get(layout_i);
-    if (layout == null)
-      layout = _localeTextLayout;
-    return layout;
-  }
+  /** Show the keyboard as soon as a window gets the focus, until this time.
+      Static because the keyboard might not be running yet. */
+  private static long _show_on_next_input_until = 0;
 
-  /** Layout currently visible. */
-  KeyboardData current_layout()
+  void set_layout(KeyboardData l)
   {
-    if (_currentSpecialLayout != null)
-      return _currentSpecialLayout;
-    return LayoutModifier.modify_layout(current_layout_unmodified());
-  }
-
-  void setTextLayout(int l)
-  {
-    _config.set_current_layout(l);
-    _currentSpecialLayout = null;
-    // The active dictionary depends on the current layout.
-    refresh_current_dictionary();
-    refresh_candidates_view();
-    _keyboard_layout_view.setKeyboard(current_layout());
+    _keyboard_layout_view.setKeyboard(l);
+    _keyeventhandler.layout_changed(l);
   }
 
   void incrTextLayout(int delta)
   {
-    int s = _config.layouts.size();
-    setTextLayout((_config.get_current_layout() + delta + s) % s);
+    _config.incr_current_layout(delta);
+    // The active dictionary depends on the current layout.
+    refresh_current_dictionary();
+    refresh_candidates_view();
+    set_layout(_config.current_layout());
   }
 
   void setSpecialLayout(KeyboardData l)
   {
-    _currentSpecialLayout = l;
-    _keyboard_layout_view.setKeyboard(l);
-  }
-
-  KeyboardData loadLayout(int layout_id)
-  {
-    return KeyboardData.load(getResources(), layout_id);
-  }
-
-  /** Load a layout that contains a numpad. */
-  KeyboardData loadNumpad(int layout_id)
-  {
-    return LayoutModifier.modify_numpad(KeyboardData.load(getResources(), layout_id),
-        current_layout_unmodified());
-  }
-
-  KeyboardData loadNumericLayout()
-  {
-    return loadNumpad(_config.orientation_landscape ?
-        R.xml.numeric_landscape : R.xml.numeric);
-  }
-
-  KeyboardData loadPinentry(int layout_id)
-  {
-    return LayoutModifier.modify_pinentry(KeyboardData.load(getResources(), layout_id),
-        current_layout_unmodified());
+    _config.set_special_layout(l);
+    set_layout(l);
   }
 
   @Override
@@ -139,7 +91,7 @@ public class Keyboard2 extends InputMethodService
     _config = Config.globalConfig();
     Receiver recvr = this.new Receiver();
     _suggestions = new Suggestions(recvr, _config);
-    _keyeventhandler = new KeyEventHandler(recvr, _suggestions);
+    _keyeventhandler = new KeyEventHandler(_config, recvr, _suggestions);
     KeyValue.Stateful._handler = recvr;
     _config.handler = _keyeventhandler;
     prefs.registerOnSharedPreferenceChangeListener(this);
@@ -171,19 +123,7 @@ public class Keyboard2 extends InputMethodService
 
   private void refreshSubtypeImm()
   {
-    _config.shouldOfferVoiceTyping = true;
-    KeyboardData default_layout = null;
-    _config.device_locales = DeviceLocales.load(this);
-    if (_config.device_locales.default_ != null)
-    {
-      String layout_name = _config.device_locales.default_.default_layout;
-      if (layout_name != null)
-        default_layout = LayoutsPreference.layout_of_string(getResources(), layout_name);
-    }
-    _config.extra_keys_subtype = _config.device_locales.extra_keys();
-    if (default_layout == null)
-      default_layout = loadLayout(R.xml.latn_qwerty_us);
-    _localeTextLayout = default_layout;
+    _config.refresh_device_locale(getResources(), DeviceLocales.load(this));
   }
 
   private void refresh_current_dictionary()
@@ -209,7 +149,7 @@ public class Keyboard2 extends InputMethodService
   private void refresh_candidates_view()
   {
     boolean should_show =
-      _config.suggestions_enabled
+      _config.suggestions
       && _config.editor_config.should_show_candidates_view
       && !_config.split_layout;
     if (should_show)
@@ -220,8 +160,8 @@ public class Keyboard2 extends InputMethodService
     _candidates_view.setVisibility(should_show ? View.VISIBLE : View.GONE);
   }
 
-  /** Might re-create the keyboard view. [_keyboard_layout_view.setKeyboard()] and
-      [setInputView()] must be called soon after. */
+  /** Might re-create the keyboard view. [set_layout()] and [setInputView()]
+      must be called soon after. */
   private void refresh_config()
   {
     int prev_theme = _config.theme;
@@ -243,20 +183,38 @@ public class Keyboard2 extends InputMethodService
     refresh_candidates_view();
   }
 
-  private KeyboardData refresh_special_layout()
+  /** Show the keyboard when the window below the current one gets the focus
+      back. Showing it right now would have no effect as the system hides the
+      keyboard when the focus changes. If the keyboard is not running, the
+      system starts it at that moment. */
+  static void show_on_next_input()
   {
-    if (_config.editor_config.numeric_layout)
+    // Some windows never start input, like the lock screen. Do not show the
+    // keyboard later in an unrelated window.
+    _show_on_next_input_until = SystemClock.uptimeMillis() + 3000;
+  }
+
+  /** Show the keyboard even if no text box is focused. */
+  void show_self()
+  {
+    // No app has been connected to the keyboard yet.
+    if (getCurrentInputEditorInfo() == null)
+      return;
+    if (VERSION.SDK_INT < 28)
+      get_imm().showSoftInputFromInputMethod(getConnectionToken(), 0);
+    else
+      requestShowSelf(0);
+  }
+
+  @Override
+  public void onStartInput(EditorInfo info, boolean restarting)
+  {
+    super.onStartInput(info, restarting);
+    if (SystemClock.uptimeMillis() < _show_on_next_input_until)
     {
-      switch (_config.selected_number_layout)
-      {
-        case PIN:
-          return loadPinentry(_config.orientation_landscape ?
-              R.xml.pin_landscape : R.xml.pin);
-        case NUMBER:
-          return loadNumericLayout();
-      }
+      _show_on_next_input_until = 0;
+      show_self();
     }
-    return null;
   }
 
   @Override
@@ -264,9 +222,9 @@ public class Keyboard2 extends InputMethodService
   {
     _config.editor_config.refresh(info, getResources());
     refresh_config();
-    _currentSpecialLayout = refresh_special_layout();
-    _keyboard_layout_view.setKeyboard(current_layout());
-    _keyeventhandler.started(_config);
+    _config.refresh_special_layout(getResources());
+    set_layout(_config.current_layout());
+    _keyeventhandler.started();
     setInputView(_keyboard_container_view);
     Logs.debug_startup_input_view(info, _config);
   }
@@ -357,7 +315,7 @@ public class Keyboard2 extends InputMethodService
     refreshSubtypeImm();
     refresh_current_dictionary();
     refresh_candidates_view();
-    _keyboard_layout_view.setKeyboard(current_layout());
+    set_layout(_config.current_layout());
   }
 
   @Override
@@ -380,7 +338,7 @@ public class Keyboard2 extends InputMethodService
   public void onSharedPreferenceChanged(SharedPreferences _prefs, String _key)
   {
     refresh_config();
-    _keyboard_layout_view.setKeyboard(current_layout());
+    set_layout(_config.current_layout());
   }
 
   @Override
@@ -398,7 +356,8 @@ public class Keyboard2 extends InputMethodService
       return true;
     if (getResources().getConfiguration().hardKeyboardHidden
         == Configuration.HARDKEYBOARDHIDDEN_NO
-        && _config.physical_keyboard_hide)
+        && _config.physical_keyboard_behavior.equals(
+          ConfigPrefs.Physical_keyboard_behavior.Hide))
     {
       Logs.debug("Physical keyboard is present");
       return false;
@@ -437,12 +396,12 @@ public class Keyboard2 extends InputMethodService
           break;
 
         case SWITCH_TEXT:
-          _currentSpecialLayout = null;
-          _keyboard_layout_view.setKeyboard(current_layout());
+          _config.set_special_layout(null);
+          set_layout(_config.current_layout());
           break;
 
         case SWITCH_NUMERIC:
-          setSpecialLayout(loadNumericLayout());
+          setSpecialLayout(_config.load_numeric_layout(getResources()));
           break;
 
         case SWITCH_EMOJI:
@@ -495,7 +454,7 @@ public class Keyboard2 extends InputMethodService
           break;
 
         case SWITCH_GREEKMATH:
-          setSpecialLayout(loadNumpad(R.xml.greekmath));
+          setSpecialLayout(_config.load_numpad(getResources(), R.xml.greekmath));
           break;
 
         case CAPS_LOCK:
