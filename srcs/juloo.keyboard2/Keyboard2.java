@@ -157,7 +157,8 @@ public class Keyboard2 extends InputMethodService
       _candidates_view.refresh_config(_config);
       _keyeventhandler.dictionary_changed();
     }
-    _candidates_view.setVisibility(should_show ? View.VISIBLE : View.GONE);
+    boolean visible = should_show && !_config.hide_suggestions_bar;
+    _candidates_view.setVisibility(visible ? View.VISIBLE : View.GONE);
   }
 
   /** Might re-create the keyboard view. [set_layout()] and [setInputView()]

@@ -125,6 +125,8 @@
     <string name="pref_category_suggestions">Vorschläge</string>
     <string name="pref_suggestions_title">Vorschläge</string>
     <string name="pref_suggestions_summary">Vervollständigung und Rechtschreibprüfung aktivieren</string>
+    <string name="pref_hide_suggestions_bar_title">Vorschläge ausblenden</string>
+    <string name="pref_hide_suggestions_bar_summary">Die Leiste über der Tastatur ausblenden. Die Wortvervollständigung bleibt davon unberührt.</string>
     <string name="pref_space_bar_auto_complete_title">Automatische Vervollständigung durch Leertaste</string>
     <string name="pref_space_bar_auto_complete_summary">Besten Vorschlag mit der Leertaste auswählen</string>
     <string name="pref_change_method_key_replacement_title">Zwischen Eingabemethoden wechseln</string>

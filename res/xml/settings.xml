@@ -18,6 +18,7 @@
   </PreferenceCategory>
   <PreferenceCategory android:title="@string/pref_category_suggestions">
     <CheckBoxPreference android:key="suggestions" android:defaultValue="true" android:title="@string/pref_suggestions_title" android:summary="@string/pref_suggestions_summary" />
+    <CheckBoxPreference android:key="hide_suggestions_bar" android:defaultValue="false" android:title="@string/pref_hide_suggestions_bar_title" android:summary="@string/pref_hide_suggestions_bar_summary" />
     <CheckBoxPreference android:key="space_bar_auto_complete" android:defaultValue="false" android:title="@string/pref_space_bar_auto_complete_title" android:summary="@string/pref_space_bar_auto_complete_summary" />
     <CheckBoxPreference android:key="suggestions_add_space" android:defaultValue="true" android:title="@string/pref_suggestions_add_space_title" android:summary="@string/pref_suggestions_add_space_summary" />
   </PreferenceCategory>

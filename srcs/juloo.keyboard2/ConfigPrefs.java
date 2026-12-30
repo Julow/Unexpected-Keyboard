@@ -10,6 +10,7 @@ public class ConfigPrefs
   public Numpad_layout numpad_layout;
   public Split_layout split_layout;
   public boolean suggestions;
+  public boolean hide_suggestions_bar;
   public boolean space_bar_auto_complete;
   public boolean suggestions_add_space;
   public float swipe_dist;
@@ -57,6 +58,7 @@ public class ConfigPrefs
     numpad_layout = Numpad_layout.of_string(prefs.getString("numpad_layout", "high_first"), Numpad_layout.High_first);
     split_layout = Split_layout.of_string(prefs.getString("split_layout", "wide"), Split_layout.Wide);
     suggestions = prefs.getBoolean("suggestions", true);
+    hide_suggestions_bar = prefs.getBoolean("hide_suggestions_bar", false);
     space_bar_auto_complete = prefs.getBoolean("space_bar_auto_complete", false);
     suggestions_add_space = prefs.getBoolean("suggestions_add_space", true);
     swipe_dist = float_of_string(prefs.getString("swipe_dist", "15"), 15.0f);
