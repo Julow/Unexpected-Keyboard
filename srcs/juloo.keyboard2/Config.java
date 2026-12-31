@@ -58,6 +58,8 @@ public final class Config extends ConfigPrefs
   public boolean clipboard_history_enabled;
   public int floating_x_dp;
   public int floating_y_dp;
+  public float floating_width_scale;
+  public float floating_height_scale;
 
   // Dynamically set
   /** Configuration options implied by the connected editor. */
@@ -163,6 +165,8 @@ public final class Config extends ConfigPrefs
     clipboard_history_enabled = _prefs.getBoolean("clipboard_history_enabled", false);
     floating_x_dp = _prefs.getInt("floating_x_dp", 12);
     floating_y_dp = _prefs.getInt("floating_y_dp", 120);
+    floating_width_scale = _prefs.getFloat("floating_width_scale", 1f);
+    floating_height_scale = _prefs.getFloat("floating_height_scale", 1f);
     _current_layout_id_narrow = _prefs.getInt("current_layout_portrait", 0);
     _current_layout_id_wide = _prefs.getInt("current_layout_landscape", 0);
     float screen_width_dp = dm.widthPixels / dm.density;
