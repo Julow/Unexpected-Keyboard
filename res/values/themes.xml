@@ -51,7 +51,7 @@
     <item name="android:forceDarkAllowed">false</item>
     <item name="navigationBarColor">?attr/colorKeyboard</item>
     <item name="windowLightNavigationBar">?attr/android:isLightTheme</item>
-    <item name="keyBorderRadius">5dp</item>
+    <item name="keyBorderRadius">12dp</item>
     <item name="keyBorderWidth">0dp</item>
     <item name="keyBorderWidthActivated">0dp</item>
     <item name="keyBorderWidthAction">?attr/keyBorderWidth</item>
@@ -63,48 +63,50 @@
     <item name="clipboard_divider_color" type="color">?attr/colorKey</item>
     <item name="clipboard_divider_height">1px</item>
     <item name="suggestions_background">?attr/colorKeyboard</item>
-    <item name="suggestions_border_radius">?attr/keyBorderRadius</item>
+    <item name="suggestions_border_radius">20dp</item>
   </style>
   <style name="Dark" parent="BaseTheme">
     <item name="android:isLightTheme">false</item>
-    <item name="colorKeyboard">#1b1b1b</item>
-    <item name="colorKey">#333333</item>
-    <item name="colorKeyActivated">#1b1b1b</item>
-    <item name="colorKeyAction">#262626</item>
-    <item name="colorKeySpaceBar">#2b2b2b</item>
-    <item name="keyBorderWidth">1.2dp</item>
+    <item name="colorKeyboard">#202124</item>
+    <item name="colorKey">#3c4043</item>
+    <item name="colorKeyActivated">#5f6368</item>
+    <item name="colorKeyAction">#2f3133</item>
+    <item name="colorKeySpaceBar">#4a4d51</item>
+    <item name="keyBorderWidth">0dp</item>
     <item name="keyBorderWidthActivated">0dp</item>
     <item name="keyBorderWidthAction">0dp</item>
     <item name="keyBorderWidthSpaceBar">0dp</item>
-    <item name="keyBorderColorBottom">#404040</item>
-    <item name="colorLabel">#ffffff</item>
-    <item name="colorLabelActivated">#3399ff</item>
-    <item name="colorLabelLocked">#33cc33</item>
-    <item name="colorSubLabel">#cccccc</item>
-    <item name="emoji_button_bg" type="color">#202020</item>
-    <item name="emoji_color" type="color">#ffffff</item>
+    <item name="keyBorderColorBottom">#00000000</item>
+    <item name="colorLabel">#e8eaed</item>
+    <item name="colorLabelActivated">#8ab4f8</item>
+    <item name="colorLabelLocked">#34a853</item>
+    <item name="colorSubLabel">#9aa0a6</item>
+    <item name="emoji_button_bg" type="color">#2a2b2e</item>
+    <item name="emoji_color" type="color">#e8eaed</item>
+    <item name="clipboard_divider_color" type="color">#3c4043</item>
   </style>
   <style name="Light" parent="BaseTheme">
     <item name="android:isLightTheme">true</item>
-    <item name="colorKeyboard">#e3e3e3</item>
-    <item name="colorKey">#cccccc</item>
-    <item name="colorKeyActivated">#e3e3e3</item>
-    <item name="colorKeyAction">#d9d9d9</item>
-    <item name="colorKeySpaceBar">#dedede</item>
-    <item name="keyBorderWidth">0.6dp</item>
+    <item name="colorKeyboard">#e8eaed</item>
+    <item name="colorKey">#ffffff</item>
+    <item name="colorKeyActivated">#d3d6da</item>
+    <item name="colorKeyAction">#d7dbe0</item>
+    <item name="colorKeySpaceBar">#ffffff</item>
+    <item name="keyBorderWidth">0dp</item>
     <item name="keyBorderWidthActivated">0dp</item>
     <item name="keyBorderWidthAction">0dp</item>
     <item name="keyBorderWidthSpaceBar">0dp</item>
-    <item name="keyBorderColorLeft">#cccccc</item>
-    <item name="keyBorderColorTop">#eeeeee</item>
-    <item name="keyBorderColorRight">#cccccc</item>
-    <item name="keyBorderColorBottom">#aaaaaa</item>
-    <item name="colorLabel">#000000</item>
-    <item name="colorLabelActivated">#0066cc</item>
-    <item name="colorLabelLocked">#33cc33</item>
-    <item name="colorSubLabel">#333333</item>
-    <item name="emoji_button_bg">#dedede</item>
-    <item name="emoji_color">#000000</item>
+    <item name="keyBorderColorLeft">#00000000</item>
+    <item name="keyBorderColorTop">#00000000</item>
+    <item name="keyBorderColorRight">#00000000</item>
+    <item name="keyBorderColorBottom">#00000000</item>
+    <item name="colorLabel">#202124</item>
+    <item name="colorLabelActivated">#1a73e8</item>
+    <item name="colorLabelLocked">#188038</item>
+    <item name="colorSubLabel">#5f6368</item>
+    <item name="emoji_button_bg">#f1f3f4</item>
+    <item name="emoji_color">#202124</item>
+    <item name="clipboard_divider_color" type="color">#dadce0</item>
   </style>
   <style name="Black" parent="BaseTheme">
     <item name="android:isLightTheme">false</item>
