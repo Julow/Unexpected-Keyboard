@@ -1,6 +1,7 @@
 package juloo.keyboard2;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -13,10 +14,10 @@ public final class LayoutGroups
   public static final String KEY = "layout_groups";
   public static final String DEFAULT = "";
 
-  private String _app = DEFAULT;
-  private List<Integer> _group = new ArrayList<>();
+  private String _selection_key;
+  private List<Integer> _group = Collections.emptyList();
   private int _selected = -1;
-  private boolean _wide;
+  private Set<String> _selections = Collections.emptySet();
 
   public static String member(String app, int index)
   {
@@ -25,21 +26,60 @@ public final class LayoutGroups
 
   public static List<Integer> members(Set<String> rules, String app, int count)
   {
+    if (rules.isEmpty())
+      return Collections.emptyList();
     List<Integer> result = new ArrayList<>();
-    if (!rules.isEmpty())
-      for (int i = 0; i < count; i++)
-        if (rules.contains(member(app, i)))
-          result.add(i);
+    for (int i = 0; i < count; i++)
+      if (rules.contains(member(app, i)))
+        result.add(i);
     return result;
   }
 
-  /** Keep associations with later layouts when an earlier one is deleted. */
+  /** SharedPreferences owns the original set. Only edit a fresh copy. */
+  public static Set<String> without(Set<String> entries, String key)
+  {
+    Set<String> result = new HashSet<>();
+    String prefix = key + ":";
+    for (String entry : entries)
+      if (!entry.startsWith(prefix))
+        result.add(entry);
+    return result;
+  }
+
+  private static String package_name(String entry)
+  {
+    int sep = entry.indexOf(':');
+    return sep > 0 ? entry.substring(0, sep) : DEFAULT;
+  }
+
+  public static Set<String> configured_apps(Set<String> rules)
+  {
+    Set<String> apps = new HashSet<>();
+    for (String rule : rules)
+      apps.add(package_name(rule));
+    return apps;
+  }
+
+  /** A change to the default rule only affects apps using that rule. */
+  public static Set<String> reset_rule(Set<String> selections, String app, Set<String> rules)
+  {
+    if (!app.isEmpty())
+      return without(selections, app);
+    Set<String> configured = configured_apps(rules);
+    Set<String> result = new HashSet<>();
+    for (String entry : selections)
+      if (configured.contains(package_name(entry)))
+        result.add(entry);
+    return result;
+  }
+
+  /** Both rules and remembered selections end in a layout index. */
   public static Set<String> remove_layout(Set<String> rules, int index)
   {
     Set<String> result = new HashSet<>();
     for (String rule : rules)
     {
-      int sep = rule.indexOf(':');
+      int sep = rule.lastIndexOf(':');
       if (sep < 0)
         continue;
       try
@@ -53,23 +93,32 @@ public final class LayoutGroups
     return result;
   }
 
+  public void refresh(Set<String> rules, String app, int count, boolean wide,
+      Set<String> selections)
+  {
+    _selections = selections;
+    refresh(rules, app, count, wide);
+  }
+
   public void refresh(Set<String> rules, String app, int count, boolean wide)
   {
     if (app == null)
       app = DEFAULT;
-    List<Integer> group = members(rules, app, count);
-    if (group.isEmpty() && !app.isEmpty())
-    {
-      app = DEFAULT;
-      group = members(rules, DEFAULT, count);
-    }
-    // Restarts and focus changes within one app keep a manual selection.
-    if (!_app.equals(app) || !_group.equals(group) || _wide != wide ||
-        _selected >= count)
-      _selected = (app.isEmpty() && group.size() != 1) ? -1 : group.get(0);
-    _app = app;
-    _group = group;
-    _wide = wide;
+    _selection_key = app.isEmpty() ? null : app + (wide ? ":wide" : ":narrow");
+    _group = members(rules, app, count);
+    boolean explicit = !_group.isEmpty() && !app.isEmpty();
+    if (_group.isEmpty() && !app.isEmpty())
+      _group = members(rules, DEFAULT, count);
+    _selected = (explicit || _group.size() == 1) ? _group.get(0) : -1;
+    // Sharing a rule does not mean sharing a manual choice. Single-layout
+    // rules only set the initial layout, so a manual choice can be outside it.
+    if (_selection_key != null)
+      for (int i : members(_selections, _selection_key, count))
+        if (_group.size() < 2 || _group.contains(i))
+        {
+          _selected = i;
+          break;
+        }
   }
 
   public int current(int saved)
@@ -91,9 +140,13 @@ public final class LayoutGroups
 
   public boolean select_for_app(int index)
   {
-    if (_selected < 0)
+    if (_selection_key == null)
       return false;
+    _selections = without(_selections, _selection_key);
+    _selections.add(member(_selection_key, index));
     _selected = index;
     return true;
   }
+
+  public Set<String> selections() { return _selections; }
 }

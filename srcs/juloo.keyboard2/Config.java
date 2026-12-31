@@ -1,12 +1,12 @@
 package juloo.keyboard2;
 
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.util.DisplayMetrics;
 import android.util.TypedValue;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -14,6 +14,7 @@ import juloo.cdict.Cdict;
 import juloo.keyboard2.dict.Dictionaries;
 import juloo.keyboard2.prefs.CustomExtraKeysPreference;
 import juloo.keyboard2.prefs.ExtraKeysPreference;
+import juloo.keyboard2.prefs.LayoutGroupsPreference;
 import juloo.keyboard2.prefs.LayoutsPreference;
 
 public final class Config extends ConfigPrefs
@@ -40,6 +41,7 @@ public final class Config extends ConfigPrefs
   /** [null] represent the [system] layout. */
   public List<KeyboardData> layouts;
   private final LayoutGroups _groups = new LayoutGroups();
+  private SharedPreferences _layout_selections;
   public boolean show_numpad = false;
   public float swipe_dist_px;
   public float slide_step_px;
@@ -165,9 +167,6 @@ public final class Config extends ConfigPrefs
     _current_layout_id_wide = _prefs.getInt("current_layout_landscape", 0);
     float screen_width_dp = dm.widthPixels / dm.density;
     wide_screen = screen_width_dp >= WIDE_DEVICE_THRESHOLD;
-    _groups.refresh(app_layouts_enabled
-        ? _prefs.getStringSet(LayoutGroups.KEY, Collections.emptySet())
-        : Collections.emptySet(), editor_config.packageName, layouts.size(), wide_screen);
     switch (super.split_layout)
     {
       case Wide: split_layout = wide_screen; break;
@@ -177,6 +176,15 @@ public final class Config extends ConfigPrefs
   }
 
   /** Current layout. */
+
+  void refresh_layout_group(Context context)
+  {
+    _layout_selections = app_layouts_enabled
+        ? LayoutGroupsPreference.selections(context) : null;
+    _groups.refresh(LayoutGroupsPreference.read(app_layouts_enabled ? _prefs : null),
+        app_layouts_enabled ? editor_config.packageName : null, layouts.size(),
+        wide_screen, LayoutGroupsPreference.read(_layout_selections));
+  }
 
   public void refresh_device_locale(Resources res, DeviceLocales locs)
   {
@@ -227,7 +235,10 @@ public final class Config extends ConfigPrefs
   {
     _current_special_layout = null;
     if (_groups.select_for_app(l))
+    {
+      LayoutGroupsPreference.write(_layout_selections, _groups.selections());
       return;
+    }
     if (wide_screen)
       _current_layout_id_wide = l;
     else

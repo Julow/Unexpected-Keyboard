@@ -17,10 +17,15 @@ _Choose apps and layouts_. Select an app or enter its Android package name.
 Choose one starting layout or select several to form a group. Use _All other
 apps_ to set a default group. _Clear rule_ removes a single assignment.
 
-For example, with four layouts, assign the first two to _All other apps_ and
-the last two to a remote desktop client. When the client requests the keyboard,
-it starts on layout 3. Switching forward goes to 4, then back to 3. Returning
-to an ordinary text field restores the previous choice from the default group.
+Each app remembers its last manual choice, even if it shares the default group
+with other apps or has no rule. For example, assign layouts 1 and 2 to a chat
+app and layouts 3 and 4 to a remote desktop client. Switch to 2 in chat and
+4 in the client. Returning to chat restores 2. Opening the client restores 4.
+
+The keyboard saves choices separately for narrow and wide screens on this
+device. They survive a keyboard restart and are available after unlocking.
+Changing a rule resets the choices for the apps it covers. Turning the feature
+off restores the usual shared layout selection.
 
 Groups follow the order of the layout list. Both `switch_forward` and
 `switch_backward` stay inside a group, including when used in macros. Selecting

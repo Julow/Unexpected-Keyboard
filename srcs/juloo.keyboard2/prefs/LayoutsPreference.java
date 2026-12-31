@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Set;
 import juloo.keyboard2.*;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -102,11 +103,16 @@ public class LayoutsPreference extends ListGroupPreference<LayoutsPreference.Lay
   @Override
   void remove_item(int i)
   {
-    SharedPreferences prefs = getSharedPreferences();
-    if (prefs.contains(LayoutGroups.KEY))
-      prefs.edit().putStringSet(LayoutGroups.KEY, LayoutGroups.remove_layout(
-          prefs.getStringSet(LayoutGroups.KEY, Collections.emptySet()), i)).apply();
+    remove_from_groups(getSharedPreferences(), i);
+    remove_from_groups(LayoutGroupsPreference.selections(getContext()), i);
     super.remove_item(i);
+  }
+
+  private static void remove_from_groups(SharedPreferences prefs, int index)
+  {
+    Set<String> entries = LayoutGroupsPreference.read(prefs);
+    if (!entries.isEmpty())
+      LayoutGroupsPreference.write(prefs, LayoutGroups.remove_layout(entries, index));
   }
 
   String label_of_layout(Layout l)

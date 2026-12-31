@@ -4,15 +4,17 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
+import android.os.Build;
+import android.os.UserManager;
 import android.preference.Preference;
 import android.util.AttributeSet;
 import android.widget.EditText;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -31,27 +33,43 @@ public class LayoutGroupsPreference extends Preference
 
   private Set<String> rules()
   {
-    return getPersistedStringSet(Collections.emptySet());
+    return read(getSharedPreferences());
+  }
+
+  /** Manual choices can identify apps without an explicit rule. Keep them
+      out of direct boot storage and device backups. */
+  public static SharedPreferences selections(Context context)
+  {
+    if (Build.VERSION.SDK_INT >= 24 && !context.getSystemService(UserManager.class).isUserUnlocked())
+      return null;
+    return context.getSharedPreferences("layout_selections", Context.MODE_PRIVATE);
+  }
+
+  public static Set<String> read(SharedPreferences prefs)
+  {
+    return prefs == null ? Collections.emptySet()
+        : prefs.getStringSet(LayoutGroups.KEY, Collections.emptySet());
+  }
+
+  public static void write(SharedPreferences prefs, Set<String> entries)
+  {
+    if (prefs != null)
+      prefs.edit().putStringSet(LayoutGroups.KEY, entries).apply();
   }
 
   @Override
   protected void onClick()
   {
     Activity activity = (Activity)getContext();
-    Set<String> configured = new HashSet<>();
-    for (String rule : rules())
-    {
-      int sep = rule.indexOf(':');
-      if (sep > 0)
-        configured.add(rule.substring(0, sep));
-    }
+    Set<String> configured = LayoutGroups.configured_apps(rules());
     new Thread(() -> {
       PackageManager pm = activity.getPackageManager();
       Intent intent = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
       Map<String, String> labels = new HashMap<>();
       // Keep rules editable even if the package is no longer installed.
       for (String pkg : configured)
-        labels.put(pkg, pkg);
+        if (!pkg.isEmpty())
+          labels.put(pkg, pkg);
       for (ResolveInfo app : pm.queryIntentActivities(intent, 0))
       {
         String pkg = app.activityInfo.packageName;
@@ -67,25 +85,18 @@ public class LayoutGroupsPreference extends Preference
       labels.put(LayoutGroups.DEFAULT, activity.getString(R.string.pref_other_apps));
       activity.runOnUiThread(() -> {
         if (!activity.isFinishing() && !activity.isDestroyed())
-          pick_app(packages, labels);
+          pick_app(packages, labels, configured);
       });
     }).start();
   }
 
-  private void pick_app(List<String> packages, Map<String, String> labels)
+  private void pick_app(List<String> packages, Map<String, String> labels, Set<String> configured)
   {
     String[] entries = new String[packages.size()];
-    Set<String> rules = rules();
     for (int i = 0; i < entries.length; i++)
     {
       String pkg = packages.get(i);
-      entries[i] = labels.get(pkg);
-      for (String rule : rules)
-        if (rule.startsWith(pkg + ":"))
-        {
-          entries[i] = "✓ " + entries[i];
-          break;
-        }
+      entries[i] = (configured.contains(pkg) ? "✓ " : "") + labels.get(pkg);
     }
     new AlertDialog.Builder(getContext())
       .setTitle(R.string.pref_layout_groups)
@@ -135,13 +146,16 @@ public class LayoutGroupsPreference extends Preference
 
   private void save(String pkg, boolean[] checked)
   {
-    Set<String> updated = new HashSet<>();
-    for (String rule : rules())
-      if (!rule.startsWith(pkg + ":"))
-        updated.add(rule);
+    Set<String> previous = rules();
+    Set<String> updated = LayoutGroups.without(previous, pkg);
     for (int i = 0; i < checked.length; i++)
       if (checked[i])
         updated.add(LayoutGroups.member(pkg, i));
-    persistStringSet(updated);
+    if (!updated.equals(previous) && shouldPersist())
+    {
+      write(getSharedPreferences(), updated);
+      SharedPreferences prefs = selections(getContext());
+      write(prefs, LayoutGroups.reset_rule(read(prefs), pkg, updated));
+    }
   }
 }
