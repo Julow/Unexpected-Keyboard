@@ -56,6 +56,8 @@ public final class Config extends ConfigPrefs
   public float characterSize; // Ratio
   public int theme; // Values are R.style.*
   public boolean clipboard_history_enabled;
+  public int floating_x_dp;
+  public int floating_y_dp;
 
   // Dynamically set
   /** Configuration options implied by the connected editor. */
@@ -159,6 +161,8 @@ public final class Config extends ConfigPrefs
     extra_keys_custom = CustomExtraKeysPreference.get(_prefs);
     // Set by the keyboard itself, these have no UI and no entry in [ConfigPrefs].
     clipboard_history_enabled = _prefs.getBoolean("clipboard_history_enabled", false);
+    floating_x_dp = _prefs.getInt("floating_x_dp", 12);
+    floating_y_dp = _prefs.getInt("floating_y_dp", 120);
     _current_layout_id_narrow = _prefs.getInt("current_layout_portrait", 0);
     _current_layout_id_wide = _prefs.getInt("current_layout_landscape", 0);
     float screen_width_dp = dm.widthPixels / dm.density;

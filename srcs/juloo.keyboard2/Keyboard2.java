@@ -11,6 +11,7 @@ import android.os.Handler;
 import android.os.IBinder;
 import android.os.SystemClock;
 import android.text.InputType;
+import android.util.TypedValue;
 import android.util.Log;
 import android.util.LogPrinter;
 import android.view.*;
@@ -40,6 +41,14 @@ public class Keyboard2 extends InputMethodService
   private ViewGroup _keyboard_container_view;
   private Keyboard2View _keyboard_layout_view;
   private CandidatesView _candidates_view;
+  private View _floating_handle_bar;
+  private Drawable _normal_keyboard_background;
+  private boolean _floating_dragging = false;
+  private float _float_drag_last_x;
+  private float _float_drag_last_y;
+  private float _float_drag_start_x;
+  private float _float_drag_start_y;
+  private long _float_drag_start_time;
   private Suggestions _suggestions;
   private KeyEventHandler _keyeventhandler;
 
@@ -114,6 +123,9 @@ public class Keyboard2 extends InputMethodService
     _keyboard_container_view = (ViewGroup)inflate_view(R.layout.keyboard);
     _keyboard_layout_view = (Keyboard2View)_keyboard_container_view.findViewById(R.id.keyboard_view);
     _candidates_view = (CandidatesView)_keyboard_container_view.findViewById(R.id.candidates_view);
+    _floating_handle_bar = _keyboard_container_view.findViewById(R.id.floating_handle_bar);
+    _normal_keyboard_background = _keyboard_container_view.getBackground();
+    setup_floating_handle();
   }
 
   InputMethodManager get_imm()
@@ -175,10 +187,8 @@ public class Keyboard2 extends InputMethodService
       _clipboard_pane = null;
       setInputView(_keyboard_container_view);
     }
-    // Set keyboard background opacity
-    Drawable bg = _keyboard_container_view.getBackground().mutate();
-    bg.setAlpha(_config.keyboardOpacity);
-    _keyboard_container_view.setBackground(bg);
+    apply_floating_style();
+    updateSoftInputWindowLayoutParams();
     _keyboard_layout_view.reset();
     refresh_candidates_view();
   }
@@ -266,14 +276,86 @@ public class Keyboard2 extends InputMethodService
     }
     updateLayoutHeightOf(window, ViewGroup.LayoutParams.MATCH_PARENT);
     final View inputArea = window.findViewById(android.R.id.inputArea);
+    View inputParent = (View)inputArea.getParent();
+    boolean floating = _config != null && _config.floating_keyboard && !isFullscreenMode();
+    if (floating)
+    {
+      android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
+      int width = (int)(dm.widthPixels * (_config.orientation_landscape ? 0.58f : 0.92f));
+      int x = (int)TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP,
+          _config.floating_x_dp, dm);
+      int y = (int)TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP,
+          _config.floating_y_dp, dm);
+      int padding = dp(6);
+      int maxX = Math.max(0, dm.widthPixels - width);
+      if (x > maxX) x = maxX;
+      if (y < 0) y = 0;
+      updateLayoutHeightOf(inputParent, ViewGroup.LayoutParams.WRAP_CONTENT);
+      updateLayoutWidthOf(inputParent, width);
+      updateLayoutGravityOf(inputParent, Gravity.BOTTOM | Gravity.START);
+      updateLayoutMarginsOf(inputParent, x, 0, 0, y);
+      inputParent.setPadding(padding, padding, padding, padding);
+    }
+    else
+    {
+      updateLayoutHeightOf(
+              inputParent,
+              isFullscreenMode()
+                      ? ViewGroup.LayoutParams.MATCH_PARENT
+                      : ViewGroup.LayoutParams.WRAP_CONTENT);
+      updateLayoutWidthOf(inputParent, ViewGroup.LayoutParams.MATCH_PARENT);
+      updateLayoutGravityOf(inputParent, Gravity.BOTTOM);
+      updateLayoutMarginsOf(inputParent, 0, 0, 0, 0);
+      inputParent.setPadding(0, 0, 0, 0);
+    }
+  }
 
-    updateLayoutHeightOf(
-            (View) inputArea.getParent(),
-            isFullscreenMode()
-                    ? ViewGroup.LayoutParams.MATCH_PARENT
-                    : ViewGroup.LayoutParams.WRAP_CONTENT);
-    updateLayoutGravityOf((View) inputArea.getParent(), Gravity.BOTTOM);
+  private int dp(float v)
+  {
+    return (int)TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP,
+        v, getResources().getDisplayMetrics());
+  }
 
+  private static void updateLayoutWidthOf(final View view, final int layoutWidth)
+  {
+    final ViewGroup.LayoutParams params = view.getLayoutParams();
+    if (params != null && params.width != layoutWidth)
+    {
+      params.width = layoutWidth;
+      view.setLayoutParams(params);
+    }
+  }
+
+  private static void updateLayoutMarginsOf(final View view,
+      int left, int top, int right, int bottom)
+  {
+    final ViewGroup.LayoutParams lp = view.getLayoutParams();
+    if (lp instanceof FrameLayout.LayoutParams)
+    {
+      final FrameLayout.LayoutParams params = (FrameLayout.LayoutParams)lp;
+      if (params.leftMargin != left || params.topMargin != top
+          || params.rightMargin != right || params.bottomMargin != bottom)
+      {
+        params.leftMargin = left;
+        params.topMargin = top;
+        params.rightMargin = right;
+        params.bottomMargin = bottom;
+        view.setLayoutParams(params);
+      }
+    }
+    else if (lp instanceof LinearLayout.LayoutParams)
+    {
+      final LinearLayout.LayoutParams params = (LinearLayout.LayoutParams)lp;
+      if (params.leftMargin != left || params.topMargin != top
+          || params.rightMargin != right || params.bottomMargin != bottom)
+      {
+        params.leftMargin = left;
+        params.topMargin = top;
+        params.rightMargin = right;
+        params.bottomMargin = bottom;
+        view.setLayoutParams(params);
+      }
+    }
   }
 
   private static void updateLayoutHeightOf(final Window window, final int layoutHeight) {
@@ -383,6 +465,115 @@ public class Keyboard2 extends InputMethodService
     startActivity(intent);
   }
 
+  /** Apply the floating-card background/handle and keyboard opacity. */
+  private void apply_floating_style()
+  {
+    if (_floating_handle_bar == null)
+      return;
+    boolean floating = _config.floating_keyboard && !isFullscreenMode();
+    if (floating)
+    {
+      _floating_handle_bar.setVisibility(View.VISIBLE);
+      _keyboard_container_view.setBackgroundResource(R.drawable.floating_keyboard_background);
+      _keyboard_container_view.setElevation(dp(8));
+    }
+    else
+    {
+      _floating_handle_bar.setVisibility(View.GONE);
+      if (_normal_keyboard_background != null)
+        _keyboard_container_view.setBackground(_normal_keyboard_background);
+      _keyboard_container_view.setElevation(dp(0));
+    }
+    Drawable bg = _keyboard_container_view.getBackground().mutate();
+    bg.setAlpha(_config.keyboardOpacity);
+    _keyboard_container_view.setBackground(bg);
+  }
+
+  /** Drag the handle bar to move the floating keyboard; tap it to dock back. */
+  private void setup_floating_handle()
+  {
+    if (_floating_handle_bar == null)
+      return;
+    _floating_handle_bar.setOnTouchListener(new View.OnTouchListener()
+    {
+      @Override
+      public boolean onTouch(View v, MotionEvent ev)
+      {
+        if (_config == null || !_config.floating_keyboard)
+          return false;
+        switch (ev.getActionMasked())
+        {
+          case MotionEvent.ACTION_DOWN:
+            _floating_dragging = true;
+            _float_drag_last_x = ev.getRawX();
+            _float_drag_last_y = ev.getRawY();
+            _float_drag_start_x = ev.getRawX();
+            _float_drag_start_y = ev.getRawY();
+            _float_drag_start_time = SystemClock.uptimeMillis();
+            return true;
+          case MotionEvent.ACTION_MOVE:
+            if (!_floating_dragging)
+              return false;
+            float dx = ev.getRawX() - _float_drag_last_x;
+            float dy = ev.getRawY() - _float_drag_last_y;
+            _float_drag_last_x = ev.getRawX();
+            _float_drag_last_y = ev.getRawY();
+            float density = getResources().getDisplayMetrics().density;
+            int dxDp = (int)(dx / density);
+            int dyDp = (int)(-dy / density);
+            if (dxDp != 0 || dyDp != 0)
+              moveFloating(dxDp, dyDp);
+            return true;
+          case MotionEvent.ACTION_UP:
+            if (!_floating_dragging)
+              return false;
+            _floating_dragging = false;
+            float moved = Math.abs(ev.getRawX() - _float_drag_start_x)
+                + Math.abs(ev.getRawY() - _float_drag_start_y);
+            if (moved < 8 * getResources().getDisplayMetrics().density
+                && SystemClock.uptimeMillis() - _float_drag_start_time < 400)
+              toggleFloatingMode();
+            else
+              saveFloatingPosition();
+            return true;
+          case MotionEvent.ACTION_CANCEL:
+            _floating_dragging = false;
+            return true;
+          default:
+            return false;
+        }
+      }
+    });
+  }
+
+  void toggleFloatingMode()
+  {
+    _config.floating_keyboard = !_config.floating_keyboard;
+    DirectBootAwarePreferences.get_shared_preferences(this).edit()
+        .putBoolean("floating_keyboard", _config.floating_keyboard).apply();
+    updateSoftInputWindowLayoutParams();
+    apply_floating_style();
+    setInputView(_keyboard_container_view);
+  }
+
+  void moveFloating(int dxDp, int dyDp)
+  {
+    if (!_config.floating_keyboard)
+      return;
+    _config.floating_x_dp += dxDp;
+    _config.floating_y_dp += dyDp;
+    if (_config.floating_x_dp < 0) _config.floating_x_dp = 0;
+    if (_config.floating_y_dp < 0) _config.floating_y_dp = 0;
+    updateSoftInputWindowLayoutParams();
+  }
+
+  void saveFloatingPosition()
+  {
+    DirectBootAwarePreferences.get_shared_preferences(this).edit()
+        .putInt("floating_x_dp", _config.floating_x_dp)
+        .putInt("floating_y_dp", _config.floating_y_dp).apply();
+  }
+
   /** Not static */
   public class Receiver implements KeyEventHandler.IReceiver,
          KeyValue.Stateful.Symbol_provider, DictionarySwitcher.Callback
@@ -478,6 +669,10 @@ public class Keyboard2 extends InputMethodService
 
         case CHANGE_DICTIONARY:
           new DictionarySwitcher(Keyboard2.this, _dictionaries, this).choose();
+          break;
+
+        case TOGGLE_FLOATING:
+          Keyboard2.this.toggleFloatingMode();
           break;
       }
     }

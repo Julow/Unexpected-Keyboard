@@ -26,6 +26,7 @@ public class ConfigPrefs
   public int vibrate_duration;
   public Number_entry_layout number_entry_layout;
   public String theme;
+  public boolean floating_keyboard;
   public int label_brightness;
   public int keyboard_opacity;
   public int key_opacity;
@@ -73,6 +74,7 @@ public class ConfigPrefs
     vibrate_duration = prefs.getInt("vibrate_duration", 20);
     number_entry_layout = Number_entry_layout.of_string(prefs.getString("number_entry_layout", "pin"), Number_entry_layout.Pin);
     theme = prefs.getString("theme", "system");
+    floating_keyboard = prefs.getBoolean("floating_keyboard", false);
     label_brightness = prefs.getInt("label_brightness", 100);
     keyboard_opacity = prefs.getInt("keyboard_opacity", 100);
     key_opacity = prefs.getInt("key_opacity", 100);
