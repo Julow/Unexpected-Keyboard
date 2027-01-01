@@ -133,7 +133,8 @@ public final class KeyEventHandler
   @Override
   public void suggestion_entered(String text)
   {
-    suggestion_entered(text, _config.suggestions_add_space);
+    suggestion_entered(text,
+        _config.suggestions_add_space && _typedword.is_eol());
     _last_action = _next_last_action;
   }
 
