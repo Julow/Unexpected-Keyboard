@@ -18,8 +18,6 @@
   </PreferenceCategory>
   <PreferenceCategory android:title="@string/pref_category_suggestions">
     <CheckBoxPreference android:key="suggestions" android:defaultValue="true" android:title="@string/pref_suggestions_title" android:summary="@string/pref_suggestions_summary" />
-    <CheckBoxPreference android:key="space_bar_auto_complete" android:defaultValue="false" android:title="@string/pref_space_bar_auto_complete_title" android:summary="@string/pref_space_bar_auto_complete_summary" />
-    <CheckBoxPreference android:key="suggestions_add_space" android:defaultValue="true" android:title="@string/pref_suggestions_add_space_title" android:summary="@string/pref_suggestions_add_space_summary" />
     <PreferenceScreen android:title="@string/pref_suggestion_keys">
       <juloo.keyboard2.prefs.IntSlideBarPreference android:key="suggestions_count_left" android:defaultValue="2" min="0" max="3" android:title="@string/pref_suggestions_count_left" android:summary="%s" />
       <juloo.keyboard2.prefs.IntSlideBarPreference android:key="suggestions_count_right" android:defaultValue="2" min="0" max="3" android:title="@string/pref_suggestions_count_right" android:summary="%s" />
@@ -28,6 +26,8 @@
       <juloo.keyboard2.prefs.SlideBarPreference android:key="suggestions_offset_left" android:defaultValue="0.0" min="0" max="3" android:title="@string/pref_suggestions_offset_left" android:summary="@string/pref_key_widths" />
       <juloo.keyboard2.prefs.SlideBarPreference android:key="suggestions_offset_right" android:defaultValue="0.0" min="0" max="3" android:title="@string/pref_suggestions_offset_right" android:summary="@string/pref_key_widths" />
     </PreferenceScreen>
+    <CheckBoxPreference android:key="space_bar_auto_complete" android:defaultValue="false" android:title="@string/pref_space_bar_auto_complete_title" android:summary="@string/pref_space_bar_auto_complete_summary" />
+    <CheckBoxPreference android:key="suggestions_add_space" android:defaultValue="true" android:title="@string/pref_suggestions_add_space_title" android:summary="@string/pref_suggestions_add_space_summary" />
   </PreferenceCategory>
   <PreferenceCategory android:title="@string/pref_category_typing">
     <ListPreference android:key="swipe_dist" android:defaultValue="15" android:entries="@array/pref_swipe_dist_entries" android:entryValues="@array/pref_swipe_dist_values" android:title="@string/pref_swipe_dist_title" android:summary="@string/pref_swipe_dist_summary" />

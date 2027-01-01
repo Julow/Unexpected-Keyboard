@@ -43,12 +43,6 @@ def preferences():
     Category("pref_category_suggestions", [
       Bool("suggestions", True, title="pref_suggestions_title",
            summary="@string/pref_suggestions_summary"),
-      Bool("space_bar_auto_complete", False,
-           title="pref_space_bar_auto_complete_title",
-           summary="@string/pref_space_bar_auto_complete_summary"),
-      Bool("suggestions_add_space", True,
-           title="pref_suggestions_add_space_title",
-           summary="@string/pref_suggestions_add_space_summary"),
       Screen("pref_suggestion_keys", [
         Int("suggestions_count_left", 2, 0, 3,
             title="pref_suggestions_count_left", summary="%s"),
@@ -63,6 +57,12 @@ def preferences():
         Float("suggestions_offset_right", 0.0, 0, 3,
               title="pref_suggestions_offset_right", summary="@string/pref_key_widths"),
       ]),
+      Bool("space_bar_auto_complete", False,
+           title="pref_space_bar_auto_complete_title",
+           summary="@string/pref_space_bar_auto_complete_summary"),
+      Bool("suggestions_add_space", True,
+           title="pref_suggestions_add_space_title",
+           summary="@string/pref_suggestions_add_space_summary"),
     ]),
 
     Category("pref_category_typing", [
