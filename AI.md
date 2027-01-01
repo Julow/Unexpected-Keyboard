@@ -12,7 +12,10 @@ repository but if you do, please follow the following guidelines:
 - Contributions must be small and focused on one thing at a time. Large PRs
   that implement many things or are too complex to be reviewed will be closed.
 
-- Be transparent by writing "Written with AI assistance." in the PR description.
+- Add the following line in the message of one of the commits in the branch:
+
+  Co-authored-by: AI
+
   This will not disqualify your contribution if the other guidelines are
   respected.
   Please don't mention the company or the model you use, we'll consider this to

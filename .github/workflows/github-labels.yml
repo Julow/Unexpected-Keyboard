@@ -1,0 +1,38 @@
+name: Github labels
+on:
+  pull_request:
+    types: [assigned, opened, synchronize, reopened, labeled, unlabeled]
+    branches:
+      - master
+
+# Inspired by https://github.com/tarides/changelog-check-action
+jobs:
+  check-ai-label:
+    name: Check AI label
+    runs-on: ubuntu-slim
+    steps:
+    - name: Checkout tree
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: AI disclosure
+      if: ${{ contains(github.event.pull_request.labels.*.name, 'AI') }}
+      run: |
+        line="Co-authored-by: AI"
+        if ! git log --pretty="%b" origin/master... | grep -x -F "$line"; then
+          echo "Please add the following line to the message of at least one commit:"
+          echo
+          echo "$line"
+          echo
+          exit 1
+        fi
+
+    - name: Missing AI label
+      if: ${{ !contains(github.event.pull_request.labels.*.name, 'AI') }}
+      run: |
+        line="Co-authored-by: AI"
+        if git log --pretty="%b" origin/master... | grep -x -F "$line"; then
+          echo 'Label "AI" missing'.
+          exit 1
+        fi
