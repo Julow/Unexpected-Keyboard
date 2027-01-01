@@ -114,6 +114,7 @@ public class Keyboard2 extends InputMethodService
     _keyboard_container_view = (ViewGroup)inflate_view(R.layout.keyboard);
     _keyboard_layout_view = (Keyboard2View)_keyboard_container_view.findViewById(R.id.keyboard_view);
     _candidates_view = (CandidatesView)_keyboard_container_view.findViewById(R.id.candidates_view);
+    _keyboard_layout_view.setCandidatesView(_candidates_view);
   }
 
   InputMethodManager get_imm()
@@ -150,8 +151,7 @@ public class Keyboard2 extends InputMethodService
   {
     boolean should_show =
       _config.suggestions
-      && _config.editor_config.should_show_candidates_view
-      && !_config.split_layout;
+      && _config.editor_config.should_show_candidates_view;
     if (should_show)
     {
       _candidates_view.refresh_config(_config);

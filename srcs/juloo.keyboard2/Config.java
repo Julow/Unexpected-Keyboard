@@ -5,6 +5,7 @@ import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.util.DisplayMetrics;
 import android.util.TypedValue;
+import androidx.core.math.MathUtils;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -54,6 +55,7 @@ public final class Config extends ConfigPrefs
   public int keyOpacity; // 0 - 255
   public int keyActivatedOpacity; // 0 - 255
   public float characterSize; // Ratio
+  public float suggestions_text_scale;
   public int theme; // Values are R.style.*
   public boolean clipboard_history_enabled;
 
@@ -154,6 +156,12 @@ public final class Config extends ConfigPrefs
           horizontal_margin_portrait_unfolded, horizontal_margin_landscape_unfolded));
     float characterSizeScale = orientation_landscape ? 1.25f : 1.f;
     characterSize = character_size * characterSizeScale;
+    suggestions_count_left = MathUtils.clamp(suggestions_count_left, 0, 3);
+    suggestions_count_right = MathUtils.clamp(suggestions_count_right, 0, 3);
+    suggestions_key_width = MathUtils.clamp(suggestions_key_width, 1.5f, 4f);
+    suggestions_offset_left = MathUtils.clamp(suggestions_offset_left, 0f, 3f);
+    suggestions_offset_right = MathUtils.clamp(suggestions_offset_right, 0f, 3f);
+    suggestions_text_scale = MathUtils.clamp(suggestions_text_percent, 40, 120) / 100f;
     theme = getThemeId(res, super.theme);
     extra_keys_param = ExtraKeysPreference.get_extra_keys(_prefs);
     extra_keys_custom = CustomExtraKeysPreference.get(_prefs);
@@ -169,6 +177,12 @@ public final class Config extends ConfigPrefs
       case Landscape: split_layout = orientation_landscape; break;
       case Never: split_layout = false; break;
     }
+  }
+
+  /** Number of visible word slots, excluding emoji. */
+  public int suggestion_count()
+  {
+    return suggestions_count_left + suggestions_count_right;
   }
 
   /** Current layout. */

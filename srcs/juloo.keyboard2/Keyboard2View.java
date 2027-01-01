@@ -19,11 +19,14 @@ import android.view.WindowManager;
 import android.view.WindowMetrics;
 import java.util.Arrays;
 import java.util.List;
+import juloo.keyboard2.suggestions.CandidatesView;
 
 public class Keyboard2View extends View
   implements View.OnTouchListener, Pointers.IPointerEventHandler
 {
   private KeyboardData _keyboard;
+  private CandidatesView _candidates;
+  private float _suggestion_height;
 
   /** The key holding the shift key is used to set shift state from
       autocapitalisation. */
@@ -100,6 +103,11 @@ public class Keyboard2View extends View
     else
       uiFlags &= ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
     setSystemUiVisibility(uiFlags);
+  }
+
+  void setCandidatesView(CandidatesView candidates)
+  {
+    _candidates = candidates;
   }
 
   public void setKeyboard(KeyboardData kw)
@@ -225,7 +233,7 @@ public class Keyboard2View extends View
 
   private KeyboardData.Row getRowAtPosition(float ty)
   {
-    float y = _config.marginTop;
+    float y = _config.marginTop + _suggestion_height;
     if (ty < y)
       return null;
     for (KeyboardData.Row row : _keyboard.rows)
@@ -270,7 +278,12 @@ public class Keyboard2View extends View
     _marginRight = Math.max(_config.horizontal_margin, _insets_right);
     _marginBottom = _config.margin_bottom + _insets_bottom;
     _keyWidth = (width - _marginLeft - _marginRight) / _keyboard.keysWidth;
-    _tc = new Theme.Computed(_theme, _config, _keyWidth, _keyboard);
+    boolean show = _candidates != null && _candidates.getVisibility() == VISIBLE;
+    float rows = _keyboard.keysHeight + (show ? 1 : 0);
+    _tc = new Theme.Computed(_theme, _config, _keyWidth, rows, _marginBottom);
+    _suggestion_height = show ? _tc.row_height : 0;
+    if (_candidates != null)
+      _candidates.set_geometry(this, _keyboard, _config, _tc, _marginLeft, _keyWidth);
     // Compute the size of labels based on the width or the height of keys. The
     // margin around keys is taken into account. Keys normal aspect ratio is
     // assumed to be 3/2 for a 10 columns layout. It's generally more, the
@@ -282,7 +295,7 @@ public class Keyboard2View extends View
     _mainLabelSize = labelBaseSize * _config.labelTextSize;
     _subLabelSize = labelBaseSize * _config.sublabelTextSize;
     int height =
-      (int)(_tc.row_height * _keyboard.keysHeight
+      (int)(_tc.row_height * rows
           + _config.marginTop + _marginBottom);
     setMeasuredDimension(width, height);
   }
@@ -351,7 +364,7 @@ public class Keyboard2View extends View
               _tc.keyboard_background_paint);
     }
 
-    float y = _tc.margin_top;
+    float y = _tc.margin_top + _suggestion_height;
     for (KeyboardData.Row row : _keyboard.rows)
     {
       y += row.shift * _tc.row_height;
@@ -393,6 +406,18 @@ public class Keyboard2View extends View
   public void onDetachedFromWindow()
   {
     super.onDetachedFromWindow();
+  }
+
+  /** Unlike transparent in-layout shortcuts, these suggestions use the
+      frames, pressed colors and font of regular keys. */
+  public void drawSuggestion(Canvas canvas, String word, int width, int height,
+      boolean pressed)
+  {
+    Theme.Computed.Key key = pressed ? _tc.key_activated : _tc.key;
+    drawKeyFrame(canvas, 0, 0, width, height, key);
+    Paint paint = key.label_paint(false, pressed ? _theme.pressedColor : _theme.labelColor,
+        _mainLabelSize * _config.suggestions_text_scale);
+    KeyLabel.draw(canvas, paint, word, width / 2f, 0, width, height, _config.keyPadding);
   }
 
   /** Draw borders and background of the key. */

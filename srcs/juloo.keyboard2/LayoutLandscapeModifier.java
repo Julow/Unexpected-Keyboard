@@ -10,9 +10,14 @@ public final class LayoutLandscapeModifier
 
   public static KeyboardData transform_to_landscape(KeyboardData kw)
   {
+    return transform_to_landscape(kw, true);
+  }
+
+  static KeyboardData transform_to_landscape(KeyboardData kw, boolean middle_column)
+  {
     ArrayList<KeyboardData.Row> new_rows = new ArrayList<KeyboardData.Row>();
     // Bottom row as index 0. Used by [add_middle_column] below.
-    int row_index = kw.rows.size() - 1;
+    int row_index = middle_column ? kw.rows.size() - 1 : -1;
     for (KeyboardData.Row r : kw.rows)
       new_rows.add(split_row(r, row_index--));
     return kw.with_rows(new_rows);
@@ -80,10 +85,12 @@ public final class LayoutLandscapeModifier
   static void add_middle_key(List<KeyboardData.Key> new_keys, int i,
       int row_index)
   {
-    List<KeyboardData.Key> mid_keys = LayoutModifier.split_middle_column.keys;
     // [row_index] is negative for rows that must not receive a middle key,
     // such as the number row. See [transform_number_row].
-    if (row_index < 0 || row_index >= mid_keys.size())
+    if (row_index < 0)
+      return;
+    List<KeyboardData.Key> mid_keys = LayoutModifier.split_middle_column.keys;
+    if (row_index >= mid_keys.size())
       return;
     KeyboardData.Key mid_key = mid_keys.get(row_index);
     KeyboardData.Key right_key = new_keys.get(i);

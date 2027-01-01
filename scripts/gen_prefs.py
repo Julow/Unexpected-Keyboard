@@ -49,6 +49,20 @@ def preferences():
       Bool("suggestions_add_space", True,
            title="pref_suggestions_add_space_title",
            summary="@string/pref_suggestions_add_space_summary"),
+      Screen("pref_suggestion_keys", [
+        Int("suggestions_count_left", 2, 0, 3,
+            title="pref_suggestions_count_left", summary="%s"),
+        Int("suggestions_count_right", 2, 0, 3,
+            title="pref_suggestions_count_right", summary="%s"),
+        Float("suggestions_key_width", 3.0, 1.5, 4,
+              title="pref_suggestions_key_width", summary="@string/pref_key_widths"),
+        Int("suggestions_text_percent", 80, 40, 120,
+            title="pref_suggestions_text_size", summary="%s%%"),
+        Float("suggestions_offset_left", 0.0, 0, 3,
+              title="pref_suggestions_offset_left", summary="@string/pref_key_widths"),
+        Float("suggestions_offset_right", 0.0, 0, 3,
+              title="pref_suggestions_offset_right", summary="@string/pref_key_widths"),
+      ]),
     ]),
 
     Category("pref_category_typing", [

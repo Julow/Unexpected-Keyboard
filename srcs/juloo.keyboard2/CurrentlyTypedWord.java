@@ -74,6 +74,9 @@ public final class CurrentlyTypedWord
 
   public void started(Config conf, InputConnection ic)
   {
+    _handler.removeCallbacks(delayed_refresh_run);
+    _refresh_pending = false;
+    _w.setLength(0);
     _ic = ic;
     _enabled = true;
     EditorConfig e = conf.editor_config;
