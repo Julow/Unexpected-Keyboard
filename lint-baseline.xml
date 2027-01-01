@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 9.5.3" type="baseline" client="gradle" dependencies="false" name="AGP (9.5.3)" variant="all" version="9.5.3">
+
+    <issue
+        id="ApplySharedPref"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        errorLine1="      .commit();"
+        errorLine2="       ~~~~~~~~">
+        <location
+            file="srcs/juloo.keyboard2/dict/Dictionaries.java"
+            line="161"
+            column="8"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="`&lt;juloo.keyboard2.ShowKeyboardTileService>` requires API level 24 (current min is 21)"
+        errorLine1="    &lt;service android:name=&quot;juloo.keyboard2.ShowKeyboardTileService&quot; android:label=&quot;@string/tile_show_keyboard&quot; android:icon=&quot;@drawable/ic_keyboard&quot; android:permission=&quot;android.permission.BIND_QUICK_SETTINGS_TILE&quot; android:exported=&quot;true&quot; android:directBootAware=&quot;true&quot;>"
+        errorLine2="    ^">
+        <location
+            file="AndroidManifest.xml"
+            line="14"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="OldTargetApi"
+        message="Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the `android.os.Build.VERSION_CODES` javadoc for details."
+        errorLine1="    targetSdk { version = release(36) }"
+        errorLine2="                          ~~~~~~~~~~~">
+        <location
+            file="build.gradle.kts"
+            line="22"
+            column="27"/>
+    </issue>
+
+    <issue
+        id="TextConcatSpace"
+        message="Missing space between &quot;AEI&quot; on the previous line and &quot;OSTU_aeiostu\u02db\u0218\u021a\u236e\u0219\u021b\u0000&quot; here? Resulting string is &quot;AEIOSTU_aeiostu\u02db\u0218\u021a\u236e\u0219\u021b\u0000&quot;."
+        errorLine1="    &quot;OSTU_aeiostu\u02db\u0218\u021a\u236e\u0219\u021b\u0000 \&quot;&apos;-/3&lt;=>CDELNRSTZ_cdelnrstz\u2395\u226e\u2665\u00ab\u2264\u22c4\u010c\u010e\u011a\u013d\u0147\u0158\u0160\u0164\u017d\u2343\u0000/&lt;>CELNO&quot; +"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="srcs/juloo.keyboard2/ComposeKeyData.java"
+            line="60"
+            column="5"/>
+        <location
+            file="srcs/juloo.keyboard2/ComposeKeyData.java"
+            line="59"
+            column="5"
+            message="Previous text here"/>
+    </issue>
+
+    <issue
+        id="AndroidGradlePluginVersion"
+        message="A newer version of Gradle than 8.14.3 is available: 9.9.4"
+        errorLine1="distributionUrl=https\://services.gradle.org/distributions/gradle-8.14.3-bin.zip"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="gradle/wrapper/gradle-wrapper.properties"
+            line="3"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.window:window-java than 1.4.0 is available: 1.5.1"
+        errorLine1="  implementation(&quot;androidx.window:window-java:1.4.0&quot;)"
+        errorLine2="                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle.kts"
+            line="10"
+            column="18"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.core:core than 1.16.0 is available: 1.20.0"
+        errorLine1="  implementation(&quot;androidx.core:core:1.16.0&quot;) // Version 1.17.0 available with sdk 36"
+        errorLine2="                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle.kts"
+            line="11"
+            column="18"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of `compileSdk` than 36 is available: 37"
+        errorLine1="  compileSdk = 36"
+        errorLine2="  ~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle.kts"
+            line="17"
+            column="3"/>
+    </issue>
+
+    <issue
+        id="SpUsage"
+        message="Should use &quot;`sp`&quot; instead of &quot;`dp`&quot; for text sizes"
+        errorLine1="    &lt;item name=&quot;android:textSize&quot;>18dp&lt;/item>"
+        errorLine2="                                  ~~~~">
+        <location
+            file="res/values/styles.xml"
+            line="61"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="SpUsage"
+        message="Should use &quot;`sp`&quot; instead of &quot;`dp`&quot; for text sizes"
+        errorLine1="    &lt;item name=&quot;android:textSize&quot;>16dp&lt;/item>"
+        errorLine2="                                  ~~~~">
+        <location
+            file="res/values/styles.xml"
+            line="77"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="SpUsage"
+        message="Should use &quot;`sp`&quot; instead of &quot;`dp`&quot; for text sizes"
+        errorLine1="    &lt;item name=&quot;android:textSize&quot;>14dp&lt;/item>"
+        errorLine2="                                  ~~~~">
+        <location
+            file="res/values/styles.xml"
+            line="84"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="SpUsage"
+        message="Should use &quot;`sp`&quot; instead of &quot;`dp`&quot; for text sizes"
+        errorLine1="    &lt;item name=&quot;android:textSize&quot;>18dp&lt;/item>"
+        errorLine2="                                  ~~~~">
+        <location
+            file="res/values/styles.xml"
+            line="123"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="Typos"
+        message="Did you mean &quot;hebr_!&quot; instead of &quot;hebr_1&quot;?"
+        errorLine1="    &lt;item>hebr_1_il&lt;/item>"
+        errorLine2="          ~~~~~~">
+        <location
+            file="res/values/layouts.xml"
+            line="43"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="Typos"
+        message="&quot;Kağıt&quot; is a common misspelling; did you mean &quot;Kâğıt&quot;?"
+        errorLine1="    &lt;string name=&quot;pref_theme_e_epaper&quot;>E-Kağıt&lt;/string>"
+        errorLine2="                                         ~~~~~">
+        <location
+            file="res/values-tr/strings.xml"
+            line="57"
+            column="42"/>
+    </issue>
+
+    <issue
+        id="Typos"
+        message="Did you mean &quot;Pos!&quot; instead of &quot;Pos1&quot;?"
+        errorLine1="    &lt;string name=&quot;key_descr_home&quot;>Pos1&lt;/string>"
+        errorLine2="                                  ~~~~">
+        <location
+            file="res/values-de/strings.xml"
+            line="109"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Inconsistent number of arguments in formatting string `pref_swipe_dist_summary`; found both 0 here and 1 in values/strings.xml"
+        errorLine1="    &lt;string name=&quot;pref_swipe_dist_summary&quot;>مسافة الأحرف في زوايا المفاتيح (٪)&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="res/values-ars/strings.xml"
+            line="33"
+            column="5"/>
+        <location
+            file="res/values/strings.xml"
+            line="45"
+            column="5"
+            message="Conflicting number of arguments (1) here"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Inconsistent number of arguments in formatting string `pref_character_size_summary`; found both 0 here and 1 in values/strings.xml"
+        errorLine1="    &lt;string name=&quot;pref_character_size_summary&quot;>حجم الأحرف المعروضة على لوحة المفاتيح (0.2fx%)&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="res/values-ars/strings.xml"
+            line="49"
+            column="5"/>
+        <location
+            file="res/values/strings.xml"
+            line="69"
+            column="5"
+            message="Conflicting number of arguments (1) here"/>
+    </issue>
+
+    <issue
+        id="ExportedPreferenceActivity"
+        message="`PreferenceActivity` subclass juloo.keyboard2.SettingsActivity should not be exported"
+        errorLine1="    &lt;activity android:name=&quot;juloo.keyboard2.SettingsActivity&quot; android:icon=&quot;@mipmap/ic_launcher&quot; android:theme=&quot;@style/settingsTheme&quot; android:exported=&quot;true&quot; android:directBootAware=&quot;true&quot;>"
+        errorLine2="    ^">
+        <location
+            file="AndroidManifest.xml"
+            line="20"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="DrawAllocation"
+        message="Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+        errorLine1="    _tc = new Theme.Computed(_theme, _config, _keyWidth, _keyboard);"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="srcs/juloo.keyboard2/Keyboard2View.java"
+            line="273"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields (static reference to `Dictionaries` which has field `_context` pointing to `Context`); this is a memory leak"
+        errorLine1="  static Dictionaries _instance = null;"
+        errorLine2="  ~~~~~~">
+        <location
+            file="srcs/juloo.keyboard2/dict/Dictionaries.java"
+            line="128"
+            column="3"/>
+    </issue>
+
+    <issue
+        id="UseCompoundDrawables"
+        message="This tag and its children can be replaced by one `&lt;TextView/>` and a compound drawable"
+        errorLine1="    &lt;LinearLayout style=&quot;@style/anim_box&quot;>"
+        errorLine2="     ~~~~~~~~~~~~">
+        <location
+            file="res/layout/launcher_activity.xml"
+            line="8"
+            column="6"/>
+    </issue>
+
+    <issue
+        id="UseCompoundDrawables"
+        message="This tag and its children can be replaced by one `&lt;TextView/>` and a compound drawable"
+        errorLine1="    &lt;LinearLayout style=&quot;@style/anim_box&quot;>"
+        errorLine2="     ~~~~~~~~~~~~">
+        <location
+            file="res/layout/launcher_activity.xml"
+            line="12"
+            column="6"/>
+    </issue>
+
+    <issue
+        id="UseCompoundDrawables"
+        message="This tag and its children can be replaced by one `&lt;TextView/>` and a compound drawable"
+        errorLine1="    &lt;LinearLayout style=&quot;@style/anim_box&quot;>"
+        errorLine2="     ~~~~~~~~~~~~">
+        <location
+            file="res/layout/launcher_activity.xml"
+            line="16"
+            column="6"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `?attr/colorKeyboard` with a theme that also paints a background (inferred theme is `@android:style/Theme.Holo`)"
+        errorLine1="&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:orientation=&quot;vertical&quot; android:background=&quot;?attr/colorKeyboard&quot; android:hardwareAccelerated=&quot;false&quot;>"
+        errorLine2="                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="res/layout/clipboard_pane.xml"
+            line="2"
+            column="105"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `?attr/colorKeyboard` with a theme that also paints a background (inferred theme is `@android:style/Theme.Holo`)"
+        errorLine1="&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:hardwareAccelerated=&quot;false&quot; android:orientation=&quot;vertical&quot; android:background=&quot;?attr/colorKeyboard&quot;>"
+        errorLine2="                                                                                                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="res/layout/keyboard.xml"
+            line="2"
+            column="141"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.app_name_release` appears to be unused"
+        errorLine1="    &lt;string name=&quot;app_name_release&quot;>Unexpected Keyboard&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="res/values/strings.xml"
+            line="3"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.app_name_debug` appears to be unused"
+        errorLine1="    &lt;string name=&quot;app_name_debug&quot;>Unexpected Keyboard (Debug)&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="res/values/strings.xml"
+            line="4"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.short_description` appears to be unused"
+        errorLine1="    &lt;string name=&quot;short_description&quot;>Lightweight and privacy-conscious virtual keyboard for Android.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="res/values/strings.xml"
+            line="5"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.store_description` appears to be unused"
+        errorLine1="    &lt;string name=&quot;store_description&quot;>The main feature is that you can type more characters by swiping the keys towards the corners.\n\nThis application was originally designed for programmers using Termux.\nNow perfect for everyday use.\n\nThis application contains no ads and is Open Source.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="res/values/strings.xml"
+            line="6"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.emoji_key_bg` appears to be unused"
+        errorLine1="    &lt;item name=&quot;emoji_key_bg&quot; type=&quot;color&quot;>?attr/emoji_button_bg&lt;/item>"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="res/values/themes.xml"
+            line="61"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.emoji_key_text` appears to be unused"
+        errorLine1="    &lt;item name=&quot;emoji_key_text&quot; type=&quot;color&quot;>?attr/colorLabel&lt;/item>"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="res/values/themes.xml"
+            line="62"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.clipboard_divider_color` appears to be unused"
+        errorLine1="    &lt;item name=&quot;clipboard_divider_color&quot; type=&quot;color&quot;>?attr/colorKey&lt;/item>"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="res/values/themes.xml"
+            line="63"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.emoji_button_bg` appears to be unused"
+        errorLine1="    &lt;item name=&quot;emoji_button_bg&quot; type=&quot;color&quot;>#202020&lt;/item>"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="res/values/themes.xml"
+            line="84"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.emoji_color` appears to be unused"
+        errorLine1="    &lt;item name=&quot;emoji_color&quot; type=&quot;color&quot;>#ffffff&lt;/item>"
+        errorLine2="          ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="res/values/themes.xml"
+            line="85"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="MonochromeLauncherIcon"
+        message="The application adaptive icon is missing a monochrome tag"
+        errorLine1="&lt;adaptive-icon xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;>"
+        errorLine2="^">
+        <location
+            file="res/mipmap-anydpi-v26/ic_launcher.xml"
+            line="2"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="ContentDescription"
+        message="Missing `contentDescription` attribute on image"
+        errorLine1="  &lt;ImageView android:id=&quot;@+id/dictionary_download_button&quot; style=&quot;@style/dictionary_download_button&quot; android:src=&quot;@drawable/ic_download&quot;/>"
+        errorLine2="   ~~~~~~~~~">
+        <location
+            file="res/layout/dictionary_download_item.xml"
+            line="5"
+            column="4"/>
+    </issue>
+
+    <issue
+        id="ContentDescription"
+        message="Missing `contentDescription` attribute on image"
+        errorLine1="      &lt;ImageView style=&quot;@style/anim&quot; android:id=&quot;@+id/launcher_anim_swipe&quot; android:background=&quot;@drawable/doc_key_u&quot; android:src=&quot;@drawable/doc_anim_swipe&quot;/>"
+        errorLine2="       ~~~~~~~~~">
+        <location
+            file="res/layout/launcher_activity.xml"
+            line="9"
+            column="8"/>
+    </issue>
+
+    <issue
+        id="ContentDescription"
+        message="Missing `contentDescription` attribute on image"
+        errorLine1="      &lt;ImageView style=&quot;@style/anim&quot; android:id=&quot;@+id/launcher_anim_circle&quot; android:background=&quot;@drawable/doc_key_g&quot; android:src=&quot;@drawable/doc_anim_circle&quot;/>"
+        errorLine2="       ~~~~~~~~~">
+        <location
+            file="res/layout/launcher_activity.xml"
+            line="13"
+            column="8"/>
+    </issue>
+
+    <issue
+        id="ContentDescription"
+        message="Missing `contentDescription` attribute on image"
+        errorLine1="      &lt;ImageView style=&quot;@style/anim&quot; android:id=&quot;@+id/launcher_anim_round_trip&quot; android:background=&quot;@drawable/doc_key_g&quot; android:src=&quot;@drawable/doc_anim_round_trip&quot;/>"
+        errorLine2="       ~~~~~~~~~">
+        <location
+            file="res/layout/launcher_activity.xml"
+            line="17"
+            column="8"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        errorLine1="        .setText(NumberFormat.getInstance().format(size_mb) + &quot;MB&quot;);"
+        errorLine2="                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="srcs/juloo.keyboard2/dict/DictionaryListView.java"
+            line="109"
+            column="18"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        errorLine1="        .setText(NumberFormat.getInstance().format(size_mb) + &quot;MB&quot;);"
+        errorLine2="                                                              ~~~~">
+        <location
+            file="srcs/juloo.keyboard2/dict/DictionaryListView.java"
+            line="109"
+            column="63"/>
+    </issue>
+
+</issues>
