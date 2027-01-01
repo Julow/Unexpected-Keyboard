@@ -178,4 +178,8 @@
     <string name="pref_split_layout_wide">On wide screens</string>
     <string name="tile_show_keyboard">Show keyboard</string>
     <string name="tile_keyboard_not_selected">Please choose Unexpected Keyboard as your system keyboard</string>
+    <string name="pref_category_backup">Backup</string>
+    <string name="pref_settings_import">Import settings</string>
+    <string name="pref_settings_export">Export settings</string>
+    <string name="export_import_fail">Operation failed</string>
 </resources>

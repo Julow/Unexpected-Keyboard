@@ -10,10 +10,10 @@ from itertools import chain
 def preferences():
   return [
     Category("pref_category_layout", [
-      Custom("juloo.keyboard2.prefs.LayoutsPreference"),
+      CustomStored("juloo.keyboard2.prefs.LayoutsPreference", key="layouts"),
       Screen("pref_extra_keys_title", [
         Category("pref_extra_keys_custom", [
-          Custom("juloo.keyboard2.prefs.CustomExtraKeysPreference"),
+          CustomStored("juloo.keyboard2.prefs.CustomExtraKeysPreference", key="extra_keys"),
         ]),
         Category("pref_extra_keys_internal", [
           Custom("juloo.keyboard2.prefs.ExtraKeysPreference"),
@@ -191,6 +191,11 @@ def preferences():
       ], default="5", type_=TYPE.int_of_string,
          title="pref_clipboard_history_duration"),
     ]),
+
+    Category("pref_category_backup", [
+      Custom("Preference", attrs={"android:key": "settings_import"}, title="pref_settings_import"),
+      Custom("Preference", attrs={"android:key": "settings_export"}, title="pref_settings_export")
+    ]),
   ]
 
 def bool_value(v): return "true" if v else "false"
@@ -315,6 +320,9 @@ class Int(ValuePref):
         super().__init__(
                 "juloo.keyboard2.prefs.IntSlideBarPreference", key, default,
                 TYPE.int, attrs=attrs, **kw)
+        self.java_binding["valid"] = """intval = int_of_string(value, %d);
+        valid &= (intval >= %d && intval <= %d);
+        """ % (min - 1, min, max)
 
 class Float(ValuePref):
     def __init__(self, key, default, min, max, **kw):
@@ -322,6 +330,9 @@ class Float(ValuePref):
         super().__init__(
                 "juloo.keyboard2.prefs.SlideBarPreference", key, default,
                 TYPE.float, attrs=attrs, **kw)
+        self.java_binding["valid"] = """floatval = float_of_string(value, %rf);
+        valid &= (floatval >= %rf && floatval <= %rf);
+        """ % (min - 1, min, max)
 
 class One_of(ValuePref):
     """Generate a value in ConfigPrefs.java and arrays in prefs_values.xml."""
@@ -343,6 +354,18 @@ class One_of(ValuePref):
         super().__init__(
                 "ListPreference", key, default, type_, summary=summary,
                 attrs=attrs, **kw)
+        cases = "case \"%s\":"
+        self.java_binding["valid"] = """switch (value) {
+          %(cases)s
+            break;
+          default:
+            valid = false;
+            break;
+        }
+        """ % {"cases": "\n          ".join((
+            "case \"%s\":" % (v) for v, _ in values
+            ))
+        }
 
     def arrays_elements(self, parent):
         for name, items in self.arrays:
@@ -357,6 +380,16 @@ class Enum(One_of):
         super().__init__(key, values, type_=enum_type(key, values), **kw)
 
 class Custom(BasePref): pass
+
+class CustomStored(BasePref):
+  """Custom Preferences that is exported as serialized data"""
+
+  def __init__(self, pref_class, key, **kw):
+    super().__init__(pref_class, **kw)
+    self.java_binding = { "key": key, "type": TYPE.string}
+
+  def java_bindings(self):
+      yield self.java_binding
 
 class Group(BasePref):
     def __init__(self, pref_class, title, children):
@@ -411,13 +444,22 @@ def gen_arrays_xml():
 def gen_config_prefs_java():
     fields = []
     loads = []
+    validations = []
     types = set()
     for o in java_bindings():
         type_ = o["type"]
-        fields.append("public %s %s;" % (type_.typ, o["key"]))
-        loads.append("%s = %s;" % (
-                o["key"], type_.java_load(o["key"], o["default"])))
+        if hasattr(type_, "stored"):
+            stored = type_.stored.typ
+        else:
+            stored = type_.typ
+        if "default" in o:
+          fields.append("public %s %s;" % (type_.typ, o["key"]))
+          loads.append("%s = %s;" % (
+                  o["key"], type_.java_load(o["key"], o["default"])))
         types.add(type_)
+        validations.append("""case "%s":
+        valid = type.equals("%s");
+        %sbreak;""" % (o["key"], stored, o.get("valid","")))
     convs = [ t.conv_code for t in sorted(types, key=lambda t: t.typ) if t.conv_code is not None ]
     return """package juloo.keyboard2;
 
@@ -433,12 +475,26 @@ public class ConfigPrefs
     %(loads)s
   }
 %(convs)s
+
+  protected static int validate(String name, String type, String value)
+  {
+    boolean valid;
+    int intval;
+    float floatval;
+    switch (name) {
+      %(validations)s
+      default:
+        return -1;
+    }
+    return valid ? 1 : 0;
+  }
 }
 """ % {
         "warning": GENERATED_WARNING,
         "fields": "\n  ".join(fields),
         "loads": "\n    ".join(loads),
-        "convs": "\n".join(convs)
+        "convs": "\n".join(convs),
+        "validations": "\n      ".join(validations)
         }
 
 def write_text(path, contents):

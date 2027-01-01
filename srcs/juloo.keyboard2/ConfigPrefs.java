@@ -231,4 +231,328 @@ public class ConfigPrefs
     try { return Integer.parseInt(s); }
     catch (Exception _e) { return def; }
   }
+
+  protected static int validate(String name, String type, String value)
+  {
+    boolean valid;
+    int intval;
+    float floatval;
+    switch (name) {
+      case "layouts":
+        valid = type.equals("String");
+        break;
+      case "extra_keys":
+        valid = type.equals("String");
+        break;
+      case "number_row":
+        valid = type.equals("String");
+        switch (value) {
+          case "no_number_row":
+          case "no_symbols":
+          case "symbols":
+            break;
+          default:
+            valid = false;
+            break;
+        }
+        break;
+      case "show_numpad":
+        valid = type.equals("String");
+        switch (value) {
+          case "never":
+          case "landscape":
+          case "always":
+            break;
+          default:
+            valid = false;
+            break;
+        }
+        break;
+      case "numpad_layout":
+        valid = type.equals("String");
+        switch (value) {
+          case "high_first":
+          case "low_first":
+            break;
+          default:
+            valid = false;
+            break;
+        }
+        break;
+      case "split_layout":
+        valid = type.equals("String");
+        switch (value) {
+          case "wide":
+          case "landscape":
+          case "never":
+            break;
+          default:
+            valid = false;
+            break;
+        }
+        break;
+      case "suggestions":
+        valid = type.equals("boolean");
+        break;
+      case "space_bar_auto_complete":
+        valid = type.equals("boolean");
+        break;
+      case "suggestions_add_space":
+        valid = type.equals("boolean");
+        break;
+      case "swipe_dist":
+        valid = type.equals("String");
+        switch (value) {
+          case "5":
+          case "7.5":
+          case "15":
+          case "25":
+          case "35":
+            break;
+          default:
+            valid = false;
+            break;
+        }
+        break;
+      case "circle_sensitivity":
+        valid = type.equals("String");
+        switch (value) {
+          case "2":
+          case "3":
+          case "4":
+          case "12":
+            break;
+          default:
+            valid = false;
+            break;
+        }
+        break;
+      case "slider_sensitivity":
+        valid = type.equals("String");
+        switch (value) {
+          case "60":
+          case "30":
+          case "15":
+            break;
+          default:
+            valid = false;
+            break;
+        }
+        break;
+      case "longpress_timeout":
+        valid = type.equals("int");
+        intval = int_of_string(value, 49);
+        valid &= (intval >= 50 && intval <= 2000);
+        break;
+      case "keyrepeat_enabled":
+        valid = type.equals("boolean");
+        break;
+      case "longpress_interval":
+        valid = type.equals("int");
+        intval = int_of_string(value, 4);
+        valid &= (intval >= 5 && intval <= 100);
+        break;
+      case "lock_double_tap":
+        valid = type.equals("boolean");
+        break;
+      case "physical_keyboard_behavior":
+        valid = type.equals("String");
+        switch (value) {
+          case "hide":
+          case "show":
+            break;
+          default:
+            valid = false;
+            break;
+        }
+        break;
+      case "autocapitalisation":
+        valid = type.equals("boolean");
+        break;
+      case "change_method_key_replacement":
+        valid = type.equals("String");
+        switch (value) {
+          case "picker":
+          case "prev":
+          case "next":
+            break;
+          default:
+            valid = false;
+            break;
+        }
+        break;
+      case "vibrate_custom":
+        valid = type.equals("boolean");
+        break;
+      case "vibrate_duration":
+        valid = type.equals("int");
+        intval = int_of_string(value, -1);
+        valid &= (intval >= 0 && intval <= 100);
+        break;
+      case "number_entry_layout":
+        valid = type.equals("String");
+        switch (value) {
+          case "pin":
+          case "number":
+          case "normal":
+            break;
+          default:
+            valid = false;
+            break;
+        }
+        break;
+      case "theme":
+        valid = type.equals("String");
+        switch (value) {
+          case "system":
+          case "dark":
+          case "light":
+          case "black":
+          case "altblack":
+          case "white":
+          case "epaper":
+          case "desert":
+          case "jungle":
+          case "monet":
+          case "monetlight":
+          case "monetdark":
+          case "rosepine":
+          case "everforestlight":
+          case "cobalt":
+          case "pine":
+          case "epaperblack":
+          case "dracula":
+          case "gradientpurplepink":
+            break;
+          default:
+            valid = false;
+            break;
+        }
+        break;
+      case "label_brightness":
+        valid = type.equals("int");
+        intval = int_of_string(value, 49);
+        valid &= (intval >= 50 && intval <= 100);
+        break;
+      case "keyboard_opacity":
+        valid = type.equals("int");
+        intval = int_of_string(value, -1);
+        valid &= (intval >= 0 && intval <= 100);
+        break;
+      case "key_opacity":
+        valid = type.equals("int");
+        intval = int_of_string(value, -1);
+        valid &= (intval >= 0 && intval <= 100);
+        break;
+      case "key_activated_opacity":
+        valid = type.equals("int");
+        intval = int_of_string(value, -1);
+        valid &= (intval >= 0 && intval <= 100);
+        break;
+      case "margin_bottom_portrait":
+        valid = type.equals("int");
+        intval = int_of_string(value, -1);
+        valid &= (intval >= 0 && intval <= 250);
+        break;
+      case "margin_bottom_landscape":
+        valid = type.equals("int");
+        intval = int_of_string(value, -1);
+        valid &= (intval >= 0 && intval <= 120);
+        break;
+      case "margin_bottom_portrait_unfolded":
+        valid = type.equals("int");
+        intval = int_of_string(value, -1);
+        valid &= (intval >= 0 && intval <= 250);
+        break;
+      case "margin_bottom_landscape_unfolded":
+        valid = type.equals("int");
+        intval = int_of_string(value, -1);
+        valid &= (intval >= 0 && intval <= 250);
+        break;
+      case "keyboard_height":
+        valid = type.equals("int");
+        intval = int_of_string(value, 9);
+        valid &= (intval >= 10 && intval <= 100);
+        break;
+      case "keyboard_height_landscape":
+        valid = type.equals("int");
+        intval = int_of_string(value, 19);
+        valid &= (intval >= 20 && intval <= 65);
+        break;
+      case "keyboard_height_unfolded":
+        valid = type.equals("int");
+        intval = int_of_string(value, 9);
+        valid &= (intval >= 10 && intval <= 50);
+        break;
+      case "keyboard_height_landscape_unfolded":
+        valid = type.equals("int");
+        intval = int_of_string(value, 19);
+        valid &= (intval >= 20 && intval <= 65);
+        break;
+      case "horizontal_margin_portrait":
+        valid = type.equals("int");
+        intval = int_of_string(value, -1);
+        valid &= (intval >= 0 && intval <= 30);
+        break;
+      case "horizontal_margin_landscape":
+        valid = type.equals("int");
+        intval = int_of_string(value, -1);
+        valid &= (intval >= 0 && intval <= 200);
+        break;
+      case "horizontal_margin_portrait_unfolded":
+        valid = type.equals("int");
+        intval = int_of_string(value, -1);
+        valid &= (intval >= 0 && intval <= 30);
+        break;
+      case "horizontal_margin_landscape_unfolded":
+        valid = type.equals("int");
+        intval = int_of_string(value, -1);
+        valid &= (intval >= 0 && intval <= 200);
+        break;
+      case "character_size":
+        valid = type.equals("float");
+        floatval = float_of_string(value, -0.25f);
+        valid &= (floatval >= 0.75f && floatval <= 1.5f);
+        break;
+      case "key_vertical_margin":
+        valid = type.equals("float");
+        floatval = float_of_string(value, -1f);
+        valid &= (floatval >= 0f && floatval <= 5f);
+        break;
+      case "key_horizontal_margin":
+        valid = type.equals("float");
+        floatval = float_of_string(value, -1f);
+        valid &= (floatval >= 0f && floatval <= 5f);
+        break;
+      case "border_config":
+        valid = type.equals("boolean");
+        break;
+      case "custom_border_radius":
+        valid = type.equals("int");
+        intval = int_of_string(value, -1);
+        valid &= (intval >= 0 && intval <= 100);
+        break;
+      case "custom_border_line_width":
+        valid = type.equals("float");
+        floatval = float_of_string(value, -1f);
+        valid &= (floatval >= 0f && floatval <= 5f);
+        break;
+      case "clipboard_history_duration":
+        valid = type.equals("String");
+        switch (value) {
+          case "1":
+          case "5":
+          case "30":
+          case "-1":
+            break;
+          default:
+            valid = false;
+            break;
+        }
+        break;
+      default:
+        return -1;
+    }
+    return valid ? 1 : 0;
+  }
 }
