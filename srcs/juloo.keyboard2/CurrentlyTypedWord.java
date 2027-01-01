@@ -6,6 +6,7 @@ import android.view.KeyEvent;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.view.inputmethod.SurroundingText;
+import androidx.annotation.RequiresApi;
 import java.util.List;
 
 /** Keep track of the word being typed. This also tracks whether the selection
@@ -203,7 +204,7 @@ public final class CurrentlyTypedWord
     _refresh_pending = false;
     _w_cursor = 0;
     if (_has_selection)
-      set_current_word(null);
+      set_current_word(null, null);
     else if (VERSION.SDK_INT >= 31)
       set_current_word(_ic.getSurroundingText(20, 20, 0));
     else
@@ -217,6 +218,7 @@ public final class CurrentlyTypedWord
     set_current_word(before, (before == null) ? 0 : before.length(), after, 0);
   }
 
+  @RequiresApi(31)
   void set_current_word(SurroundingText st)
   {
     if (st == null)

@@ -140,12 +140,9 @@ class VoiceImeSwitcher
     String get_display_name(Context ctx)
     {
       String subtype_name = "";
-      if (VERSION.SDK_INT >= 14)
-      {
-        subtype_name = subtype.getDisplayName(ctx, im.getPackageName(), null).toString();
-        if (!subtype_name.equals(""))
-          subtype_name = " - " + subtype_name;
-      }
+      subtype_name = subtype.getDisplayName(ctx, im.getPackageName(), null).toString();
+      if (!subtype_name.equals(""))
+        subtype_name = " - " + subtype_name;
       return im.loadLabel(ctx.getPackageManager()).toString() + subtype_name;
     }
   }

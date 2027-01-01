@@ -89,8 +89,6 @@ public class Keyboard2View extends View
 
   public void refresh_navigation_bar(Context context)
   {
-    if (VERSION.SDK_INT < 21)
-      return;
     // The intermediate Window is a [Dialog].
     Window w = getParentWindow(context);
     w.setNavigationBarColor(_theme.colorNavBar);

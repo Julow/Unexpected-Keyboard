@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
   <!-- String constants that should not be translated.
        It is mostly meant to silence the linter checks. -->
   <string name="launcher_anim_7">7</string>

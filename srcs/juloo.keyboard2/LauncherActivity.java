@@ -19,10 +19,11 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
+import androidx.annotation.RequiresApi;
 import java.util.ArrayList;
 import java.util.List;
-import juloo.keyboard2.dict.DictionariesActivity;
 import juloo.keyboard2.R;
+import juloo.keyboard2.dict.DictionariesActivity;
 
 public class LauncherActivity extends Activity implements Handler.Callback
 {
@@ -109,6 +110,7 @@ public class LauncherActivity extends Activity implements Handler.Callback
     return (Animatable)img.getDrawable();
   }
 
+  @RequiresApi(28)
   final class Tryhere_OnUnhandledKeyEventListener implements View.OnUnhandledKeyEventListener
   {
     public boolean onUnhandledKeyEvent(View v, KeyEvent ev)

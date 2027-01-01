@@ -1,16 +1,16 @@
 package juloo.keyboard2;
 
-import android.annotation.TargetApi;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.provider.Settings;
 import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
 import android.view.WindowManager;
+import androidx.annotation.RequiresApi;
 
 /** Quick settings tile that shows the keyboard, even when no text box is
     focused. */
-@TargetApi(24)
+@RequiresApi(24)
 public class ShowKeyboardTileService extends TileService
 {
   @Override

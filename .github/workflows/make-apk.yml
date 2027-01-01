@@ -60,3 +60,6 @@ jobs:
     - name: Check generated files
       run:
         git diff --name-only --exit-code
+
+    - name: Lint
+      run: gradle lint
