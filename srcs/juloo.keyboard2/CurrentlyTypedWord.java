@@ -1,12 +1,12 @@
 package juloo.keyboard2;
 
-import android.annotation.TargetApi;
 import android.os.Build.VERSION;
 import android.os.Handler;
 import android.view.KeyEvent;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.view.inputmethod.SurroundingText;
+import androidx.annotation.RequiresApi;
 import java.util.List;
 
 /** Keep track of the word being typed. This also tracks whether the selection
@@ -218,7 +218,7 @@ public final class CurrentlyTypedWord
     set_current_word(before, (before == null) ? 0 : before.length(), after, 0);
   }
 
-  @TargetApi(31)
+  @RequiresApi(31)
   void set_current_word(SurroundingText st)
   {
     if (st == null)

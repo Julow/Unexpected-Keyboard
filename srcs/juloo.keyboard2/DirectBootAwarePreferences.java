@@ -1,10 +1,10 @@
 package juloo.keyboard2;
 
-import android.annotation.TargetApi;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Build.VERSION;
 import android.preference.PreferenceManager;
+import androidx.annotation.RequiresApi;
 import java.util.Map;
 import java.util.Set;
 
@@ -36,7 +36,7 @@ public final class DirectBootAwarePreferences
   }
 
   /** Load the default preferences. */
-  @TargetApi(24)
+  @RequiresApi(24)
   static SharedPreferences get_protected_prefs(Context context)
   {
     String pref_name =

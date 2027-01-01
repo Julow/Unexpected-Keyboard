@@ -1,12 +1,12 @@
 package juloo.keyboard2;
 
-import android.annotation.TargetApi;
 import android.content.Context;
 import android.os.Build.VERSION;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
+import androidx.annotation.RequiresApi;
 
 public final class VibratorCompat
 {
@@ -56,7 +56,7 @@ public final class VibratorCompat
 
   static VibrationEffect _effect_tick = null;
 
-  @TargetApi(29)
+  @RequiresApi(29)
   static VibrationEffect get_effect_tick()
   {
     if (_effect_tick == null)
