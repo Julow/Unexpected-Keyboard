@@ -134,9 +134,10 @@ public final class KeyEventHandler
   public void suggestion_entered(String text)
   {
     suggestion_entered(text, _config.suggestions_add_space);
+    _last_action = _next_last_action;
   }
 
-  public void suggestion_entered(String text, boolean add_space_after)
+  void suggestion_entered(String text, boolean add_space_after)
   {
     if (add_space_after)
       text = text + " ";
