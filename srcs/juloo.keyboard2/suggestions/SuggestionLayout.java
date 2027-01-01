@@ -17,7 +17,7 @@ public final class SuggestionLayout
       float requested_width, float left_offset, float right_offset, boolean emoji)
   {
     int rows = keyboard.rows.size();
-    float[] heights = new float[rows];
+    float first_height = 1f;
     float[] starts = new float[rows];
     float[] ends = new float[rows];
     int count = 0;
@@ -50,18 +50,18 @@ public final class SuggestionLayout
       }
       if (first >= 0)
       {
-        heights[count] = row.height;
+        // Match the adjacent row, including a compact toolbar or number row.
+        if (count == 0)
+          first_height = row.height;
         starts[count] = first;
         ends[count] = previous;
         count++;
       }
     }
-    // Use the typical row rather than a short toolbar or an isolated key
-    // beyond the edge of the typing area. Empty rows contribute no samples.
-    Arrays.sort(heights, 0, count);
+    height = first_height;
+    // Keep isolated edge keys from shifting the suggestion groups.
     Arrays.sort(starts, 0, count);
     Arrays.sort(ends, 0, count);
-    height = count == 0 ? 1f : heights[count / 2];
     float start = count == 0 ? 0 : starts[(count - 1) / 2];
     float end = count == 0 ? keyboard.keysWidth : ends[count / 2];
     if (left_limit == right_limit)
