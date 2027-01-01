@@ -163,7 +163,7 @@
     <string name="pref_physical_keyboard_behavior_show">Alles anzeigen</string>
     <string name="pref_split_layout_never">Nie</string>
     <string name="pref_split_layout_landscape">Im Querformat</string>
-    <string name="pref_split_layout_wide">Bei breiten Bildschirmen</string>
+    <string name="pref_split_layout_wide">Bei breiten Bildschirmen im Querformat</string>
     <string name="pref_split_layout">Geteiltes Layout</string>
     <string name="dictionaries_download_failed">Download fehlgeschlagen</string>
     <string name="pref_theme_e_dracula">Dracula</string>

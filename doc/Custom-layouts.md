@@ -49,6 +49,8 @@ The `<keyboard>`...`</keyboard>` pair follows the declaration tag and encloses t
 
 * `embedded_number_row`: Whether the layout has an embedded number row, and thus the "Show number row" setting shouldn't add another one. It accepts `true` or `false`, and defaults to `false`.
 
+* `manual_split` is optional. By default, a central gap of at least one key unit in more than half of the populated rows identifies a split layout. Both shifts and blank spacer keys count. In landscape the keyboard keeps the original layout without adding another split. In portrait it closes these gaps on a temporary copy. Use `manual_split="true"` for smaller central gaps or a layout with only a few split rows. Use `manual_split="false"` for decorative gaps that should remain untouched and allow the regular split setting in landscape.
+
 * `locale_extra_keys`: Whether Unexpected should add language-dependent extra keys from [method.xml](../res/xml/method.xml) to this layout. It accepts `true` or `false`, and defaults to `true`. To disable these automatic additions, specify `locale_extra_keys="false"`.
 
 * `autocapitalisation`: If set to `false`, auto-capitalisation at the beginning of sentences is disbled. It accepts `true` or `false`, and defaults to `true`.

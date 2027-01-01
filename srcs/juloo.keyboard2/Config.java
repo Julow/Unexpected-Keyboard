@@ -165,7 +165,7 @@ public final class Config extends ConfigPrefs
     wide_screen = screen_width_dp >= WIDE_DEVICE_THRESHOLD;
     switch (super.split_layout)
     {
-      case Wide: split_layout = wide_screen; break;
+      case Wide: split_layout = orientation_landscape && wide_screen; break;
       case Landscape: split_layout = orientation_landscape; break;
       case Never: split_layout = false; break;
     }
@@ -188,6 +188,12 @@ public final class Config extends ConfigPrefs
     if (default_layout == null)
       default_layout = KeyboardData.load(res, R.xml.latn_qwerty_us);
     _current_layout = default_layout;
+  }
+
+  /** Only the automatic split adds a middle column for suggestions. */
+  boolean should_split(KeyboardData layout)
+  {
+    return split_layout && !LayoutLandscapeModifier.is_manual_split(layout);
   }
 
   /** Not taking special layout into account. */

@@ -27,6 +27,10 @@ public final class LayoutModifier
    */
   public static KeyboardData modify_layout(KeyboardData kw)
   {
+    // Detect a split before adding rows that aren't part of the layout.
+    boolean split = globalConfig.should_split(kw);
+    if (!globalConfig.orientation_landscape && LayoutLandscapeModifier.is_manual_split(kw))
+      kw = LayoutLandscapeModifier.join_rows(kw);
     // Extra keys are removed from the set as they are encountered during the
     // first iteration then automatically added.
     final TreeMap<KeyValue, KeyboardData.PreferredPos> extra_keys = new TreeMap<KeyValue, KeyboardData.PreferredPos>();
@@ -61,8 +65,14 @@ public final class LayoutModifier
     if (kw.bottom_row)
       kw = kw.insert_row(bottom_row, kw.rows.size());
     // Split the layout in landscape orientation
-    if (globalConfig.split_layout)
+    if (split)
+    {
+      // Scale the digits first. Row.updateWidth only scales keys, not gaps.
+      if (added_number_row != null)
+        added_number_row = LayoutLandscapeModifier.transform_number_row(
+            added_number_row.updateWidth(kw.keysWidth));
       kw = LayoutLandscapeModifier.transform_to_landscape(kw);
+    }
     // Compose keys to add to the layout
     // 'extra_keys_keyset' reflects changes made to 'extra_keys'
     Set<KeyValue> extra_keys_keyset = extra_keys.keySet();
@@ -141,8 +151,6 @@ public final class LayoutModifier
   {
     KeyboardData.MapKeyValues m = numpad_script_map(main_kw.numpad_script);
     KeyboardData.Row r = (m == null) ? row : row.mapKeys(m);
-    if (globalConfig.split_layout)
-      r = LayoutLandscapeModifier.transform_number_row(r);
     remove_keys.addAll(r.getKeys(0).keySet());
     return r;
   }

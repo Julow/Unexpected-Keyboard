@@ -279,6 +279,10 @@ public class Keyboard2View extends View
         _tc.row_height - _tc.vertical_margin,
         (width / 10 - _tc.horizontal_margin) * 3/2
         ) * _config.characterSize;
+    // A compact portrait layout may have many more than ten columns.
+    // Leave room for swipe labels on either side of the main character.
+    if (!_config.orientation_landscape)
+      labelBaseSize = Math.min(labelBaseSize, (_keyWidth - _tc.horizontal_margin) * 1.5f);
     _mainLabelSize = labelBaseSize * _config.labelTextSize;
     _subLabelSize = labelBaseSize * _config.sublabelTextSize;
     int height =
