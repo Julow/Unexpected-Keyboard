@@ -1,0 +1,25 @@
+name: Github labels
+on:
+  pull_request:
+    types: [assigned, opened, synchronize, reopened, labeled, unlabeled]
+    branches:
+      - master
+
+jobs:
+  check-ai-label:
+    name: Check AI label
+    runs-on: ubuntu-slim
+    steps:
+    - name: Checkout tree
+      uses: actions/checkout@v4
+
+    - name: Check AI label
+      if: ${{ contains(github.event.pull_request.labels.*.name, 'AI') }}
+      run: |
+        line="Co-authored-by: AI"
+        if git log --pretty="%b" master... | grep -F "$line"; then
+          echo "Please add the following line to at least one the commits:"
+          echo
+          echo "$line"
+          echo
+        fi
