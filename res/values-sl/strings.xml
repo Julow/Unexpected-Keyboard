@@ -176,4 +176,6 @@
     <string name="dictionaries_import_button">Uvozi datoteko slovarja</string>
     <string name="dictionaries_import_success">Slovar je uvožen</string>
     <string name="dictionaries_import_failed">Uvoz je spodletel: Ni veljaven slovar</string>
+    <string name="tile_show_keyboard">Pokaži tipkovnico</string>
+    <string name="tile_keyboard_not_selected">Izberite Nenavadno tipkovnico kot sistemsko tipkovnico</string>
 </resources>
