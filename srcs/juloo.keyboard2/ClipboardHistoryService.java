@@ -22,8 +22,6 @@ public final class ClipboardHistoryService
       feature is unsupported. */
   public static ClipboardHistoryService get_service(Context ctx)
   {
-    if (VERSION.SDK_INT <= 11)
-      return null;
     if (_service == null)
       _service = new ClipboardHistoryService(ctx);
     return _service;
