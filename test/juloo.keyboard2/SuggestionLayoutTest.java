@@ -8,6 +8,33 @@ import static org.junit.Assert.*;
 
 public class SuggestionLayoutTest
 {
+  @Test public void follow_typing_rows_despite_short_toolbar_and_outlying_keys()
+  {
+    KeyboardData.Row regular = new KeyboardData.Row(Arrays.asList(
+          key("a", 5).withShift(1), key("b", 5).withShift(8)), .6f, 0);
+    KeyboardData.Row toolbar = new KeyboardData.Row(Arrays.asList(
+          key("x", 6), key("y", 5).withShift(8)), .5f, .25f);
+    KeyboardData.Row bottom = row_of(key("a", 5).withShift(1),
+        key("b", 5).withShift(8), key("z", .1f).withShift(2));
+    KeyboardData kw = KeyboardData.EMPTY.with_rows(Arrays.asList(
+          toolbar, regular, regular, regular, bottom));
+    SuggestionLayout row = new SuggestionLayout(kw, 2, 2, 3, 0, 0, false);
+    assertEquals(regular.height, row.height, EPS);
+    assertEquals(2.5f, row.width, EPS);
+    assertArrayEquals(new float[] {1, 16.5f, 3.5f, 14}, row.positions, EPS);
+  }
+
+  @Test public void ignore_empty_rows_when_measuring_custom_key_height()
+  {
+    KeyboardData.Row tall = new KeyboardData.Row(Arrays.asList(
+          key("a", 8).withShift(2)), 1.25f, .1f);
+    KeyboardData kw = KeyboardData.EMPTY.with_rows(Arrays.asList(
+          row_of(key(12)), tall, row_of(key(12))));
+    SuggestionLayout row = new SuggestionLayout(kw, 1, 1, 2, 0, 0, false);
+    assertEquals(tall.height, row.height, EPS);
+    assertArrayEquals(new float[] {2, 8}, row.positions, EPS);
+  }
+
   @Test public void manual_split_preserves_spacers_and_outer_offsets()
   {
     KeyboardData kw = KeyboardData.EMPTY.with_rows(Arrays.asList(

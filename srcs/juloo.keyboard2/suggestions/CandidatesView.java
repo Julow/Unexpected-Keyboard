@@ -13,7 +13,6 @@ import android.widget.TextView;
 import java.util.Locale;
 import juloo.keyboard2.Config;
 import juloo.keyboard2.Keyboard2View;
-import juloo.keyboard2.KeyboardData;
 import juloo.keyboard2.KeyValue;
 import juloo.keyboard2.Pointers;
 import juloo.keyboard2.R;
@@ -91,24 +90,21 @@ public class CandidatesView extends FrameLayout
 
   /** The keyboard is measured first, so that both views use the same insets
       and key dimensions. Positions are physical, even in RTL locales. */
-  public void set_geometry(Keyboard2View keyboard, KeyboardData layout, Config config,
-      Theme.Computed theme, float left, float unit)
+  public void set_geometry(Keyboard2View keyboard, SuggestionLayout row,
+      Theme.Computed theme, float left, float right, float unit)
   {
     _keyboard = keyboard;
-    if (getVisibility() != VISIBLE)
+    if (row == null)
       return;
     LayoutParams params = (LayoutParams)getLayoutParams();
     params.leftMargin = Math.round(left);
     params.topMargin = Math.round(theme.margin_top);
-    params.width = Math.round(unit * layout.keysWidth);
-    params.height = Math.round(theme.row_height - theme.vertical_margin);
-    SuggestionLayout row = new SuggestionLayout(layout, config.suggestions_count_left,
-        config.suggestions_count_right, config.suggestions_key_width,
-        config.suggestions_offset_left, config.suggestions_offset_right,
-        config.emoji_dictionary != null);
+    params.width = Math.round(right) - params.leftMargin;
+    params.height = Math.max(0, Math.round(theme.keyHeight(row.height)));
+    float origin = left - params.leftMargin;
     for (int i = 0; i < row.positions.length; i++)
-      _words[i].place(row.positions[i], row.width, unit, theme.margin_left);
-    _emoji.place(row.emoji_position, row.emoji_width, unit, theme.margin_left);
+      _words[i].place(origin + row.positions[i] * unit, row.width * unit, theme.margin_left);
+    _emoji.place(origin + row.emoji_position * unit, row.emoji_width * unit, theme.margin_left);
     forceLayout();
   }
 
@@ -139,11 +135,11 @@ public class CandidatesView extends FrameLayout
       invalidate();
     }
 
-    void place(float x, float width, float unit, float margin)
+    void place(float x, float width, float margin)
     {
       LayoutParams params = (LayoutParams)getLayoutParams();
-      params.leftMargin = Math.round(x * unit + margin);
-      params.width = Math.max(0, Math.round((x + width) * unit - margin) - params.leftMargin);
+      params.leftMargin = Math.round(x + margin);
+      params.width = Math.max(0, Math.round(x + width - margin) - params.leftMargin);
     }
 
     @Override

@@ -20,6 +20,7 @@ import android.view.WindowMetrics;
 import java.util.Arrays;
 import java.util.List;
 import juloo.keyboard2.suggestions.CandidatesView;
+import juloo.keyboard2.suggestions.SuggestionLayout;
 
 public class Keyboard2View extends View
   implements View.OnTouchListener, Pointers.IPointerEventHandler
@@ -278,18 +279,25 @@ public class Keyboard2View extends View
     _marginRight = Math.max(_config.horizontal_margin, _insets_right);
     _marginBottom = _config.margin_bottom + _insets_bottom;
     _keyWidth = (width - _marginLeft - _marginRight) / _keyboard.keysWidth;
-    boolean show = _candidates != null && _candidates.getVisibility() == VISIBLE;
-    float rows = _keyboard.keysHeight + (show ? 1 : 0);
+    SuggestionLayout suggestions = null;
+    if (_candidates != null && _candidates.getVisibility() == VISIBLE)
+      suggestions = new SuggestionLayout(_keyboard, _config.suggestions_count_left,
+          _config.suggestions_count_right, _config.suggestions_key_width,
+          _config.suggestions_offset_left, _config.suggestions_offset_right,
+          _config.emoji_dictionary != null);
+    float suggestionRows = suggestions == null ? 0 : suggestions.height;
+    float rows = _keyboard.keysHeight + suggestionRows;
     _tc = new Theme.Computed(_theme, _config, _keyWidth, rows, _marginBottom);
-    _suggestion_height = show ? _tc.row_height : 0;
+    _suggestion_height = suggestionRows * _tc.row_height;
     if (_candidates != null)
-      _candidates.set_geometry(this, _keyboard, _config, _tc, _marginLeft, _keyWidth);
+      _candidates.set_geometry(this, suggestions, _tc, _marginLeft,
+          width - _marginRight, _keyWidth);
     // Compute the size of labels based on the width or the height of keys. The
     // margin around keys is taken into account. Keys normal aspect ratio is
     // assumed to be 3/2 for a 10 columns layout. It's generally more, the
     // width computation is useful when the keyboard is unusually high.
     float labelBaseSize = Math.min(
-        _tc.row_height - _tc.vertical_margin,
+        _tc.keyHeight(1f),
         (width / 10 - _tc.horizontal_margin) * 3/2
         ) * _config.characterSize;
     _mainLabelSize = labelBaseSize * _config.labelTextSize;
@@ -369,7 +377,7 @@ public class Keyboard2View extends View
     {
       y += row.shift * _tc.row_height;
       float x = _marginLeft + _tc.margin_left;
-      float keyH = row.height * _tc.row_height - _tc.vertical_margin;
+      float keyH = _tc.keyHeight(row.height);
       for (KeyboardData.Key k : row.keys)
       {
         x += k.shift * _keyWidth;

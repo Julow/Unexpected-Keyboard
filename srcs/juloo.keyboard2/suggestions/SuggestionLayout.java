@@ -1,5 +1,6 @@
 package juloo.keyboard2.suggestions;
 
+import java.util.Arrays;
 import juloo.keyboard2.KeyboardData;
 import juloo.keyboard2.KeyValue;
 
@@ -7,6 +8,7 @@ import juloo.keyboard2.KeyValue;
 public final class SuggestionLayout
 {
   public final float[] positions;
+  public final float height;
   public final float width;
   public final float emoji_position;
   public final float emoji_width;
@@ -14,8 +16,11 @@ public final class SuggestionLayout
   public SuggestionLayout(KeyboardData keyboard, int left, int right,
       float requested_width, float left_offset, float right_offset, boolean emoji)
   {
-    float start = keyboard.keysWidth;
-    float end = 0;
+    int rows = keyboard.rows.size();
+    float[] heights = new float[rows];
+    float[] starts = new float[rows];
+    float[] ends = new float[rows];
+    int count = 0;
     float middle = keyboard.keysWidth / 2;
     float left_limit = middle;
     float right_limit = middle;
@@ -24,14 +29,15 @@ public final class SuggestionLayout
     for (KeyboardData.Row row : keyboard.rows)
     {
       float x = 0;
+      float first = -1;
       float previous = -1;
       for (KeyboardData.Key key : row.keys)
       {
         x += key.shift;
         if (key.width > 0 && !spacer(key))
         {
-          start = Math.min(start, x);
-          end = Math.max(end, x + key.width);
+          if (first < 0)
+            first = x;
           if (previous > 0 && previous <= middle && x >= middle &&
               x - previous > right_limit - left_limit)
           {
@@ -42,14 +48,32 @@ public final class SuggestionLayout
         }
         x += key.width;
       }
+      if (first >= 0)
+      {
+        heights[count] = row.height;
+        starts[count] = first;
+        ends[count] = previous;
+        count++;
+      }
     }
-    if (start >= end)
-    {
-      start = 0;
-      end = keyboard.keysWidth;
-    }
+    // Use the typical row rather than a short toolbar or an isolated key
+    // beyond the edge of the typing area. Empty rows contribute no samples.
+    Arrays.sort(heights, 0, count);
+    Arrays.sort(starts, 0, count);
+    Arrays.sort(ends, 0, count);
+    height = count == 0 ? 1f : heights[count / 2];
+    float start = count == 0 ? 0 : starts[(count - 1) / 2];
+    float end = count == 0 ? keyboard.keysWidth : ends[count / 2];
     if (left_limit == right_limit)
       left_limit = right_limit = (start + end) / 2;
+    else
+    {
+      // Staggered rows can begin or end inside another row's central gap.
+      if (start >= left_limit)
+        start = starts[0];
+      if (end <= right_limit)
+        end = ends[count - 1];
+    }
     // Reserve the emoji slot even when the current word has no emoji.
     emoji_width = emoji ? Math.min(1f, (left_limit - start) / (left + 1)) : 0;
     emoji_position = left_limit - emoji_width;

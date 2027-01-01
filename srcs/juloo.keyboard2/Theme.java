@@ -146,6 +146,11 @@ public class Theme
       indication_paint.setColor(theme.subLabelColor);
     }
 
+    public float keyHeight(float rows)
+    {
+      return rows * row_height - vertical_margin;
+    }
+
     static Paint init_keyboard_background_paint(Theme theme, float height)
     {
       if (!theme.hasKeyboardGradient)
