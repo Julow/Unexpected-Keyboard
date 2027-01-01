@@ -16,7 +16,7 @@ jobs:
       with:
         fetch-depth: 0
 
-    - name: Check AI label
+    - name: AI disclosure
       if: ${{ contains(github.event.pull_request.labels.*.name, 'AI') }}
       run: |
         line="Co-authored-by: AI"
@@ -25,5 +25,14 @@ jobs:
           echo
           echo "$line"
           echo
+          exit 1
+        fi
+
+    - name: Missing AI label
+      if: ${{ !contains(github.event.pull_request.labels.*.name, 'AI') }}
+      run: |
+        line="Co-authored-by: AI"
+        if git log --pretty="%b" origin/master... | grep -x -F "$line"; then
+          echo 'Label "AI" missing'.
           exit 1
         fi
