@@ -152,8 +152,6 @@
     <string name="pref_clipboard_history_duration_30">Nhiều nhất 30 phút</string>
     <string name="pref_clipboard_history_duration_stop">Cho đến khi ứng dụng ngừng hoạt động</string>
     <string name="pref_dialog_edit_text">Tùy chỉnh</string>
-    <string name="dictionaries_from_internet">Tải xuống một từ điển từ Internet</string>
-    <string name="dictionaries_download_success">Đã tải từ điển</string>
     <string name="dictionaries_download_failed">Tải xuống thất bại: Vui lòng kiểm tra internet</string>
     <string name="candidates_status_click_to_install">Nhấn để tải xuống từ điển cho %s</string>
     <string name="dictionary_switcher_title">Thay đổi ngôn ngữ</string>

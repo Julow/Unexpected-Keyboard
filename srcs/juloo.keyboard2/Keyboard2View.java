@@ -323,6 +323,7 @@ public class Keyboard2View extends View
     _insets_left = insets.left;
     _insets_right = insets.right;
     _insets_bottom = insets.bottom;
+    requestLayout();
     return WindowInsets.CONSUMED;
   }
 

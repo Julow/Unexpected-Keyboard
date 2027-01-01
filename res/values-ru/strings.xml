@@ -127,7 +127,7 @@
     <string name="pref_category_suggestions">Предложения</string>
     <string name="pref_suggestions_title">Предложения</string>
     <string name="pref_suggestions_summary">Использовать завершение слов и проверку орфографии</string>
-    <string name="pref_space_bar_auto_complete_title">Автозавершение пробелом</string>
+    <string name="pref_space_bar_auto_complete_title">Автозавершение нажатием пробела</string>
     <string name="pref_space_bar_auto_complete_summary">Вставлять лучшее предложение при нажатии пробела</string>
     <string name="pref_change_method_key_replacement_title">Переключение методов ввода</string>
     <string name="pref_change_method_key_replacement_e_picker">Показывать выбор метода ввода (долгим нажатием)</string>
@@ -156,8 +156,6 @@
     <string name="pref_clipboard_history_duration_5">Не более 5 минут</string>
     <string name="pref_clipboard_history_duration_30">Не более 30 минут</string>
     <string name="pref_clipboard_history_duration_stop">До остановки приложения</string>
-    <string name="dictionaries_from_internet">Загрузить словарь из Интернета</string>
-    <string name="dictionaries_download_success">Словарь установлен</string>
     <string name="pref_dialog_edit_text">Собственное определение</string>
     <string name="candidates_status_click_to_install">Нажмите, чтобы установить словарь для %s</string>
     <string name="pref_physical_keyboard_behavior">Если подключена физическая клавиатура</string>
@@ -167,10 +165,15 @@
     <string name="pref_split_layout_never">Никогда</string>
     <string name="pref_split_layout_landscape">В ландшафтном режиме</string>
     <string name="pref_split_layout_wide">На широком экране</string>
-    <string name="dictionaries_download_failed">Ошибка загрузки: разрешите доступ к интернету</string>
+    <string name="dictionaries_download_failed">Ошибка загрузки</string>
     <string name="dictionary_switcher_title">Изменить язык</string>
     <string name="pref_theme_e_dracula">Дракула</string>
     <string name="pref_suggestions_add_space_title">Автодобавление пробела</string>
     <string name="pref_suggestions_add_space_summary">Добавить пробел после выбранного слова</string>
     <string name="pref_theme_e_gradientpurplepink">Фиолетово-розовый градиент</string>
+    <string name="dictionaries_installed">Установленные словари:</string>
+    <string name="dictionaries_available">Приложение не имеет доступа к Интернету, поэтому загрузка выполняется через браузер. Выполните следующие два шага:\n\n1. Нажмите на язык ниже, чтобы загрузить словарь на свое устройство.\n2. Нажмите кнопку выше, чтобы импортировать его в приложение.\n\nДоступные словари:</string>
+    <string name="dictionaries_import_button">Импортировать файл словаря</string>
+    <string name="dictionaries_import_success">Словарь импортирован</string>
+    <string name="dictionaries_import_failed">Ошибка импорта: неправильный файл словаря</string>
 </resources>

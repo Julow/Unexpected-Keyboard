@@ -157,8 +157,6 @@
     <string name="pref_clipboard_history_duration_30">Højst 30 minutter</string>
     <string name="pref_clipboard_history_duration_stop">Indtil appen stopper</string>
     <string name="pref_dialog_edit_text">Brugerdefineret defination</string>
-    <string name="dictionaries_from_internet">Download en ordbøg fra internettet</string>
-    <string name="dictionaries_download_success">Ordbog installeret</string>
     <string name="dictionaries_download_failed">Dowload fejlede: Slå internetadgang til</string>
     <string name="candidates_status_click_to_install">Klik for at installere en ordbog for %s</string>
     <string name="dictionary_switcher_title">Skift sprog</string>

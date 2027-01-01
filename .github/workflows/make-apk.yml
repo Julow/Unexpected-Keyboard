@@ -43,11 +43,7 @@ jobs:
       run: gradle test
 
     - name: Build debug APK
-      run: |
-        gradle assembleDebug
-        artifact="${{github.repository_owner}} ${{github.ref_name}}"
-        artifact="${artifact//\//-}" # replace slashes
-        echo "artifact=${artifact}" >> $GITHUB_ENV
+      run: gradle assembleDebug
       env:
         DEBUG_KEYSTORE: "debug.keystore"
         DEBUG_KEYSTORE_PASSWORD: debug0
@@ -55,9 +51,10 @@ jobs:
         DEBUG_KEY_PASSWORD: debug0
 
     - name: Upload debug APK
+      id: upload
       uses: actions/upload-artifact@v7
       with:
-        name: "${{env.artifact}} debug_apk"
+        name: "Unexpected-Keyboard-debug-${{ github.sha }}"
         path: build/outputs/apk/debug/*.apk
 
     - name: Check generated files

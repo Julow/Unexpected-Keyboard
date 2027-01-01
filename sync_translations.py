@@ -25,6 +25,7 @@ VALUE_DIR_TO_METADATA = {
         "fa": None,
         "fil": "fil",
         "fr": "fr-FR",
+        "hu": "hu-HU",
         "in": "id",
         "it": "it-IT",
         "ja": "ja-JP",
