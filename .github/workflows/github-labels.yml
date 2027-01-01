@@ -20,9 +20,10 @@ jobs:
       if: ${{ contains(github.event.pull_request.labels.*.name, 'AI') }}
       run: |
         line="Co-authored-by: AI"
-        if ! git log --pretty="%b" master... | grep -F "$line"; then
+        if ! git log --pretty="%b" origin/master... | grep -x -F "$line"; then
           echo "Please add the following line to the message of at least one commit:"
           echo
           echo "$line"
           echo
+          exit 1
         fi
