@@ -5,6 +5,7 @@ on:
     branches:
       - master
 
+# Inspired by https://github.com/tarides/changelog-check-action
 jobs:
   check-ai-label:
     name: Check AI label
@@ -12,6 +13,8 @@ jobs:
     steps:
     - name: Checkout tree
       uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
 
     - name: Check AI label
       if: ${{ contains(github.event.pull_request.labels.*.name, 'AI') }}
