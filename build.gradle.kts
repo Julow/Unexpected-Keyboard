@@ -2,7 +2,7 @@ import com.android.build.gradle.internal.api.BaseVariantOutputImpl
 import java.io.FileOutputStream
 
 plugins {
-  id("com.android.application") version "8.13.2"
+  id("com.android.application") version "9.5.3"
 }
 
 dependencies {
@@ -14,7 +14,7 @@ dependencies {
 
 android {
   namespace = "juloo.keyboard2"
-  compileSdkVersion = "android-36"
+  compileSdk = 36
 
   defaultConfig {
     applicationId = "juloo.keyboard2"
@@ -25,16 +25,22 @@ android {
     vectorDrawables.generatedDensities() // Reproducibility
   }
 
+  buildFeatures {
+    resValues = true
+  }
+
   sourceSets {
     named("main") {
       manifest.srcFile("AndroidManifest.xml")
-      java.srcDirs("srcs/juloo.keyboard2", "vendor/cdict/java/juloo.cdict")
-      res.srcDirs("res", "build/generated-resources")
-      assets.srcDirs("assets")
+      java.directories.add("srcs/juloo.keyboard2")
+      java.directories.add("vendor/cdict/java/juloo.cdict")
+      res.directories.add("res")
+      res.directories.add("build/generated-resources")
+      assets.directories.add("assets")
     }
 
     named("test") {
-      java.srcDirs("test")
+      java.directories.add("test")
     }
   }
 
@@ -105,7 +111,7 @@ gradle.projectsEvaluated {
     throw GradleException("Git submodules not initialized. Run 'git submodule update --init'")
 }
 
-val buildKeyboardFont by tasks.registering(Exec::class) {
+val buildKeyboardFont = tasks.register<Exec>("buildKeyboardFont") {
   val `in` = projectDir.resolve("srcs/special_font")
   val out = layout.projectDirectory.file("assets/special_font.ttf")
   inputs.dir(`in`)
@@ -118,13 +124,13 @@ val buildKeyboardFont by tasks.registering(Exec::class) {
   commandLine("fontforge", "-lang=ff", "-script", "build.pe", out.asFile.absolutePath, *svgFiles)
 }
 
-val genEmojis by tasks.registering(Exec::class) {
+val genEmojis = tasks.register<Exec>("genEmojis") {
   doFirst { println("\nGenerating res/raw/emojis.txt") }
   workingDir = projectDir
   commandLine("python", "gen_emoji.py")
 }
 
-val genLayoutsList by tasks.registering(Exec::class) {
+val genLayoutsList = tasks.register<Exec>("genLayoutsList") {
   inputs.dir(projectDir.resolve("srcs/layouts"))
   outputs.file(projectDir.resolve("res/values/layouts.xml"))
   doFirst { println("\nGenerating res/values/layouts.xml") }
@@ -132,7 +138,7 @@ val genLayoutsList by tasks.registering(Exec::class) {
   commandLine("python", "gen_layouts.py")
 }
 
-val genPrefs by tasks.registering(Exec::class) {
+val genPrefs = tasks.register<Exec>("genPrefs") {
   inputs.file(projectDir.resolve("scripts/gen_prefs.py"))
   outputs.file(projectDir.resolve("res/xml/settings.xml"))
   outputs.file(projectDir.resolve("res/values/prefs_values.xml"))
@@ -142,7 +148,7 @@ val genPrefs by tasks.registering(Exec::class) {
   commandLine("python", "scripts/gen_prefs.py")
 }
 
-val genMethodXml by tasks.registering(Exec::class) {
+val genMethodXml = tasks.register<Exec>("genMethodXml") {
   val out = projectDir.resolve("res/xml/method.xml")
   inputs.file(projectDir.resolve("gen_method_xml.py"))
   inputs.file(projectDir.resolve("res/values/dictionaries.xml"))
@@ -153,7 +159,7 @@ val genMethodXml by tasks.registering(Exec::class) {
   commandLine("python", "gen_method_xml.py")
 }
 
-val checkKeyboardLayouts by tasks.registering(Exec::class) {
+val checkKeyboardLayouts = tasks.register<Exec>("checkKeyboardLayouts") {
   inputs.dir(projectDir.resolve("srcs/layouts"))
   inputs.file(projectDir.resolve("srcs/juloo.keyboard2/KeyValue.java"))
   outputs.file(projectDir.resolve("check_layout.output"))
@@ -162,7 +168,7 @@ val checkKeyboardLayouts by tasks.registering(Exec::class) {
   commandLine("python", "check_layout.py")
 }
 
-val compileComposeSequences by tasks.registering(Exec::class) {
+val compileComposeSequences = tasks.register<Exec>("compileComposeSequences") {
   val `in` = projectDir.resolve("srcs/compose")
   val out = projectDir.resolve("srcs/juloo.keyboard2/ComposeKeyData.java")
   inputs.dir(`in`)
@@ -180,7 +186,7 @@ tasks.withType(Test::class).configureEach {
   dependsOn(genLayoutsList, checkKeyboardLayouts, compileComposeSequences, genMethodXml, genPrefs)
 }
 
-val initDebugKeystore by tasks.registering(Exec::class) {
+val initDebugKeystore = tasks.register<Exec>("initDebugKeystore") {
   doFirst { println("Initializing default debug keystore") }
   isEnabled = !file("debug.keystore").exists()
   // A shell script might be needed if this line requires input from the user
@@ -188,12 +194,12 @@ val initDebugKeystore by tasks.registering(Exec::class) {
 }
 
 // latn_qwerty_us is used as a raw resource by the custom layout option.
-val copyRawQwertyUS by tasks.registering(Copy::class) {
+val copyRawQwertyUS = tasks.register<Copy>("copyRawQwertyUS") {
   from("srcs/layouts/latn_qwerty_us.xml")
   into("build/generated-resources/raw")
 }
 
-val copyLayoutDefinitions by tasks.registering(Copy::class) {
+val copyLayoutDefinitions = tasks.register<Copy>("copyLayoutDefinitions") {
   from("srcs/layouts")
   include("*.xml")
   into("build/generated-resources/xml")
