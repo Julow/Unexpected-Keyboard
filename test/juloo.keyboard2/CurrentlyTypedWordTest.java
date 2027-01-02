@@ -1,5 +1,6 @@
 package juloo.keyboard2;
 
+import android.view.KeyEvent;
 import android.view.inputmethod.InputConnection;
 import java.lang.reflect.Proxy;
 import org.junit.Test;
@@ -48,6 +49,18 @@ public class CurrentlyTypedWordTest
     word.typed("cree");
     assertEquals("scree", suggested);
     assertEquals(0, word.cursor_relative());
+  }
+
+  @Test public void releasing_shift_keeps_the_prefix_across_a_remote_flush()
+  {
+    remote_editor("");
+    word.typed("bei änd");
+    word.event_sent(KeyEvent.KEYCODE_SHIFT_LEFT, 0);
+    word.selection_updated(7, 0, 0);
+    word.typed("e");
+    word.event_sent(KeyEvent.KEYCODE_SHIFT_RIGHT, 0);
+    assertFalse(word._refresh_pending);
+    assertEquals("ände", suggested);
   }
 
   @Test public void real_move_to_start_still_inserts_before_the_word()

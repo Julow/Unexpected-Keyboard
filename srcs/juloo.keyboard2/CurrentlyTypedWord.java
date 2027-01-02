@@ -142,7 +142,9 @@ public final class CurrentlyTypedWord
 
   public void event_sent(int code, int meta)
   {
-    if (!_enabled)
+    // Shift alone does not move the cursor. A delayed read could replace
+    // the typed prefix with an older or empty remote input buffer.
+    if (!_enabled || code == KeyEvent.KEYCODE_SHIFT_LEFT || code == KeyEvent.KEYCODE_SHIFT_RIGHT)
       return;
     _typed_at_end = false;
     switch (code)
