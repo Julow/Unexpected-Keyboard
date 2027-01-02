@@ -7,6 +7,13 @@
     <string name="pref_portrait">Im Hochformatmodus</string>
     <string name="pref_landscape">Im Querformatmodus</string>
     <string name="pref_category_layout">Layout</string>
+    <string name="pref_app_layouts">Layouts je App</string>
+    <string name="pref_app_layouts_enable">Layouts je App aktivieren</string>
+    <string name="pref_layout_groups">Apps und Layouts auswählen</string>
+    <string name="pref_layout_groups_summary">Jede App merkt sich das zuletzt verwendete Layout. Ein Startlayout wählen oder mehrere Layouts, um in Listenreihenfolge zu wechseln.</string>
+    <string name="pref_other_apps">Alle anderen Apps</string>
+    <string name="pref_package_name">Paketname</string>
+    <string name="pref_clear_layout_group">Zuordnung löschen</string>
     <string name="pref_label_brightness">Helligkeit der Beschriftung anpassen</string>
     <string name="pref_keyboard_opacity">Deckkraft des Tastaturhintergrunds anpassen</string>
     <string name="pref_key_opacity">Deckkraft der Tasten anpassen</string>

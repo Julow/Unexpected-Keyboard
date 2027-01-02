@@ -9,6 +9,13 @@
     <string name="pref_landscape">In landscape mode</string>
     <string name="pref_landscape_unfolded">In landscape mode unfolded</string>
     <string name="pref_category_layout">Layout</string>
+    <string name="pref_app_layouts">Per-app layouts</string>
+    <string name="pref_app_layouts_enable">Enable per-app layouts</string>
+    <string name="pref_layout_groups">Choose apps and layouts</string>
+    <string name="pref_layout_groups_summary">Each app remembers its last layout. Choose a starting layout or several layouts to cycle through in list order.</string>
+    <string name="pref_other_apps">All other apps</string>
+    <string name="pref_package_name">Package name</string>
+    <string name="pref_clear_layout_group">Clear rule</string>
     <string name="pref_label_brightness">Adjust label brightness</string>
     <string name="pref_keyboard_opacity">Adjust keyboard background opacity</string>
     <string name="pref_key_opacity">Adjust key opacity</string>
