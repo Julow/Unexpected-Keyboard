@@ -58,6 +58,79 @@ public class CurrentlyTypedWordTest
     assertEquals(0, word.cursor_relative());
   }
 
+  @Test public void backspace_after_remote_space_keeps_the_word()
+  {
+    remote_editor("", "");
+    word.typed("Tastatur");
+    word.typed(" ");
+    word.selection_updated(9, 0, 0);
+    word.event_sent(KeyEvent.KEYCODE_DEL, 0);
+    assertEquals("Tastatur", suggested);
+    for (int i = 0; i < 4; i++)
+    {
+      word.event_sent(KeyEvent.KEYCODE_DEL, 0);
+      word.selection_updated(0, 1, 1);
+    }
+    word.typed("e");
+    assertEquals("Taste", suggested);
+    assertEquals(0, word.cursor_relative());
+    assertEquals(1, word._cursor);
+  }
+
+  @Test public void remote_space_requires_a_single_word_or_confirmed_suggestion()
+  {
+    remote_editor("", "");
+    word.typed("pasted text ");
+    assertFalse(word.remote_word_at_end());
+    word.typed("'quoted'");
+    word.typed(" ");
+    assertFalse(word.remote_word_at_end());
+  }
+
+  @Test public void sensitive_editor_hints_prevent_remote_resume()
+  {
+    assertTrue(EditorConfig.sensitive_hint("Passwort"));
+    assertTrue(EditorConfig.sensitive_hint("••••"));
+    assertFalse(EditorConfig.sensitive_hint("Nachricht"));
+    assertFalse(EditorConfig.sensitive_hint(null));
+  }
+
+  @Test public void remote_enter_drops_the_old_word_even_without_a_new_editor()
+  {
+    remote_editor("", "");
+    word.typed("Altwort");
+    word.event_sent(KeyEvent.KEYCODE_ENTER, 0);
+    assertEquals("", suggested);
+    assertFalse(word._refresh_pending);
+    word.typed("neu");
+    assertEquals("neu", suggested);
+  }
+
+  @Test public void remote_backspace_keeps_the_prefix_when_the_buffer_only_echoes_the_tail()
+  {
+    remote_editor("etr", "");
+    word.typed("Werbung ", true);
+    for (int i = 0; i < 4; i++)
+      word.event_sent(KeyEvent.KEYCODE_DEL, 0);
+    assertEquals("Werb", suggested);
+    word.typed("etr");
+    word.selection_updated(0, 1, 1);
+    assertEquals("Werbetr", suggested);
+    assertEquals(3, word._cursor);
+    assertEquals(0, word.cursor_relative());
+  }
+
+  @Test public void remote_space_survives_unavailable_text_after_the_cursor()
+  {
+    remote_editor("", null);
+    word.typed("Werb");
+    word.typed("ung ", true);
+    word.selection_updated(8, 0, 0);
+    word.event_sent(KeyEvent.KEYCODE_DEL, 0);
+    assertEquals("Werbung", suggested);
+    assertEquals(0, word._cursor);
+  }
+
   @Test public void releasing_shift_keeps_the_prefix_across_a_remote_flush()
   {
     remote_editor("");
