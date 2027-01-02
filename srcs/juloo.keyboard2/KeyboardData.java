@@ -34,6 +34,8 @@ public final class KeyboardData
   public final boolean bottom_row;
   /** Whether the number row is included in the layout and thus another one shouldn't be added. */
   public final boolean embedded_number_row;
+  /** Null lets the original rows determine whether the layout is split. */
+  final Boolean manual_split;
   /** Whether extra keys from [method.xml] should be added to this layout. */
   public final boolean locale_extra_keys;
   /** Override autocapitalisation. Defaults to [true]. */
@@ -240,6 +242,7 @@ public final class KeyboardData
       throw error(parser, "Expected tag <keyboard>");
     boolean bottom_row = attribute_bool(parser, "bottom_row", true);
     boolean embedded_number_row = attribute_bool(parser, "embedded_number_row", false);
+    Boolean manual_split = attribute_bool(parser, "manual_split", null);
     boolean locale_extra_keys = attribute_bool(parser, "locale_extra_keys", true);
     boolean autocapitalisation = attribute_bool(parser, "autocapitalisation", true);
     float specified_kw = attribute_float(parser, "width", 0f);
@@ -273,7 +276,7 @@ public final class KeyboardData
     float kw = (specified_kw != 0f) ? specified_kw : compute_max_width(rows);
     return new KeyboardData(rows, kw, modmap, script, numpad_script, name,
         bottom_row, embedded_number_row, locale_extra_keys,
-        autocapitalisation);
+        autocapitalisation, manual_split);
   }
 
   private static float compute_max_width(List<Row> rows)
@@ -296,6 +299,15 @@ public final class KeyboardData
       boolean embedded_number_row_, boolean locale_extra_keys_,
       boolean autocapitalisation_)
   {
+    this(rows_, kw, mm, sc, npsc, name_, bottom_row_, embedded_number_row_,
+        locale_extra_keys_, autocapitalisation_, null);
+  }
+
+  private KeyboardData(List<Row> rows_, float kw, Modmap mm, String sc,
+      String npsc, String name_, boolean bottom_row_,
+      boolean embedded_number_row_, boolean locale_extra_keys_,
+      boolean autocapitalisation_, Boolean manual_split_)
+  {
     float kh = 0.f;
     for (Row r : rows_)
       kh += r.height + r.shift;
@@ -308,6 +320,7 @@ public final class KeyboardData
     keysHeight = kh;
     bottom_row = bottom_row_;
     embedded_number_row = embedded_number_row_;
+    manual_split = manual_split_;
     locale_extra_keys = locale_extra_keys_;
     autocapitalisation = autocapitalisation_;
   }
@@ -321,7 +334,7 @@ public final class KeyboardData
   {
     return new KeyboardData(rows_, compute_max_width(rows_), modmap, script,
         numpad_script, name, bottom_row, embedded_number_row,
-        locale_extra_keys, autocapitalisation);
+        locale_extra_keys, autocapitalisation, manual_split);
   }
 
   public static class Row
@@ -362,6 +375,40 @@ public final class KeyboardData
     public Row copy()
     {
       return with_keys(new ArrayList<Key>(keys));
+    }
+
+    /** Edges of the occupied keys and of any empty interval across the middle. */
+    static final class Bounds
+    {
+      boolean populated;
+      float gap_width;
+      int after_left, right;
+
+      Bounds(Row row, float middle)
+      {
+        float x = 0, end = 0;
+        int previous = -1;
+        for (int i = 0; i < row.keys.size(); i++)
+        {
+          Key key = row.keys.get(i);
+          x += key.shift;
+          if (key.width > 0 && !key.is_spacer())
+          {
+            if (populated && end <= middle && x >= middle && x > end)
+            {
+              gap_width = x - end;
+              after_left = previous + 1;
+              right = i;
+            }
+            populated = true;
+            end = x + key.width;
+            previous = i;
+          }
+          x += key.width;
+        }
+      }
+
+      boolean split_gap() { return gap_width >= 1f - 1e-5f; }
     }
 
     /** Copy the row with the keys changed. The list [keys] is not copied and
@@ -525,6 +572,16 @@ public final class KeyboardData
     public boolean keyHasFlag(int index, int flag)
     {
       return (keysflags & (flag << index)) != 0;
+    }
+
+    boolean is_spacer()
+    {
+      if (indication != null || anticircle != null || role != Role.Normal)
+        return false;
+      for (KeyValue value : keys)
+        if (value != null)
+          return false;
+      return true;
     }
 
     /** New key with the width multiplied by 's'. */
@@ -735,7 +792,7 @@ public final class KeyboardData
     return true;
   }
 
-  private static boolean attribute_bool(XmlPullParser parser, String attr, boolean default_val)
+  private static Boolean attribute_bool(XmlPullParser parser, String attr, Boolean default_val)
   {
     String val = parser.getAttributeValue(null, attr);
     if (val == null)

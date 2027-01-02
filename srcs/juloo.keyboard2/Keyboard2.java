@@ -151,7 +151,7 @@ public class Keyboard2 extends InputMethodService
     boolean should_show =
       _config.suggestions
       && _config.editor_config.should_show_candidates_view
-      && !_config.split_layout;
+      && !_config.should_split(_config.current_layout_unmodified());
     if (should_show)
     {
       _candidates_view.refresh_config(_config);

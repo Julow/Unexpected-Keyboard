@@ -2,11 +2,68 @@ package juloo.keyboard2;
 
 import java.util.ArrayList;
 import java.util.List;
+import juloo.keyboard2.KeyboardData.Row.Bounds;
 
 public final class LayoutLandscapeModifier
 {
   /** Width added to the layout, in the key width unit of the layout. */
   public static final int ADDED_WIDTH = 5;
+
+  /** Ignore stagger, empty rows and isolated gaps in a toolbar. Inspect the
+      XML rows before attaching extra rows or a number pad. */
+  static boolean is_manual_split(KeyboardData kw)
+  {
+    if (kw.manual_split != null)
+      return kw.manual_split;
+    int rows = 0, split = 0;
+    for (KeyboardData.Row row : kw.rows)
+    {
+      Bounds b = new Bounds(row, kw.keysWidth / 2);
+      if (b.populated)
+        rows++;
+      if (b.split_gap())
+        split++;
+    }
+    return split * 2 > rows;
+  }
+
+  /** Collapse the central shift and intervening spacers on a copy. */
+  static KeyboardData join_rows(KeyboardData kw)
+  {
+    List<KeyboardData.Row> rows = new ArrayList<>(kw.rows);
+    float width = 0;
+    for (int i = 0; i < rows.size(); i++)
+    {
+      KeyboardData.Row row = rows.get(i);
+      Bounds b = new Bounds(row, kw.keysWidth / 2);
+      if (b.gap_width <= 0 || (kw.manual_split == null && !b.split_gap()))
+        continue;
+      List<KeyboardData.Key> keys = new ArrayList<>(row.keys.subList(0, b.after_left));
+      for (int j = b.after_left; j <= b.right; j++)
+      {
+        KeyboardData.Key key = row.keys.get(j);
+        if (!key.is_spacer())
+          keys.add(key.withShift(0));
+      }
+      keys.addAll(row.keys.subList(b.right + 1, row.keys.size()));
+      KeyboardData.Row joined = row.with_keys(keys);
+      width = Math.max(width, joined.keysWidth);
+      rows.set(i, joined);
+    }
+    if (width == 0)
+      return kw;
+    // A continuous toolbar or space bar must not keep the original width.
+    for (int i = 0; i < rows.size(); i++)
+    {
+      KeyboardData.Row row = rows.get(i);
+      if (row.keysWidth > width)
+      {
+        float scale = width / row.keysWidth;
+        rows.set(i, row.mapKeys(k -> k.withWidthAndShift(k.width * scale, k.shift * scale)));
+      }
+    }
+    return kw.with_rows(rows);
+  }
 
   public static KeyboardData transform_to_landscape(KeyboardData kw)
   {

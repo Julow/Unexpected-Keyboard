@@ -103,6 +103,52 @@ public class LayoutLandscapeModifierTest
     assertEquals(kw.keysHeight, split.keysHeight, EPS);
   }
 
+  @Test
+  public void join_manual_gaps_without_changing_original_keys()
+  {
+    KeyboardData.Key a = key("a", 3).withShift(.5f);
+    KeyboardData.Key b = key("b", 3).withKeyValue(1, KeyValue.getKeyByName("x"));
+    KeyboardData.Row shifted = row_of(a, b.withShift(5));
+    KeyboardData.Row spacer = row_of(a, key(2).withShift(1), key(1), b.withShift(1));
+    KeyboardData.Row bar = row_of(key("space", 11).withShift(.5f));
+    KeyboardData original = KeyboardData.EMPTY.with_rows(Arrays.asList(shifted, spacer, bar));
+    assertTrue(LayoutLandscapeModifier.is_manual_split(original));
+    KeyboardData joined = LayoutLandscapeModifier.join_rows(original);
+    assertFalse(LayoutLandscapeModifier.is_manual_split(joined));
+    assertEquals(6.5f, joined.keysWidth, EPS);
+    assertEquals(6.5f, joined.rows.get(2).keysWidth, EPS);
+    assertEquals(original.keysHeight, joined.keysHeight, EPS);
+    for (int i = 0; i < 2; i++)
+    {
+      List<KeyboardData.Key> keys = joined.rows.get(i).keys;
+      assertEquals(2, keys.size());
+      assertSame(a, keys.get(0));
+      assertEquals(0, keys.get(1).shift, EPS);
+      assertArrayEquals(b.keys, keys.get(1).keys);
+    }
+    assertEquals(5, shifted.keys.get(1).shift, EPS);
+    assertEquals(4, spacer.keys.size());
+    assertEquals(11.5f, original.keysWidth, EPS);
+  }
+
+  @Test
+  public void stagger_swipe_only_keys_and_isolated_gaps_are_not_splits()
+  {
+    KeyboardData.Key a = key("a", 2);
+    KeyboardData.Key b = key("b", 2);
+    KeyboardData.Key swipe = key(2).withKeyValue(3, a.keys[0]);
+    KeyboardData.Row stagger = row_of(a.withShift(1), b.withShift(.5f));
+    KeyboardData.Row toolbar = row_of(a, b.withShift(2));
+    KeyboardData.Row occupied = row_of(a, swipe, b);
+    KeyboardData kw = KeyboardData.EMPTY.with_rows(Arrays.asList(
+        stagger, toolbar, occupied, row_of()));
+    assertFalse(LayoutLandscapeModifier.is_manual_split(kw));
+    assertFalse(LayoutLandscapeModifier.is_manual_split(
+        kw.with_rows(Arrays.asList(occupied, occupied))));
+    assertFalse(LayoutLandscapeModifier.is_manual_split(
+        kw.with_rows(Arrays.asList(stagger, stagger))));
+  }
+
   static KeyboardData.Key key(String name, float width)
   {
     KeyValue[] ks = new KeyValue[9];
