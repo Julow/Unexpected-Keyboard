@@ -3,11 +3,9 @@ package juloo.keyboard2;
 import android.os.Build.VERSION;
 import android.os.Handler;
 import android.view.KeyEvent;
-import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.view.inputmethod.SurroundingText;
 import androidx.annotation.RequiresApi;
-import java.util.List;
 
 /** Keep track of the word being typed. This also tracks whether the selection
     is empty. */
@@ -74,13 +72,16 @@ public final class CurrentlyTypedWord
 
   public void started(Config conf, InputConnection ic)
   {
+    _handler.removeCallbacks(delayed_refresh_run);
+    _refresh_pending = false;
     _ic = ic;
     _enabled = true;
     EditorConfig e = conf.editor_config;
     _has_selection = e.initial_sel_start != e.initial_sel_end;
     _cursor = e.initial_sel_start;
-    _w_cursor = 0;
-    if (!_has_selection)
+    if (_has_selection)
+      set_current_word(null, null);
+    else
       set_current_word(e.initial_text_before_cursor, e.initial_text_after_cursor);
   }
 

@@ -1,46 +1,31 @@
 package juloo.keyboard2.suggestions;
 
 import android.content.Context;
-import android.os.Build.VERSION;
+import android.graphics.Canvas;
 import android.text.InputType;
+import android.text.TextUtils;
 import android.util.AttributeSet;
-import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
-import android.widget.LinearLayout;
+import android.widget.FrameLayout;
 import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Locale;
 import juloo.keyboard2.Config;
+import juloo.keyboard2.Keyboard2View;
 import juloo.keyboard2.KeyValue;
 import juloo.keyboard2.Pointers;
 import juloo.keyboard2.R;
+import juloo.keyboard2.Theme;
 import juloo.keyboard2.dict.SupportedDictionaries;
 
-public class CandidatesView extends LinearLayout
+public class CandidatesView extends FrameLayout
 {
-  static final int NUM_CANDIDATES = 4;
-
-  /** Candidates currently visible. Entries can be [null] when there are less
-      than [NUM_CANDIDATES] suggestions.
-      - Entries at indexes [0] to [2] are word suggestions.
-      - Entry at index [3] is the emoji suggestion. */
-  String[] _items = new String[NUM_CANDIDATES];
-
-  /** Text views showing the candidates in [_items]. Text views visibility is
-      set to [GONE] when there are less than [NUM_CANDIDATES] suggestions. */
-  TextView[] _item_views = new TextView[NUM_CANDIDATES];
-
-  /** Message when no dictionary is installed. Visible when no candidates are
-      shown. Might be [null]. */
-  View _status_no_dict = null;
-
-  View _dictionary_switch_button;
-  boolean should_show_dictionary_switch = false;
-
-  TextView _lang_name_view;
+  private final SuggestionKey[] _words = new SuggestionKey[Suggestions.MAX_COUNT];
+  private SuggestionKey _emoji;
+  private int _visible_count;
+  private Keyboard2View _keyboard;
+  private View _controls;
 
   public CandidatesView(Context context, AttributeSet attrs)
   {
@@ -51,141 +36,126 @@ public class CandidatesView extends LinearLayout
   protected void onFinishInflate()
   {
     super.onFinishInflate();
-    setup_item_view(0, R.id.candidates_middle);
-    setup_item_view(1, R.id.candidates_right);
-    setup_item_view(2, R.id.candidates_left);
-    setup_item_view(3, R.id.candidates_emoji);
-    setup_dictionary_switch_button();
-    _lang_name_view = (TextView)findViewById(R.id.candidates_lang_name);
+    for (int i = 0; i < _words.length; i++)
+      _words[i] = new SuggestionKey();
+    _emoji = new SuggestionKey();
+    _controls = findViewById(R.id.dictionary_controls);
+    findViewById(R.id.dictionary_switch).setOnClickListener(v ->
+        Config.globalConfig().handler.key_up(
+          KeyValue.getKeyByName("change_dictionary"), Pointers.Modifiers.EMPTY));
   }
 
   public void set_candidates(Suggestions s)
   {
-    int s_count = s.count;
-    for (int i = 0; i < Suggestions.MAX_COUNT; i++)
-      _items[i] = (i < s_count) ? s.suggestions[i] : null;
-    _items[3] = s.emoji_suggestion;
-    // Hide the status message when showing candidates.
-    if (s_count != 0 && _status_no_dict != null)
-      _status_no_dict.setVisibility(View.GONE);
-    for (int i = 0; i < _item_views.length; i++)
-    {
-      TextView v = _item_views[i];
-      if (_items[i] != null)
-      {
-        v.setText(_items[i]);
-        v.setVisibility(View.VISIBLE);
-      }
-      else
-      {
-        v.setVisibility(View.GONE);
-      }
-    }
-    int dict_vis =
-      (should_show_dictionary_switch && s.count == 0) ? View.VISIBLE : View.GONE;
-    _dictionary_switch_button.setVisibility(dict_vis);
-    _lang_name_view.setVisibility(dict_vis);
-  }
-
-  void clear_candidates()
-  {
-    for (int i = 0; i < _item_views.length; i++)
-    {
-      _items[i] = null;
-      _item_views[i].setVisibility(View.GONE);
-    }
+    int count = s == null ? 0 : Math.min(s.count, _visible_count);
+    for (int i = 0; i < _words.length; i++)
+      _words[i].set_word(i < count ? s.suggestions[i] : null);
+    String emoji = s == null ? null : s.emoji_suggestion;
+    _emoji.set_word(emoji);
+    _controls.setVisibility(count == 0 && emoji == null ? VISIBLE : GONE);
   }
 
   public void refresh_config(Config config)
   {
-    clear_candidates();
-    // The status message indicates whether the dictionaries should be
-    // installed.
-    if (config.current_dictionary == null)
-      inflate_status_no_dict(config);
-    else if (_status_no_dict != null)
-      _status_no_dict.setVisibility(View.GONE);
-    should_show_dictionary_switch = config.should_show_dictionary_switch;
-    set_sizes(config);
-    SupportedDictionaries sd = SupportedDictionaries.get(getResources());
-    if (config.current_dictionary_name == null)
-      _lang_name_view.setText(R.string.dictionary_switcher_title);
+    _visible_count = config.suggestion_count();
+    set_candidates(null);
+    TextView install = findViewById(R.id.install_dictionary);
+    install.setVisibility(config.current_dictionary == null ? VISIBLE : GONE);
+    if (config.device_locales.default_ == null)
+      install.setText(R.string.launcher_button_dictionaries);
     else
-      _lang_name_view.setText(
-          sd.get_display_name(config.current_dictionary_name));
+      install.setText(getResources().getString(R.string.candidates_status_click_to_install,
+            Locale.forLanguageTag(config.device_locales.default_.lang_tag).getDisplayName()));
+    int visibility = config.should_show_dictionary_switch ? VISIBLE : GONE;
+    findViewById(R.id.dictionary_switch).setVisibility(visibility);
+    TextView lang = findViewById(R.id.candidates_lang_name);
+    lang.setVisibility(visibility);
+    if (config.current_dictionary_name == null)
+      lang.setText(R.string.dictionary_switcher_title);
+    else
+      lang.setText(SupportedDictionaries.get(getResources())
+          .get_display_name(config.current_dictionary_name));
+    if (_keyboard != null)
+      _keyboard.refresh_geometry();
   }
 
-  /** Set the height of the suggestion row and the text size. */
-  void set_sizes(Config config)
+  @Override
+  protected void onVisibilityChanged(View changed, int visibility)
   {
-    // Make the candidates view about as high as a keyboard row.
-    float row_height = config.keyboard_rows_height_pixels * (1 - config.key_vertical_margin_ratio);
-    ViewGroup.MarginLayoutParams p =
-      (ViewGroup.MarginLayoutParams)getLayoutParams();
-    p.height = (int)row_height;
-    setLayoutParams(p);
-    // Match the size of labels on the keyboard.
-    float text_size = row_height * config.characterSize * config.labelTextSize;
-    for (int i = 0; i < NUM_CANDIDATES; i++)
+    super.onVisibilityChanged(changed, visibility);
+    // The sibling keyboard reserves the height of this row.
+    if (changed == this && _keyboard != null)
+      _keyboard.requestLayout();
+  }
+
+  /** The keyboard is measured first, so that both views use the same insets
+      and key dimensions. Positions are physical, even in RTL locales. */
+  public void set_geometry(Keyboard2View keyboard, SuggestionLayout row,
+      Theme.Computed theme, float left, float right, float unit)
+  {
+    _keyboard = keyboard;
+    if (row == null)
+      return;
+    LayoutParams params = (LayoutParams)getLayoutParams();
+    params.leftMargin = Math.round(left);
+    params.topMargin = Math.round(theme.margin_top);
+    params.width = Math.round(right) - params.leftMargin;
+    params.height = Math.max(0, Math.round(theme.keyHeight(row.height)));
+    float origin = left - params.leftMargin;
+    for (int i = 0; i < row.positions.length; i++)
+      _words[i].place(origin + row.positions[i] * unit, row.width * unit, theme.margin_left);
+    _emoji.place(origin + row.emoji_position * unit, row.emoji_width * unit, theme.margin_left);
+    forceLayout();
+  }
+
+  private final class SuggestionKey extends View
+  {
+    private String _word;
+
+    SuggestionKey()
     {
-      TextView v = _item_views[i];
-      // Set text size and enable auto size if supported.
-      if (VERSION.SDK_INT < 26)
-        v.setTextSize(TypedValue.COMPLEX_UNIT_PX, text_size);
-      else
-        v.setAutoSizeTextTypeUniformWithConfiguration(
-            (int)(text_size / 2.), (int)text_size, 1, TypedValue.COMPLEX_UNIT_PX);
+      super(CandidatesView.this.getContext());
+      setVisibility(INVISIBLE);
+      setOnClickListener(v -> {
+        if (_word != null)
+          Config.globalConfig().handler.suggestion_entered(_word);
+      });
+      // The physical x position is set by place(), independently of text direction.
+      addView(this, new LayoutParams(0, LayoutParams.MATCH_PARENT, Gravity.TOP));
     }
-  }
 
-  void inflate_status_no_dict(Config config)
-  {
-    if (_status_no_dict == null)
+    void set_word(String word)
     {
-      _status_no_dict = View.inflate(getContext(),
-          R.layout.candidates_status_no_dict, null);
-      addView(_status_no_dict);
+      if (TextUtils.equals(word, _word))
+        return;
+      cancelPendingInputEvents();
+      setPressed(false);
+      _word = word;
+      setContentDescription(word);
+      setVisibility(word == null ? INVISIBLE : VISIBLE);
+      invalidate();
     }
-    Locale current_locale = (config.device_locales.default_ != null) ?
-      Locale.forLanguageTag(config.device_locales.default_.lang_tag) : null;
-    TextView tv = _status_no_dict.findViewById(android.R.id.text1);
-    if (tv != null && current_locale != null)
-      tv.setText(getResources().getString(
-            R.string.candidates_status_click_to_install,
-            current_locale.getDisplayName()));
-    _status_no_dict.setVisibility(View.VISIBLE);
-  }
 
-  private void setup_item_view(final int item_index, int item_id)
-  {
-    TextView v = (TextView)findViewById(item_id);
-    v.setOnClickListener(new View.OnClickListener()
-        {
-          @Override
-          public void onClick(View _v)
-          {
-            String it = _items[item_index];
-            if (it != null)
-              Config.globalConfig().handler.suggestion_entered(it);
-          }
-        });
-    v.setVisibility(View.GONE);
-    _item_views[item_index] = v;
-  }
+    void place(float x, float width, float margin)
+    {
+      LayoutParams params = (LayoutParams)getLayoutParams();
+      params.leftMargin = Math.round(x + margin);
+      params.width = Math.max(0, Math.round(x + width - margin) - params.leftMargin);
+    }
 
-  void setup_dictionary_switch_button()
-  {
-    _dictionary_switch_button = findViewById(R.id.dictionary_switch);
-    _dictionary_switch_button.setOnClickListener(new View.OnClickListener()
-        {
-          @Override
-          public void onClick(View _v)
-          {
-            Config.globalConfig().handler.key_up(
-                KeyValue.getKeyByName("change_dictionary"),
-                Pointers.Modifiers.EMPTY);
-          }
-        });
+    @Override
+    protected void drawableStateChanged()
+    {
+      super.drawableStateChanged();
+      invalidate();
+    }
+
+    @Override
+    protected void onDraw(Canvas canvas)
+    {
+      if (_word != null)
+        _keyboard.drawSuggestion(canvas, _word, getWidth(), getHeight(), isPressed());
+    }
   }
 
   /** Whether the candidates view should be shown for a given editor. */
