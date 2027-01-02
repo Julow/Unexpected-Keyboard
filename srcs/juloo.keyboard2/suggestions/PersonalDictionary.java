@@ -297,11 +297,8 @@ public final class PersonalDictionary
   private static boolean matches_dictionary(Cdict dict, String key, String word)
   {
     Cdict.Result r = dict.find(key);
-    if (r.found)
-      for (int i = 0; i < Math.max(1, r.range); i++)
-        if (dict.word(r.index + i).equalsIgnoreCase(word))
-          return true;
-    return false;
+    return r.found && dict.word(Suggestions.matching_index(dict::word, r.index, r.range, word))
+        .equalsIgnoreCase(word);
   }
 
   boolean contains(String word)

@@ -196,6 +196,14 @@
     <string name="pref_package_name">Paketname</string>
     <string name="pref_suggestions_add_space_title">Leerzeichen automatisch hinzufügen</string>
     <string name="pref_suggestions_add_space_summary">Ein Leerzeichen hinter dem ausgewählten Wort einfügen</string>
+    <string name="pref_suggestion_keys">Vorschlagstasten</string>
+    <string name="pref_suggestions_count_left">Vorschläge links</string>
+    <string name="pref_suggestions_count_right">Vorschläge rechts</string>
+    <string name="pref_suggestions_key_width">Breite pro Vorschlagstaste</string>
+    <string name="pref_suggestions_text_size">Maximale Schriftgröße</string>
+    <string name="pref_suggestions_offset_left">Abstand vom linken Rand</string>
+    <string name="pref_suggestions_offset_right">Abstand vom rechten Rand</string>
+    <string name="pref_key_widths">%.2f Tastenbreiten</string>
     <string name="pref_theme_e_gradientpurplepink">Lila-Rosa-Farbverlauf</string>
     <string name="dictionaries_available">Die Tastatur verfügt über keinen Internetzugang, daher muss das Wörterbuch über den Webbrowser herunterladen werden. Folgende Schritte dazu ausführen:\n\n1. Unten auf eine Sprache tippen, um es auf das Gerät herunterzuladen.\n2. Oben auf die Schaltfläche tippen, um es zu importieren.\n\nVerfügbare Wörterbücher:</string>
     <string name="dictionaries_import_button">Wörterbuchdatei importieren</string>

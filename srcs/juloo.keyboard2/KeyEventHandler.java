@@ -73,9 +73,13 @@ public final class KeyEventHandler
   public void selection_updated(int oldSelStart, int newSelStart, int newSelEnd)
   {
     _autocap.selection_updated(oldSelStart, newSelStart);
-    if (newSelStart != newSelEnd || newSelStart != _typedword._cursor)
-      _suggestions.reset_learning();
+    boolean moved = newSelStart != newSelEnd || newSelStart != _typedword._cursor;
+    if (moved)
+      last_replaced_word = null;
     _typedword.selection_updated(oldSelStart, newSelStart, newSelEnd);
+    // A remote editor can flush its local buffer without moving the remote caret.
+    if (moved && !_typedword._typed_at_end)
+      _suggestions.reset_learning();
   }
 
   /** A key is being pressed. There will not necessarily be a corresponding
@@ -145,6 +149,9 @@ public final class KeyEventHandler
   @Override
   public void suggestion_entered(String text)
   {
+    // A completion key can be empty after moving to a different word.
+    if (text.isEmpty())
+      return;
     suggestion_entered(text,
         _config.suggestions_add_space && _typedword.is_eol());
     _last_action = _next_last_action;
@@ -171,6 +178,8 @@ public final class KeyEventHandler
   @Override
   public void currently_typed_word(String word)
   {
+    if (!_typedword._typed_at_end && !word.isEmpty())
+      _suggestions.reset_learning();
     _suggestions.currently_typed_word(word, _typedword.context);
   }
 
@@ -284,10 +293,7 @@ public final class KeyEventHandler
     if (eventAction == KeyEvent.ACTION_UP)
     {
       _autocap.event_sent(eventCode, metaState);
-      // Shift cannot move the caret. A delayed refresh would replace typed
-      // letters with editor text while the dictionary is counting them.
-      if (!shift)
-        _typedword.event_sent(eventCode, metaState);
+      _typedword.event_sent(eventCode, metaState);
     }
   }
 
