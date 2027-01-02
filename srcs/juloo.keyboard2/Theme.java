@@ -124,19 +124,19 @@ public class Theme
     public final Key key_space_bar;
     public final Key key_suggestion;
 
-    public Computed(Theme theme, Config config, float keyWidth, KeyboardData layout)
+    public Computed(Theme theme, Config config, float keyWidth, float rows, float bottom)
     {
       // Make sure that the layout isn't higher than the screen. Take the
       // height of the candidates view into account.
       row_height = Math.min(config.keyboard_rows_height_pixels,
-          (config.screenHeightPixels - config.keyboard_rows_height_pixels) / layout.keysHeight);
+          (config.screenHeightPixels - config.marginTop - bottom) / rows);
       vertical_margin = config.key_vertical_margin_ratio * row_height;
       horizontal_margin = config.key_horizontal_margin_ratio * keyWidth;
       // Add half of the key margin on the left and on the top as it's also
       // added on the right and on the bottom of every keys.
       margin_top = config.marginTop + vertical_margin / 2;
       margin_left = horizontal_margin / 2;
-      keyboard_background_paint = init_keyboard_background_paint(theme, margin_top + row_height * layout.keysHeight + config.margin_bottom);
+      keyboard_background_paint = init_keyboard_background_paint(theme, margin_top + row_height * rows + bottom);
       key = new Key(theme, config, keyWidth, false, KeyboardData.Key.Role.Normal);
       key_action = new Key(theme, config, keyWidth, false, KeyboardData.Key.Role.Action);
       key_space_bar = new Key(theme, config, keyWidth, false, KeyboardData.Key.Role.Space_bar);
@@ -144,6 +144,11 @@ public class Theme
       key_suggestion = new Key(theme, config, keyWidth, false, KeyboardData.Key.Role.Suggestion);
       indication_paint = init_label_paint(config, null);
       indication_paint.setColor(theme.subLabelColor);
+    }
+
+    public float keyHeight(float rows)
+    {
+      return rows * row_height - vertical_margin;
     }
 
     static Paint init_keyboard_background_paint(Theme theme, float height)

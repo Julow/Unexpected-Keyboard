@@ -1,0 +1,4310 @@
+#abe	aber abends
+#abg	abgeschlossen
+#abh	abholen
+#abn	abnehmen
+#abs	absichtlich absolut
+#ach	acht achten achtzehn
+#akt	aktuellen aktuell
+#all	alle alles allen all allem allein allerdings alleine aller allgemeinen
+#als	als also
+#alt	alter alte alten alt alternative altes
+#ame	amerikanische
+#anb	anbieten
+#and	anderen andere anders anderes anderer anderem
+#anf	anfangen anfangs
+#ang	angeht angekommen angefangen angeblich angenommen angesichts angezogen angenehm angeboten angebracht
+#anh	anhand
+#anp	anpassen
+#ans	ans anscheinend ansehen anstrengend anschließend
+#ant	antworten
+#anz	anziehen
+#arb	arbeiten arbeitet arbeite
+#arm	arm arme armen
+#atm	atmen
+#att	attraktiv
+#auc	auch
+#auf	auf aufs aufhören auffällig aufgefallen aufpassen aufgrund aufstehen aufnehmen aufgenommen aufhalten auftritt
+#aus	aus aussieht ausgerechnet ausschalten aussehen ausgesprochen ausprobieren aussteigen ausgeschlossen ausreichend auswendig ausschließlich ausgesucht ausgefallen ausgehen
+#aut	automatisch
+#auß	außerdem außer außen
+#bac	backen
+#bad	baden
+#bal	bald
+#bau	bauen baut
+#bea	beachten beantworten
+#bed	bedeutet bedarf
+#bee	beendet beenden
+#bef	befindet befinden
+#beg	beginnt beginnen begeistert begann begonnen
+#beh	behalten beherrscht behaupten behauptet
+#bei	bei beim beiden beide beides beißen
+#bek	bekommen bekommt bekannt bekomme bekommst bekam
+#bel	beliebt
+#bem	bemerkt bemüht
+#ben	benutzt benötigt benötigen benutzen benutze
+#beq	bequem
+#ber	bereits bereit
+#bes	besser besten bestimmt besonders besteht beste beschäftigt besitzt bestellen bestraft bessere bestehen besorgt bestellt bestätigen besitzen
+#bet	betreten betroffen betrunken beträgt
+#bev	bevor
+#bew	bewegen bewegt bewusst
+#bez	bezahlen bezeichnen bezeichnet bezahlt beziehungsweise
+#bie	bietet bieten
+#bil	bilden billiger
+#bin	bin
+#bis	bis bist bisschen bisher bischen
+#bit	bitte bitten
+#bla	blau blauen blaue
+#ble	bleiben bleibt
+#bli	blieb blind blicken
+#blo	bloß
+#blö	blöd
+#bra	braucht brauchen brauche brauchst brachte
+#bre	brennt brechen
+#bri	bringen bringt bricht bringst bringe
+#bös	böse
+#coo	cool
+#dab	dabei
+#dac	dachte
+#dad	dadurch
+#daf	dafür
+#dag	dagegen
+#dah	daher dahinter dahin
+#dam	damit damals
+#dan	dann danach danke dank dankbar daneben
+#dar	darf daran darauf darüber darum daraus daraufhin darin darfst darunter
+#das	das dass dasselbe
+#dau	dauert dauern
+#dav	davon davor
+#daz	dazu dazwischen
+#daß	daß
+#dei	deine dein deinen deiner deinem
+#dem	dem
+#den	den denn denken denke denen denkt dennoch denkst
+#der	der deren derzeit
+#des	des deshalb deswegen desto
+#deu	deutschen deutlich deutsche deutsch
+#dic	dich dicht dick dicke dicken
+#die	die diese dieser dieses diesem diesen dies diesmal dienen dieselbe diejenigen
+#dig	digitale
+#dir	dir direkt
+#doc	doch
+#dor	dort dorthin
+#dra	drauf dran draußen
+#dre	drei dreißig dreht drehen dreizehn dreimal
+#dri	dringend drin dritte dritten drinnen
+#drü	drücken drüber
+#dum	dumm dumme dummen
+#dun	dunkel
+#dur	durch durchaus durchs durchgeführt
+#dus	duschen
+#dür	dürfen dürfte
+#ebe	eben ebenfalls ebenso
+#ech	echt echte echter
+#ega	egal
+#ehe	eher
+#ehr	ehrlich
+#eig	eigentlich eigenen eigene eigenes eigener
+#ein	ein eine einen einer einem einfach einmal eines einige eins einzige einiges einigen einkaufen einfacher eingeladen
+#elf	elf
+#emp	empfehlen
+#end	endlich enden endet
+#eng	eng
+#ent	entstehen entschuldigen enthält enthalten entscheiden entsteht entgegen entweder entfernt entlang entfernen entdeckt entschieden enttäuscht entwickelt entspricht
+#erf	erfunden erfahren erfordert erfolgreich erfolgt
+#erg	ergänzen ergeben ergibt
+#erh	erhalten erhöht
+#eri	erinnern erinnert
+#erk	erklären erkennen erklärt erkennt erkannt
+#erl	erlaubt erlebt erledigt erledigen
+#ern	ernst ernsthaft erneut
+#err	erreichen erreicht errichten errichtet
+#ers	erst ersten erste erstellen erstes erscheint ersetzt
+#ert	ertragen
+#erw	erwarten erwartet erwachsen erwischt
+#erz	erzählt erzählen
+#erö	eröffnet
+#ess	essen
+#etw	etwas etwa
+#euc	euch
+#eue	euer
+#eur	eure euren eurer
+#ewi	ewig
+#ext	extra extrem
+#fah	fahren fahre
+#fal	falsch fallen falschen falsche falls
+#fan	fand fangen fang
+#fas	fast fassen
+#feh	fehlt fehlen
+#fei	feiern
+#fer	fertig
+#fes	fest
+#fet	fett
+#fie	fiel
+#fil	filmen
+#fin	finde finden findet findest
+#fli	fliegen fließt fliegt
+#fol	folgen folgende folgt
+#for	fordern
+#fra	frage fragen fragt fragst fragte frag
+#fre	frei freut freuen freiwillig freien freie freue freundlich
+#fri	frisch frische
+#fro	froh
+#frü	früher früh
+#fuh	fuhr
+#fun	funktioniert funktionieren
+#fäh	fährt fährst
+#fäl	fällt
+#fän	fängt
+#füh	führt führen fühlt fühlen fühlte fühle
+#fün	fünf fünfzehn fünfzig
+#für	für fürs
+#gab	gab
+#gan	ganz ganze ganzen
+#gar	gar
+#gea	gearbeitet
+#geb	geben gebaut gebe gebracht geboren geblieben gebraucht gebrauchen gebildet
+#ged	gedacht
+#gee	geeignet
+#gef	gefällt gefunden gefallen gefragt gefährlich gefahren geführt gefüllt
+#geg	gegen gegenüber gegessen gegenseitig gegeben gegangen
+#geh	geht gehen gehört gehe gehören geh gehalten gehst geholfen gehabt
+#gei	geimpft geil
+#gek	gekommen gekauft geklärt geklaut
+#gel	gelesen gelernt gelassen gelten gelaufen gelegt gelb gelöscht gelandet geliefert
+#gem	gemacht gemeinsam gemeint
+#gen	genau genug genauso genannt genommen genießen genutzt genervt genügend genauer
+#gep	geplant
+#ger	gerade gerne gern gerät gerechnet gerufen geraten
+#ges	gesehen gesagt gestern geschrieben gesamte geschafft gesund gestellt geschlossen gesprochen gespielt gesetzt geschickt geschossen geschlagen geschehen
+#get	getan getrunken getroffen getrennt getestet getragen
+#gew	gewesen geworden gewissen gewinnen gewinnt gewaschen gewachsen gewisse gewusst gewonnen gewöhnt gewählt geworfen
+#gez	gezogen gezeigt
+#geä	geändert
+#geö	geöffnet
+#gib	gibt gib
+#gil	gilt
+#gin	ging gingen
+#gla	glaube glauben glaubt glaubst glatt glaub
+#gle	gleich gleichzeitig gleiche gleichen
+#glü	glücklich
+#gre	greifen greift
+#gro	große großen groß großer großes
+#gru	grundsätzlich
+#grö	größte größten größer größere
+#grü	grün grünen gründen grüne
+#guc	gucken guckt
+#gut	gut gute guten gutes guter
+#gäb	gäbe
+#hab	haben habe habt hab
+#hal	halten halt halb halte hallo halben halbe haltet
+#han	handelt handeln
+#har	hart
+#has	hast hasse
+#hat	hat hatte hatten
+#hau	haut
+#heb	hebt
+#hei	heißt heißen heiß heimlich heilige heiße
+#hel	helfen
+#her	her herum heraus herrscht herein hergestellt herunter
+#heu	heute heutzutage heutigen
+#hex	hex
+#hie	hier hiermit hielt
+#hil	hilft
+#hin	hin hinter hinten hingegen hinein hinaus hinterher hinzu
+#hoc	hoch
+#hof	hoffentlich hoffe
+#hoh	hohe hohen hoher
+#hol	holen hol holt
+#hun	hundert
+#häl	hält hältst
+#hän	hängt hängen
+#hät	hätte hätten hättest
+#häu	häufig häufiger
+#höc	höchstens höchste
+#höh	höher
+#hör	hören hört hör höre hörst
+#ich	ich
+#ihm	ihm
+#ihn	ihnen ihn
+#ihr	ihr ihre ihren ihrer ihrem ihres
+#imm	immer immerhin
+#imp	impfen
+#ind	indem
+#inf	informieren informiert
+#inn	innerhalb inneren
+#ins	ins insbesondere installieren installiert
+#int	interessiert interessant interessieren
+#inz	inzwischen
+#irg	irgendwie irgendwo irgendwann irgendwas irgendwelche irgendetwas irgendein irgendeiner
+#iss	isst
+#ist	ist
+#jah	jahrelang
+#jed	jeder jedes jeden jedoch jede jedem jedenfalls jederzeit
+#jem	jemand jemanden jemals
+#jet	jetzt
+#juc	juckt
+#jun	junge jungen jung
+#jün	jünger
+#kal	kalt kalte
+#kam	kam kamen
+#kan	kann kannst kannte
+#kap	kaputt
+#kau	kaum kaufen kauft kaufe
+#kei	keine kein keinen keiner keinem
+#ken	kennt kennen kenne kennst
+#kla	klar klasse klappt klassische klare
+#kle	kleine kleinen klein kleiner kleines
+#kli	klingt klicken klingelt
+#klä	klären
+#kna	knapp
+#koc	kochen
+#kom	kommt kommen komm komme kommst komplett kompliziert komisch
+#kon	konnte konnten
+#kor	korrekt
+#kos	kostet kosten kostenlos
+#kra	krank krass
+#kri	krieg kriegt kriegen kriege
+#kur	kurz kurze kurzer kurzfristig kurzen
+#käm	kämpfen
+#kön	können könnte könnten könnt könntest könntet
+#küm	kümmern kümmert
+#kün	künstlich künstliche
+#kür	kürzer
+#lac	lachen lacht
+#lad	laden
+#lag	lag
+#lan	lange langsam lang langen landen langweilig langfristig
+#las	lassen lass lasst lasse las
+#lau	laut laufen lautet lauter
+#leb	leben lebt
+#lec	lecker
+#led	lediglich
+#lee	leer
+#leg	legt legen legte
+#lei	leider leicht leid leisten leiden leichter leise
+#ler	lernen lernt
+#les	lesen lese
+#let	letzten letzte letztes letzter letztlich
+#leu	leuchtet
+#lie	liegt lieber liegen liebe ließ liebsten liest lief liefern liebt lieben
+#lin	links
+#loc	locker
+#loh	lohnt
+#los	los
+#lus	lustig
+#län	länger längst
+#läs	lässt
+#läu	läuft
+#lös	lösen löst
+#lüg	lügen
+#mac	machen macht mache mach machst machte machten
+#mag	mag magst
+#mal	mal
+#man	man manchmal manche manchen
+#max	maximal
+#meg	mega
+#meh	mehr mehrere mehreren mehrfach
+#mei	meine mein meinen meiner meinem meisten meistens meist meinst meines meint
+#mel	melde melden
+#mer	merken merkt
+#mes	messen
+#mic	mich
+#min	mindestens
+#mir	mir
+#mit	mit mittlerweile miteinander mitten mitbekommen mitmachen mitnehmen mittels mitbringen
+#moc	mochte
+#mod	moderne
+#mom	momentan
+#mor	morgen morgens
+#mus	muss musste musst mussten
+#muß	muß
+#möc	möchte möchten möchtest
+#mög	möglich möglichst mögen möglicherweise
+#müd	müde
+#müs	müssen müsste müsst müssten
+#nac	nach nachdem nachts nachdenken
+#nah	nahm nahe nah
+#nat	natürlich
+#neb	neben
+#nee	nee
+#neh	nehmen nehme
+#nei	nein
+#nen	nennt nennen
+#ner	nervös nervt nerven
+#net	nett
+#neu	neue neuen neues neu neun neuer neulich neuerdings
+#nic	nicht nichts
+#nie	nie niemand niemals niemanden niesen
+#nim	nimmt nimm nimmst
+#nir	nirgendwo
+#noc	noch nochmal
+#nor	normale normal
+#not	notfalls notwendig
+#nul	null
+#nun	nun
+#nur	nur
+#nut	nutzen nutzt
+#näc	nächsten nächste nächstes
+#näh	näher
+#näm	nämlich
+#nöt	nötig
+#nüt	nützt
+#obe	oben
+#obw	obwohl
+#ode	oder
+#off	offenbar offen offensichtlich offiziell offene
+#oft	oft
+#ohn	ohne ohnehin
+#oka	okay
+#onl	online
+#ord	ordentlich
+#ori	original
+#paa	paar
+#pas	passiert passt passen pass passieren
+#pei	peinlich
+#per	per persönlich perfekt
+#pfl	pflanzen
+#plu	plus
+#plö	plötzlich
+#pra	praktisch
+#pri	privaten
+#pro	pro probieren
+#prü	prüfen
+#put	putzen
+#qua	quasi
+#rau	raus rauchen
+#rea	reagiert
+#rec	recht rechts rechte rechnen rechtzeitig rechten rechnet
+#red	reden rede redet
+#reg	regelmäßig regnet
+#rei	reicht rein reichen reich reine reißen
+#rel	relativ
+#ret	retten
+#ric	richtig richtige richtigen richtet
+#rie	riecht riesigen riesige
+#rot	rot rote roten
+#ruf	rufe ruf rufen ruft
+#ruh	ruhig
+#rum	rum
+#run	runde runter rund
+#rüc	rückwärts
+#sag	sagen sagt sag sage sagte sagst
+#sah	sah
+#sam	sammeln
+#sat	satt
+#sau	sauber
+#saß	saß
+#sch	schon schnell schön schlecht schwer scheint schreiben schneller schmeckt schließlich schuld schreibt schlafen schönen schau schauen
+#sec	sechs
+#seh	sehr sehen sehe seht
+#sei	sein seine seit seinen seiner seinem sei seid seien seines
+#sel	selbst selten selber selben selbstverständlich
+#set	setzen setzt
+#shi	shirt
+#sic	sich sicher sicherlich
+#sie	sie sieht sieben siehst
+#sin	sind singen sinnvoll
+#sit	sitzt sitzen sitze
+#ske	skeptisch
+#sob	sobald
+#soe	soeben
+#sof	sofort
+#sog	sogar sogenannte
+#sol	sollte soll sollten solche sollen solchen solltest solange sollst solltet
+#som	somit
+#son	sonst sondern
+#sor	sorgen sortieren
+#sow	sowieso sowas sowohl soweit
+#spa	sparen spazieren
+#spe	spenden
+#spi	spielen spielt
+#spr	sprechen spricht springen spreche sprichst
+#spä	später spät spätestens
+#sta	statt stand stark stattdessen starten standen stammt starke
+#ste	steht stehen stellen stets stelle stellt steckt stecken sterben stellte steigen steigt stehe steuern
+#sti	stimmt stimmen stinkt still
+#sto	stolz
+#str	streiten
+#stu	studiert
+#stä	ständig stärker
+#stö	stören
+#suc	suchen sucht suche
+#sup	super
+#süß	süß
+#tan	tanzen
+#tat	tatsächlich tat taten
+#tau	tausend tauschen
+#tec	technischen technische
+#tei	teil teile teilen teilweise
+#tel	telefonieren
+#teu	teuer teurer
+#tie	tief
+#tip	tippen
+#tol	toll tolle
+#tot	total tot
+#tra	tragen traut trage trauen traurig
+#tre	treffen treten treibt
+#tri	trinken tritt trifft trinke
+#tro	trotzdem trotz
+#tru	trug
+#trä	trägt träume
+#tue	tue
+#tun	tun
+#tut	tut
+#täg	täglich
+#täu	täuschen
+#töt	töten
+#umg	umgehen umgekehrt
+#ums	umso ums umsonst
+#unb	unbedingt
+#und	und
+#une	unerwartet
+#ung	ungefähr
+#unh	unheimlich
+#unk	unklar
+#unm	unmöglich
+#uns	uns unsere unser unserer unserem unseren unsicher
+#unt	unter unterwegs unten unternehmen unterscheiden unterm unterschiedliche
+#urs	ursprünglich
+#ver	vergessen verstehen verstanden versucht versteht verwenden verboten verloren versuchen verstehe verlassen verhalten verhindern verwendet verkaufen verlieren
+#vie	viel viele vielleicht vier vielen viertel vierzehn vierzig vieles vierundzwanzig
+#vol	voll voller vollständig
+#vom	vom
+#von	von voneinander
+#vor	vor vorbei vorher vorlesen vorstellen vorne vorsichtig vorbereitet voran voraus
+#völ	völlig
+#wac	wachsen wach
+#wag	wagen
+#wah	wahrscheinlich wahr
+#wan	wann
+#war	war warum waren warten warm warte wartet warst warme
+#was	was waschen
+#wec	wechseln
+#wed	weder
+#weg	weg wegen wegwerfen
+#weh	weh weht
+#wei	weiß weil weiter weit weitere weißt weiteren weiße weiteres weichen
+#wel	welche welcher welches welchem welchen welch
+#wem	wem
+#wen	wenn wenig weniger wenigstens wen wenige wenden wenigen
+#wer	werden wer werde wert werfen
+#wes	weshalb wesentlich
+#wic	wichtig wichtiger wichtigsten wichtige wichtigste
+#wie	wie wieder wieso wieviel wiederholen
+#wil	will willst willkommen wild
+#wir	wir wird wirklich wirst wirkt wirft wirken wirf
+#wis	wissen wisst
+#wit	witzig
+#woa	woanders
+#wof	wofür
+#woh	wohl woher wohnt wohin wohnen
+#wol	wollte wollen wollt wollten wolltest
+#wom	womit womöglich
+#wor	worden worauf
+#woz	wozu
+#wun	wundern
+#wur	wurde wurden
+#wus	wusste
+#wäc	wächst
+#wäh	während wählen wählt
+#wär	wäre wären
+#wün	wünsche wünschen wünscht
+#wür	würde würden würdest
+#wüs	wüsste
+#zah	zahlen zahlt
+#zeh	zehn
+#zei	zeigen zeigt zeige zeig
+#zer	zerstören zerstört
+#zeu	zeugen
+#zie	ziemlich zieht ziehen zieh ziehe
+#zog	zog
+#zue	zuerst
+#zuf	zufrieden zufolge
+#zul	zuletzt
+#zum	zum zumindest
+#zun	zunächst
+#zur	zur zurück
+#zus	zusammen
+#zwa	zwar zwanzig
+#zwe	zwei zweiten zweite zweimal zweiter zweitausendeinundzwanzig zweihundert
+#zwi	zwischen
+#zwö	zwölf
+#zäh	zählen zählt
+#ähn	ähnlich
+#ält	älter
+#änd	ändern ändert
+#äuß	äußern
+#öff	öffnen öffentlich öffentlichen öffnet öffnete
+#öft	öfter
+#übe	über überhaupt überall überrascht überlegt überprüfen überzeugen übernehmen überleben überlegen übel übersehen überbewertet
+#übr	übrig übrigens
+a	und
+ab	und in dem einem jetzt wie heute ins Mittag dafür sofort
+ab in	die
+ab mittag	Zeit
+ab und	zu an
+abend	Zeit an noch
+aber	nicht auch ich das die es der noch was ein nur dann er wir in man
+aber am	Ende
+aber auch	nicht nur an ein
+aber besser	als
+aber das	ist
+aber du	kannst
+aber eigentlich	ist
+aber er	ist hat
+aber es	ist gibt funktioniert
+aber ich	habe bin will muss
+aber irgendwie	auch
+aber ja	doch
+aber jetzt	ist
+aber man	sollte
+aber nicht	so in zu die für gut
+aber noch	nicht einmal
+aber was	ist
+abgefangen	werden
+abkürzung	für
+ablauf	der
+abseits	der
+absichtlich	so
+absolut	nichts
+ach	ja so was du komm nein der
+acht	Uhr
+achte	darauf
+achten	Sie
+achten sie	auf
+achtsam	sein
+achtzig	Prozent
+achtziger	Jahre
+adresse	schicken
+akku	ist
+aktion	wird
+aktuellen	Stand
+all	die das diese dem seine den
+alle	meine anderen so Geräte Kinder Menschen im an in haben nicht gleich Fenster drei mal sind
+alle haben	sich
+alle in	den
+allein	die zu
+allem	ist aber war
+allem aber	ist
+allen	Ecken Mitteln
+allenfalls	eine
+aller	Munde
+allerdings	nicht ist
+alles	in ist nur andere noch für im aus so besser zu Gute ein von auf nicht
+alles in	den der Ordnung allem
+alles noch	mal
+allgemeinen	Geschäftsbedingungen
+als	die das ich der ein auch sie eine er würde man in es wäre nur Kind
+als auch	in
+als die	anderen
+als eine	Art
+als er	die
+als es	ist
+als hätte	er
+als in	der
+als man	denkt
+als wäre	es
+als würde	man
+also	ich das ein so nicht Kinder da doch eigentlich habe hat zum einen
+also da	müssen
+also habe	ich
+also zum	Beispiel
+alt	ist und wie sein bin
+alt ist	das
+alte	Menschen
+alter	von kann
+alter kann	man
+am	besten Ende liebsten Wochenende Freitag Strand meisten Boden Montag Anfang Sonntag ersten Morgen Dienstag Bahnhof Tag
+am besten	mit den ist
+am boden	liegen
+am eigenen	Leib
+am ende	des
+am ersten	Advent Tag
+am freitag	habe bin
+am rande	des
+am sonntag	fahren
+amerikanische	Präsident
+an	der die den dem einem das einen sich einer zu dieser diesem meiner und meinem ihm
+an deiner	Stelle
+an dem	man
+an den	vielen
+an der	Kasse Grenze Wand Tür Seite Fachhochschule Nase Steilküste Stelle nächsten Kreuzung Ostsee Murmel Leine Universität
+an die	Wand Kinder Nordsee
+an diesem	Tag
+an dieser	Stelle
+an einem	Tag
+an jeder	Ecke
+an oder	mit
+an sich	ist
+an sicherheit	grenzender
+anbau	von
+anbieter	hat
+andere	zu Seite Kriterien Menschen Probleme Sprache
+anderen	Weg zu Seite eine die Straßenseite Frauen
+anderen eine	Grube
+anderer	Meinung Leute
+anderes	als übrig
+anders	als aus geht an
+anfang	an der
+angesichts	der des
+angesichts der	vielen
+angst	vor davor
+angst vor	dem
+anhand	der des
+anmeldung	kannst
+anmeldung kannst	du
+ans	Meer Bein
+anscheinend	hat
+anschluss	wird
+anschluss wird	nächste
+ansonsten	ist
+anspruch	auf
+anzahl	der
+apfel	beißen
+arbeit	und ist
+arbeiten	und
+arbeitest	du
+arm	nehmen
+art	von der
+art von	Musik
+atmen	können
+auch	nicht die noch ein mal in immer schon eine nur als mit das nichts wieder so
+auch auf	den
+auch bei	uns
+auch das	ist
+auch dieses	Mal
+auch ein	paar
+auch für	die das
+auch ganz	gut
+auch gar	nicht
+auch immer	so
+auch in	anderen die der
+auch mal	wieder ein
+auch nicht	mehr so weiter zu
+auch nichts	zu
+auch noch	ein nicht
+auch offline	nutzen
+auch ohne	Anmeldung
+auch schon	wieder die ganz
+auch so	ein
+auch von	der
+auch wenn	es er man
+auch wieder	nicht
+auf	dem der die den das einen jeden einem eine einer diese dich mich einmal so und
+auf beiden	Seiten
+auf dem	Weg Boden Tablet Rücken Dach Handy Mond Schulhof Klo Laufenden Teller Markt Schwarzmarkt Balkon Bürgersteig Foto
+auf den	Tisch Kopf ersten Arm Weg Rücken Boden Straßen Namen Bildschirm Button
+auf der	Straße anderen Welt Terrasse Hand Suche Stelle Strecke Baustelle Karte rechten Erde Arbeit Couch Fahrt Landkarte
+auf deutsch	tippen
+auf dich	warten
+auf die	Welt Straße Liste Frage Erde Sprünge Toilette Einkaufsliste
+auf diese	Weise
+auf diesem	Gebiet
+auf einen	Kaffee
+auf einer	einsamen
+auf jeden	Fall
+auf keinen	Fall
+auf mich	zu
+auf mit	dem
+auf seinem	Gebiet
+auf sich	warten
+auf so	eine etwas
+auf und	ab
+auffällig	viele
+aufgabe	der ist
+aufgaben	sind nicht
+aufgrund	der
+aufruf	entfernen
+aufs	Dach Klo
+auge	des
+augen	auf und zu
+aus	dem der den wie einem einer meiner und seiner ihrer diesem allen Sicherheitsgründen dieser ihrem meinem
+aus angst	vor
+aus dem	Fenster Weg Kopf Kühlschrank Urlaub Ruder Haus Konzept Sack Bett ersten Boden Mund
+aus den	Augen
+aus der	Steckdose Hand
+aus diesem	Grund
+aus kann	man
+aus meiner	Sicht
+aus technischer	Sicht
+aus wie	ein eine
+ausbildung	zum zur
+ausflug	nach
+ausführliche	Informationen
+aussagen	von
+ausschließlich	auf
+austausch	mit
+auswahl	an
+auswendig	lernen
+auto	ist zur ab und fahren
+auto zur	Arbeit
+außer	dir uns der ein
+außer ein	paar
+außerdem	muss sind war
+außerhalb	von
+axel	Eduard
+axel eduard	Fischer
+bahn	ist
+bald	ist wieder ein wird
+bald ist	es
+barack	Obama
+bart	wachsen
+batterie	leer
+batterie leer	ist
+baumarkt	ein
+beachten	Sie
+bedarf	es
+bedauere	sehr
+bedeutung	von
+bedienen	sich
+befinden	sich
+befindet	sich
+befindet sich	in eine der im die
+begib	dich
+beginn	der
+beginn der	Wetteraufzeichnungen
+beginnt	mit die er man
+begrüßen	Sie
+beherrschen	Sie
+behilflich	sein
+bei	der den mir dir uns dem einer einem diesem dieser solchen euch so Ihnen manchen all
+bei all	dem
+bei common	Voice
+bei den	Nachbarn meisten
+bei der	Arbeit nächsten Bundeswehr Besichtigung
+bei gutem	Wetter
+bei mir	fehlen klappt
+bei so	einer
+bei solchen	Themen
+beide	das Sprachen
+beide das	gemeinsam
+beide sprachen	lassen
+beiden	sind Seiten Dateien Händen
+beides	gleichzeitig
+beim	ersten letzten Frisör Lesen Schreiben Kochen nächsten Rauchen Vorlesen Backen Tippen Online Thema
+beim schreiben	geöffnet
+beim tippen	wechseln
+beine	in
+beispiel	die
+bekam	ich
+bekannt	für vor
+bekomme	ich
+bekomme ich	keine
+bekommen	Sie wir
+bekommst	du
+bekommt	man sie
+beliebt	sind
+benutze	ich
+benutzt	du werden
+benutzung	des
+benötigen	Sie
+benötigt	man
+bereit	für
+bereit für	eine
+bereits	in im an eine auf mit ein seit das
+bescheid	gesagt geben
+beschäftigt	sich
+besen	und
+besonderen	Art
+besonders	gut
+besser	als auf zu aus geht in ist eine
+besser als	das ein
+besserung	und
+besserung und	bis
+beste	an aus
+bestehen	aus
+besteht	aus der kein eine
+besten	mit den ist
+bestimmt	nicht noch auch wieder
+bestimmt noch	etwas
+bestimmungen	über
+bestimmungen über	das
+bestraft	werden
+bestätigte	Neuinfektionen
+bestätigte neuinfektionen	mit
+beteiligten	sich
+betreten	der
+betrieb	genommen
+bett	gehen gegangen
+bettkante	schubsen
+bevor	ich man du wir es ihr Sie er das sie der
+bevor man	sich
+bewegen	sich
+bewegt	sich
+bewegte	sich
+bezeichnet	man
+beziehen	Sie
+biegen	Sie
+bier	und
+bietet	sich die
+bild	ist von
+bilden	sich
+bilder	von
+bilder von	mir
+billy	Joel
+bin	ich nicht der schon sehr doch kein in hier nur ein mir noch gleich wieder ja
+bin doch	nicht
+bin gleich	am
+bin hier	nicht
+bin ich	nicht mir schon zu auch dann ein noch froh auf
+bin in	zehn
+bin mir	nicht
+bin nicht	so
+bin noch	unterwegs
+bin wieder	da
+bindet	man
+biologisch	abbaubar
+bis	zum zu zur heute auf dahin der nach die sie in bald das er zwanzig zehn
+bis auf	einen
+bis in	die
+bis zu	welcher
+bis zum	Ende nächsten
+bisschen	zu mehr
+bist	du nicht ja doch so
+bist du	schon denn etwa jetzt nicht zu auch
+bitte	nicht die den noch auf schön einen an in das mit mal keine ein auch ist
+bitte beachten	Sie
+bitte bei	der
+bitte das	Licht
+bitte den	Link
+bitte haben	Sie
+bitte noch	einmal mal
+bitte überprüfen	Sie
+bleiben	Sie die
+bleibst	du
+bleibt	beim die noch mein es
+bleibt beim	Schreiben
+blick	auf durch ins in
+blick auf	die
+blick durch	die
+blicken	lassen
+blieb	sie
+bloß	nicht eine ein die
+blätter	der
+bock	auf geschossen
+boden	liegen
+brachte	er ein
+brauche	ich noch ein
+brauche ich	noch nicht
+brauche noch	etwas
+brauchen	wir mehr Sie
+brauchen wir	nicht noch
+brauchst	du
+brauchst du	ein noch
+braucht	man es auch der einen ihr
+braucht auch	kein
+braucht man	dafür einen
+breiter	machen
+bring	mir bitte doch
+bringe	ich ihn
+bringen	Sie
+bringen sie	mich mir
+bringst	du
+bringt	es mich man den sie
+bringt mich	noch
+brot	und
+bräuchten	wir
+bundesrepublik	Deutschland
+bus	kommt
+bus kommt	heute
+bäume	in
+böse	Hexe
+charaktere	sind
+christie	Brinkley
+chuck	Norris
+common	Voice
+computer	ist
+corona	Virus Neuinfektionen
+corona neuinfektionen	registriert
+da	ist kann kommt hat muss bin sind haben nicht wird war müssen ein schon oben kannst
+da bin	ich
+da ein	paar
+da fiel	es
+da für	einen
+da gibt	es
+da habe	ich
+da haben	wir sie
+da hast	du
+da hat	er es
+da hatte	ich
+da ist	doch sie
+da kann	ich man
+da kannst	du
+da können	wir
+da könnte	ich
+da mache	ich
+da muss	ich man
+da musst	du
+da müssen	wir
+da schon	wieder
+da sind	wir
+da war	ein
+da wäre	ich
+dabei	ist haben geht hat sind die nicht immer habe kann wird um zu
+dabei geht	es
+dabei habe	ich
+dabei ist	es
+dachte	mir
+dafür	gibt nicht haben wird ist sind bin hat zu einen kann wurde
+dafür bin	ich
+dafür gibt	es
+dafür haben	wir
+dafür sind	die
+dafür wird	er
+daher	nicht
+damals	war waren noch auch
+dame	des
+dame des	Hauses
+damen	und
+damen und	Herren
+damit	ist sie er die hat es kann an nicht der ich du man sagen will auch
+damit er	älter
+damit es	nicht
+damit hat	sie
+damit sie	nicht
+danach	geht kommt auch
+danielle	Dyer
+dank	für des dieser nicht
+dank für	die
+danke	für Ihnen
+danke für	den die
+dann	auch ist noch doch aber muss nicht geht kann können ja kannst sind die lass wird
+dann aber	doch
+dann auch	wieder noch
+dann doch	noch
+dann fahren	wir
+dann fährst	du
+dann geht	es
+dann habe	ich
+dann haben	wir
+dann hast	du
+dann in	den
+dann kannst	du
+dann können	wir Sie
+dann lass	uns
+dann lassen	wir
+dann machen	wir
+dann muss	ich
+dann musst	du
+dann müssen	wir
+dann müsst	ihr
+dann nicht	auch
+dann weiß	ich
+dann werde	ich
+dann will	ich
+dann wollen	wir
+dann würde	ich
+daran	ist erinnern
+darauf	an habe angesprochen kann hin
+darauf habe	ich
+darauf kann	ich
+daraufhin	wurde
+darf	ich man nicht nur es der sich sie das kein die eine ein
+darf ich	die mal dir Sie mich mein mir
+darf man	nicht das im sich
+darf sie	behalten
+darfst	du
+darum	kümmern
+darüber	muss zu hinaus sollte reden
+darüber muss	ich
+das	ist nicht war kann auch schon noch denn alles wird muss Wort so für Licht jetzt
+das aber	nicht
+das alles	ist
+das auch	in nur nicht
+das beste	an aus
+das bitte	noch
+das brauche	ich
+das denn	für
+das einmal	einer
+das ergebnis	der
+das erste	Mal mal
+das es	geht
+das finde	ich
+das für	ein eine mich
+das gar	nicht
+das geld	ist
+das gerät	ist
+das gibt	es
+das gilt	auch
+das habe	ich
+das haben	wir
+das hast	du
+das hat	sie
+das hatten	wir
+das hier	ist
+das hängt	von
+das hätte	man ich
+das im	Querformat
+das in	der Ordnung
+das internet	ist
+das ist	doch ein ja eine nicht die aber der mir kein alles schon das mein so jetzt
+das jetzt	nicht
+das kann	man ich doch
+das kannst	du
+das klingt	nach wirklich
+das kommt	davon
+das können	wir Sie
+das könnt	ihr
+das könnte	ich
+das lasse	ich
+das leben	ist
+das letzte	Wort
+das licht	aus an
+das lied	von
+das liegt	daran
+das lässt	sich
+das mache	ich
+das machen	die
+das mal	schnell
+das man	nicht
+das menü	für
+das mit	dem den der
+das muss	ich man
+das musst	du
+das müssen	Sie wir
+das nenne	ich
+das nennt	man
+das nicht	auch passiert so
+das noch	nicht mal
+das problem	ist
+das recht	auf
+das richtige	für
+das schon	gut wieder mal
+das sind	doch die ja
+das so	eine
+das tastaturlayout	ändern
+das war	doch jetzt nicht es der die ein eine ja das schon so
+das waren	die noch nur
+das weiß	ich
+das wetter	in
+das will	ich
+das wird	mir
+das wollte	ich
+das wäre	doch dann mir
+das wörterbuch	auch
+das wünsche	ich
+das würde	ich mich
+das zeug	hält
+dass	ich sie es die er man du der das wir Sie ihr sich alle mein dies
+dass die	beiden
+dass du	dich das nicht
+dass er	sich in seinen nicht das
+dass es	sich so um schon nur
+dass ich	das mich die nicht mir es ein schon dich den
+dass man	sich die auf sie
+dass sich	die
+dass sie	sich die nicht den
+datei	gerade noch liegt lässt
+datei gerade	gespeichert
+datei liegt	im
+datei lässt	sich
+datei noch	einmal
+daten	werden
+dauert	es das noch
+davon	habe ab haben ist sind hat geht kann wissen singen abhalten schon aus nichts
+davon habe	ich
+dazu	muss nicht müsste ist gibt hätte
+dazu gibt	es
+dazu muss	man
+dazu müsste	man
+daß	er
+de	facto
+decke	auf und
+definitiv	nicht
+dein	Hund Freund Handy Zug Tablet neuer Zimmer
+dein tablet	kannst
+dein zug	ab
+deine	Mutter Eltern Freundin Aufgabe Nachricht Stimme neue gesamte Nummer
+deine aufgabe	ist
+deine nachricht	gelesen
+deinem	Leben Alter
+deinen	Körper
+deiner	Stelle Schwester Nähe
+deiner stelle	würde
+dem	Weg Auto Zug Fahrrad Boden Fenster Kopf Rücken anderen Handy Tablet Dach Land Moment ersten alten
+dem auto	zur ab
+dem corona	Virus
+dem fahrrad	zum ins
+dem handy	fehlt
+dem kann	man
+dem ruder	gelaufen
+dem tablet	ist funktioniert
+dem weg	zum
+dem werde	ich
+dem würde	ich
+dem zug	ans nach zur
+dem zweiten	Wort
+demokratisch	legitimiert
+den	ganzen Kopf Termin Augen Weg ersten Tisch anderen meisten Mund Rest letzten Arm PR Wind Namen
+den aktuellen	Stand
+den arm	nehmen
+den doppelten	Aufruf
+den durst	getrunken
+den ersten	Blick Stein
+den fehler	gleich
+den ganzen	Tag Abend
+den griff	bekommen
+den habe	ich
+den hat	er
+den hinweis	zum
+den höchsten	Tönen
+den kopf	schütteln gehen
+den letzten	Jahren Tagen
+den pr	aktualisieren erstellen prüfen
+den rest	des der
+den sauren	Apfel
+den schönen	Abend
+den sinn	des
+den termin	verschieben schon leider gerne gleich
+den tisch	kommt
+den weg	nach frei
+denen	ich man
+denk	an
+denke	ich nicht
+denken	Sie
+denkst	du
+denkt	man
+denn	jetzt da so das hier die schon noch der nicht nun für ein sonst auch heute
+denn alle	hin
+denn das	für
+denn für	ein
+denn hier	die
+denn jetzt	schon mit
+denn noch	alles
+denn schon	wieder
+denn so	etwas
+dennoch	nicht
+der	Welt Stadt anderen erste hat Zeit Nähe Schule Arbeit Zug Mann Hand Unterschied ist neue Typ
+der anderen	Seite Straßenseite
+der besonderen	Art
+der bettkante	schubsen
+der bundesrepublik	Deutschland
+der bus	kommt
+der deutschen	Sprache
+der einen	Seite
+der erste	Schritt Test
+der ersten	Stunde
+der europäischen	Union
+der grund	für
+der größte	Teil
+der hat	einen doch
+der himmel	ist
+der impfstoff	von
+der installation	möchte
+der job	als
+der kleine	Junge
+der konsum	von
+der mangel	an
+der mann	ist
+der name	des
+der nationalen	Volksarmee
+der nächste	Bus
+der nächsten	Station
+der nähe	von des der
+der preis	ist für
+der rechten	Seite
+der rede	wert
+der rest	ist der
+der server	ist
+der suche	nach
+der typ	hat
+der unterschied	zwischen
+der weg	ist
+der werfe	den
+der wind	weht
+der zug	hat
+des	Lebens Jahres Bundes Körpers Landes Volkes Hauses Tages Monats Tunnels Menschen Internets Morgens Bundespräsidenten Meeres Öfteren
+deshalb	ist wird bin muss
+deshalb bin	ich
+deshalb ist	die
+deshalb muss	man
+desto	mehr besser
+deswegen	ist musste nicht sollte hat
+deutlich	besser
+deutsch	tippen als
+deutsche	Anführungszeichen Sprache
+deutschen	Sprache
+deutschland	ist nicht
+dich	nicht mit in gleich noch so auf bitte an jetzt doch um aus morgen warten mal
+dich gleich	zurück
+dich jetzt	nicht
+dich mit	dem
+dich morgen	früh
+dich nicht	so
+die	meisten beiden ganze Kinder Welt Leute Tür Sonne anderen nicht sich man Augen Polizei neue Geschichte
+die abkürzung	für
+die adresse	schicken
+die allgemeinen	Geschäftsbedingungen
+die anzahl	der
+die augen	zu
+die bedeutung	von
+die beiden	sind Dateien
+die beine	in
+die blätter	der
+die dame	des
+die datei	gerade noch liegt lässt
+die deutsche	Sprache
+die einstellungen	ändern anpassen
+die falsche	Richtung
+die frage	nach
+die ganze	Zeit Welt
+die geschichte	von
+die ich	je
+die immer	so
+die jungen	Leute
+die kann	man
+die katze	aus
+die kinder	der gedacht
+die kommentare	schon
+die kraft	des
+die letzten	Änderungen drei
+die leute	im mit
+die liste	der
+die luft	ist
+die man	sich nicht
+die maschine	ist läuft
+die meisten	Menschen davon
+die mitglieder	des
+die neue	Version
+die nächsten	Wochen zwei
+die näheren	Bestimmungen
+die nördlichste	Stadt
+die obere	Reihe
+die ohren	lang
+die polizei	ist
+die rolle	des der
+die sache	zu
+die schnelle	Antwort
+die schrift	vergrößern
+die sie	nicht
+die sonne	ist scheint
+die sprache	beim
+die stabile	Seitenlage
+die strecke	von
+die tastatur	zu bleibt verdeckt
+die tastaturlayouts	anpassen
+die tasten	breiter
+die tür	nicht öffnet ist
+die verwendung	von
+die vorhandene	Funktion
+die vorschläge	ausschalten passen erscheinen
+die wahl	der
+die welt	zu
+die zahl	der
+die änderungen	übernommen heute
+dies	ist nicht zu ein im war als
+dies ist	ein die eine
+diese	Weise Frage Sätze Art Musik Leute Zeit Woche hier kleine Fragen Frau Geschichte Wohnung beiden Aufgabe
+diese art	von
+diesem	Fall Moment Thema Land Tag Gebiet Grund Video
+diesen	Trick Satz Turm Fall Zweck Job
+dieser	Satz Stelle Welt Weg Angelegenheit Art Frage Stadt Text
+dieser satz	wurde
+dieses	Jahr Mal Lied Thema Internet Wort Stück Haus Produkt Video
+dieses wort	ist
+diesmal	mit
+diesmal mit	dem
+digitale	Forensik
+ding	ist
+dinge	zu in sind gleichzeitig nicht im
+dir	nicht das ein einen die den mal eine etwas vor zu auch jetzt gleich nur nichts
+dir alles	Gute
+dir am	Dienstag
+dir den	Termin aktuellen
+dir ein	schönes
+dir einen	schönen
+dir gegen	fünf
+dir gleich	die
+dir keine	Sorgen
+dir nicht	zu
+direkt	in am aus neben vor nach an
+direkt am	Gleis
+direkt aus	der
+direkt neben	dem
+diskussion	im
+diskutiert	das
+doch	nicht mal auch nur gar noch alles ein die so kein alle schon keine etwas auf
+doch auch	mal
+doch eigentlich	ganz
+doch gar	nicht
+doch mal	den auf ein einen mit
+doch nicht	etwa so einfach immer alle nötig ertragen
+doch nur	ein
+doppelt	so
+doppelten	Aufruf
+doppelten aufruf	entfernen
+doppelter	Geschwindigkeit
+dort	nicht drüben gibt ist wird auch auf
+dort gibt	es
+drauf	an
+dreck	am
+dreck am	Stecken
+drehen	sich
+dreht	sich
+drei	Stunden Jahre Wochen Monaten Monate Minuten Euro bis
+drei bis	vier
+dreizehn	Uhr
+dreißig	Minuten Jahren
+drücken	Sie
+du	mir die hast bist das dich schon nicht mich kannst es noch mit dir auch den
+du auch	einen mal
+du bist	nicht ja doch so
+du bitte	den das
+du das	nicht bitte denn
+du denn	so
+du dich	nicht bitte da
+du die	Einstellungen Datei neue Kommentare letzten Geschichte
+du dir	ein nicht das auch
+du doch	auch
+du es	nicht auch noch
+du hast	dich ja doch es mich mir das die eine einen immer nicht
+du heute	Abend schon
+du in	den deinem die
+du kannst	doch dich dir mich mir das es
+du kennst	mich
+du kommst	jetzt
+du kümmerst	dich
+du mal	kurz
+du mich	fragst bitte gerade nicht
+du mir	bitte die den noch mal kurz später eine überhaupt deine nicht
+du mit	mir der deiner auf
+du morgen	mit Lust
+du musst	nicht dir noch
+du noch	mal ein einen mehr
+du schon	mal wieder wach
+du solltest	dich
+du sonst	so
+du von	mir
+du weißt	schon ja
+du willst	es
+du wirst	die es
+du wolltest	doch
+du zu	Hause
+dumm	und gelaufen wie
+durch	die den das eine einen ein Bundesgesetz meine gezielte diese
+durch den	Kopf Wald Park
+durch die	Luft Gegend Wüste Straßen offene
+durchs	Fenster
+durchzug	machen
+durst	getrunken
+däumchen	drehen
+döner	mit
+dürfen	Sie nur nicht die
+dürfen sie	nicht
+dürfte	ich
+dürfte ich	mal
+eben	nicht noch auf eine
+ebenfalls	nicht
+echt	nicht nur die jetzt eine der auf
+echt nicht	mehr
+eduard	Fischer
+egal	wie was
+eh	nicht nichts keiner
+eher	nicht als mit so an ein eine nach von für
+ehrlich	gesagt zu
+ehrlich zu	sein
+eigene	Meinung
+eigenen	Händen Leib
+eigentlich	nicht noch eine mit die auch ist wollte der ganz nur immer ein auf müsste gar
+eigentlich gar	nicht
+eigentlich habe	ich
+eigentlich ist	es
+eigentlich wollte	ich
+eignet	sich
+ein	paar bisschen wenig neues guter bischen kleines Stück Problem anderer Mann gutes anderes neuer großes schönes
+ein bier	und
+ein bisschen	zu mehr
+ein einziges	Mal
+ein gespräch	mit
+ein großes	ß
+ein guter	Anfang
+ein heißes	Eisen
+ein herz	für
+ein klarer	Fall
+ein kleines	Kind
+ein lied	davon
+ein loch	in
+ein mann	mit
+ein paar	Minuten Tage Leute Monate Jahren neue
+ein platz	frei
+ein problem	mit
+ein recht	auf
+ein schlechtes	Gewissen
+ein schönes	Wochenende
+ein smartphone	von
+ein teil	des der
+ein viertel	der
+ein witz	sein
+eine	neue gute andere Frage sehr Frau Runde Woche Stunde weitere Art Pause ganze große der Menge
+eine andere	Sprache
+eine ausbildung	zum
+eine frage	der
+eine grube	gräbt
+eine gute	Idee
+eine halbe	Stunde
+eine klare	Ansage
+eine mauer	zu
+eine neue	Waschmaschine
+eine sehr	gute
+eine stunde	früher
+eine woche	in
+eine zweite	Chance
+einem	Jahr anderen die Tag lauten einzigen großen guten alten Punkt kleinen riesigen halben
+einen	neuen guten Kaffee schönen anderen Tag Blick Termin kurzen Bart sehr großen Freund an Namen eigenen
+einen an	der
+einen anderen	Weg
+einen bart	wachsen
+einen fuß	in
+einen guten	Zweck Morgen
+einen kurzen	Blick
+einen namen	hat
+einen schönen	Tag Urlaub
+einen teil	der
+einer	der anderen Woche halben von muss großen Stunde guten ganz Frau einsamen Minute an Seite Meinung
+einer guten	Idee
+einer halben	Stunde
+eines	Tages der Jahres jeden Menschen
+eines tages	wird wirst
+einfach	nicht zu mal nur auf alles so in mit ein die über aus sein dazu eine
+einfach in	die
+einfach mit	dem
+einfach zu	viel hoch viele
+einfallen	lassen
+einfluss	auf
+eingeschaltet	haben
+eingesetzt	werden
+einhundert	Prozent
+einige	Minuten der Sätze
+einigen	Wochen
+einiger	Zeit
+einiges	an
+einkaufsliste	hinzu
+einkäufe	für
+einmal	die an eine in mit im kurz auf ein ist zu etwas mehr einer absprechen hochladen
+einmal einer	an
+einmal im	Jahr
+einmal in	der
+eins	Komma und
+einsatz	von
+einstellungen	ändern anpassen
+einzig	und
+einzig und	allein
+einziges	Mal
+eis	und
+eltern	haben
+empfiehlt	es
+empfiehlt es	sich
+ende	des der
+ende des	Tunnels
+endlich	mal wieder auf die eine mit das fertig
+endlich mal	ein
+ene	mene
+entgehen	lassen
+enthält	eine
+entlang	der
+entnommen	werden
+entscheidung	getroffen
+entscheidungen	treffen
+entschied	sich
+entschied sich	für
+entschuldigen	Sie
+entschuldigen sie	bitte die
+entsteht	ein
+entwickelt	sich
+er	sich hat ist die nicht das in ein will schon denn es wird war wollte auch
+er aber	nicht
+er das	nur
+er hat	sich es eine die einen seine das
+er in	der die
+er ist	ein nicht noch
+er lässt	sich
+er seinen	Gegner
+er selbst	nicht
+er sich	nicht in mit einen den das um zu
+er wird	sich
+er älter	aussieht
+erfahrungen	gemacht
+erfolg	haben
+erfreut	sich
+ergebnis	der
+ergibt	sich
+erhalten	Sie
+erhaschte	ich
+erhaschte ich	einen
+erinnert	an mich
+erinnert mich	an
+erkennst	du
+erkennt	man
+erkläre	ich
+erkläre ich	das
+erklären	Sie
+erklärt	man
+erlaubt	sein
+ernst	nehmen gemeint
+erreicht	man
+ersatz	für
+erscheinen	erst
+erscheinen erst	nach
+erscheint	mir
+erschließt	sich
+erschließt sich	mir
+erst	mal einmal in dann die recht nach seit im noch als ab später jetzt auf kürzlich
+erst einmal	eine
+erst in	der
+erst mal	eine die in ein einen auf
+erst nach	dem
+erste	Mal Schritt Test mal
+erste test	läuft
+erstellen	Sie
+ersten	Mal Blick Tag Stein Stunde Advent
+erwarte	ich
+erwies	sich
+erwischen	lassen
+es	ist nicht gibt sich auch geht noch war in eine mir wird zu so schon dir
+es aber	nicht auch
+es an	der
+es auch	nicht als in ein
+es auf	dem
+es aus	wie
+es bei	dir euch
+es braucht	einen
+es dauert	noch
+es den	Rest ganzen
+es denn	noch
+es dir	nicht heute am gegen
+es doch	mal auch nicht
+es ein	wenig
+es einfach	nicht zu
+es euch	inzwischen
+es freut	mich
+es fühlt	sich
+es für	mich
+es ganz	gut
+es gar	nicht
+es geht	darum doch hier
+es gibt	auch keinen nur nichts keine noch so viele eine einen immer kein nicht
+es handelt	sich
+es hier	so noch
+es ihnen	nicht
+es immer	noch wieder
+es in	der den die
+es ist	ein eine schon nicht noch doch ja nur gar so wie immer kalt schwierig auch das
+es ja	nicht
+es jetzt	schon
+es kann	doch
+es kaputt	gemacht
+es kaum	erwarten
+es kommt	darauf
+es leider	nicht
+es lohnt	sich
+es mal	mit
+es mir	später
+es mit	einem der
+es nach	dem
+es nicht	mehr so nur an zu anders glauben mit in
+es nichts	zu
+es noch	mal einmal keine nie lange kein
+es nur	noch ein eine
+es probleme	mit
+es schon	wieder
+es sei	denn
+es sich	um nicht dabei zu beim an gut bei viel
+es soll	ja
+es stellte	sich
+es tut	mir
+es um	die
+es vor	allem
+es war	nicht eine die
+es wird	nicht
+es wohl	nie
+es wäre	nicht
+es zu	einer dem
+es zum	Beispiel
+esse	ich
+essen	nicht auf
+etwa	nicht ein schon den
+etwa schon	wieder
+etwas	zu anderes mehr von mit vor nicht in dagegen Zeit später ganz über im länger sagen
+etwas habe	ich
+etwas von	der
+euch	noch nicht ein die schon alle mal bitte auf an denn im inzwischen ist gut doch
+euch gern	zu
+euch nicht	hören
+euphemismus	für
+euro	gekostet in für
+europa	und
+europäischen	Union
+experten	sind
+experten sind	sich
+externe	Festplatte
+fahre	heute morgen ich
+fahre heute	mit
+fahre morgen	mit
+fahren	wir Sie mit die jetzt sie und
+fahren mit	dem
+fahren wir	mit
+fahrrad	ist zum ins und
+fahrrad ins	Büro
+fahrrad zum	See
+fall	von ist nicht noch die einen
+falls	du Sie
+falsch	ausgesprochen geschrieben verwendet
+falsche	Richtung
+familie	ist
+fand	ich das die
+fanden	wir
+farbe	der haben
+fast	schon alle jeder alles so zwei nicht immer die
+fehlen	die hier
+fehlen die	Umlaute
+fehler	unterlaufen in gleich
+fehler gleich	an
+fehlt	mir noch es die nur
+fehlt mir	die
+fehlt nur	noch
+fenster	auf zu befindet
+fertig	sein werden ist
+fiel	es
+filmen	und
+finde	ich es das die
+finde ich	das den die meine nicht auch
+finden	Sie die sich
+finden sie	hier im
+findest	du
+findest du	nicht
+findet	man das die eine
+findet man	auch
+firma	hat
+fischer	ist
+fischers	Fritz
+flecken	auf
+fliegen	kann
+folge	der
+folgen	Sie
+folgen sie	mir
+form	eines von
+foto	von mit
+frag	doch
+frage	ich der mich nach ist nicht
+frage ich	mich
+frage nach	dem
+fragen	Sie wir
+fragst	du
+fragt	sich man
+fragt man	sich
+fragte	sie sich
+frankfurt	am
+frankfurt am	Main
+frau	und vor hat von
+frauen	ist sind
+frei	von erfunden zu
+freie	Software
+freien	Lauf
+freilich	nicht
+freitag	ist habe bin
+freitag bin	ich
+freitag habe	ich
+fresh	Dumbledore
+freue	mich
+freue mich	schon
+freuen	sich
+freund	ist von zu
+freundin	ist
+freut	sich mich
+frische	Luft Fische
+frist	verstreichen
+frist verstreichen	lassen
+früh	am an morgens
+früh am	Morgen
+früher	war als waren die treffen eine ein gab habe haben hat
+früher gab	es
+früher habe	ich
+früher war	alles hier
+früher waren	die
+frühling	ist
+funktion	verwenden
+funktioniert	das nicht die hier immer es
+funktioniert das	schon
+funktioniert nicht	mehr
+fuß	in
+fuß in	die
+fährst	du
+fährt	der die dein nach mit
+fährt dein	Zug
+fährt der	nächste
+fällt	es das mir der aus die nicht schwer er Ihnen
+fällt es	mir schwer
+fängt	wieder man
+fängt wieder	an
+fühle	ich mich
+fühle ich	mich
+fühlen	sich
+fühlen sie	sich
+fühlst	du
+fühlst du	dich
+fühlt	sich es euch
+fühlt es	sich
+fühlt sich	das
+fühlte	sich
+führen	Sie
+führst	du
+führt	zu man ein die
+führte	die
+fünf	Minuten Jahren Jahre Uhr Grad Euro
+fünfzehn	Minuten
+für	die den mich ein eine einen das dich alle diese Sie meine seine sich ihre diesen
+für beide	Sprachen
+für common	Voice
+für dein	Tablet
+für den	Hinweis Alltag schönen
+für die	nächsten schnelle Sprache nächste Gesundheit Öffentlichkeit
+für diesen	Zweck
+für ein	paar
+für einen	guten Freund Stundenlohn Unsinn
+für mich	ist eine bitte war
+für so	manchen
+fürchten	sich
+gab	es
+gab es	über eine einen noch nicht auch
+ganz	gut schön anders schnell einfach klar normale so ehrlich bestimmt andere sicher dringend allein normal anderes
+ganz am	Anfang
+ganze	Zeit Welt
+ganze zeit	nicht
+ganzen	Tag Abend
+ganzen tag	über
+gar	nicht nichts kein keine keinen
+gar nicht	so mehr erst in aufgefallen auf vorstellen
+gar nichts	zu
+gebe	ich dir
+gebe ich	Ihnen
+geben	Sie sich und
+geben sie	mir sich
+gebt	mir
+gebürstet	werden
+gedanken	gemacht
+gefallen	und
+gefährlich	wird
+gefällt	mir dir die ihm Ihnen
+gefällt mir	nicht
+gegen	die den Sie das dich einen fünf sie sieben Corona
+gegen den	Wind
+gegen die	Wand
+gegen sie	verwendet
+gegen sieben	Uhr
+gegensatz	zu dazu zur
+gegenteil	von
+gegessen	und haben
+gegründet	wurde
+geh	mal weg
+gehe	ich einmal mit dann gleich
+gehen	wir Sie die auf sie muss und
+gehen wir	in
+gehst	du
+geht	es das nicht die der auch hier immer man er in mir doch ja im schon
+geht das	nicht
+geht die	Welt
+geht es	um nicht dir los gut wieder euch denn zur nach
+geht gar	nicht
+geht in	die
+gehören	zu zur
+gehören zu	den
+gehört	zu der habe das doch in hat nun dir nicht die auch
+gehört nun	mal
+gehört zu	den
+gekauft	werden
+geklärt	werden
+gekommen	sein
+gekühlt	werden
+gelassen	werden
+geld	verdienen ist für mehr zu aus nicht
+gelernt	haben
+gelingt	es
+gelten	als
+gemacht	hat werden
+gemeinde	ist
+gemeinsam	mit in
+gemeint	ist
+gemeldet	werden
+genau	das so wie genommen mein ist in hin dann die richtig der zu
+genau das	Richtige ist
+genau ist	eigentlich
+genauso	gut wie wenig
+genommen	ist
+genug	sein zu
+geplündert	haben
+gerade	ein erst in nicht so mit noch zu die auf einen deine im eine viel gespeichert
+gerade deine	Nachricht
+gerade erst	angefangen
+gerade viel	zu
+gereinigt	werden
+gern	in ein eine einen zu
+gerne	mal mit zu bestätigen eine in noch einen ein auf den an
+gerät	ist
+gesagt	hat
+geschenk	für
+geschichte	von
+geschlossen	werden sind
+gesehen	habe haben
+gesellschaft	ist
+gesetzt	werden
+gesicht	zu
+gespeicherten	Dateien
+gespräch	mit
+gestatten	Sie
+gestatten sie	mir
+gesteine	durch
+gestellt	werden
+gestern	war schon hat ist wurde Abend wurden nicht habe
+gestern habe	ich
+gestern war	ich
+gestern wurde	die
+gestrichen	werden
+gesund	ist
+gesünder	als
+getauscht	werden
+getragen	werden
+getroffen	werden
+gewaschen	werden
+gewesen	sein wäre
+gewinnt	man
+geworden	und
+gib	mir mal ihm dem dir
+gib mir	mal
+gibst	du
+gibst du	mir
+gibt	es auch man keinen nur nichts keine noch so sie einen nicht sich er viele doch
+gibt es	auch nicht eine einen in keine kein nichts nur noch heute hier ein viele immer das
+gibt keinen	Grund
+gibt nur	eine
+gibt so	viele
+gilt	es als das auch man die für
+gilt auch	für
+gilt es	zu
+gilt man	als
+ging	es das er ihr zum ja die
+ging es	noch
+gitarre	und spielen
+glatt	als
+glaub	mir
+glaube	ich nicht es die dir da
+glaube ich	nicht
+glauben	Sie an
+glauben sie	mir
+glaubst	du
+glaubst du	an
+gleich	ein wieder die an viel noch mal zurück einen am eine auf da geht aus
+gleich am	Bahnhof
+gleich die	beiden
+gleich viel	besser
+glück	nicht ist haben habe gehabt
+glück habe	ich
+glück ist	das es
+glückwunsch	zum
+glühbirne	zu
+gott	sei ist nicht
+gott sei	Dank
+grad	Celsius
+grausam	sein
+grenzender	Wahrscheinlichkeit
+griff	bekommen
+groß	ist genug
+große	Mengen
+großes	ß
+grube	gräbt
+grund	für dafür
+grunde	ist
+gruß	an
+gruß an	die
+größer	als
+größte	Teil
+grün	und
+guck	mal
+gucke	ich
+guckst	du
+gut	aus an wie in zu mit und ist sein im genug möglich auf von geht gemeint
+gut und	Böse
+gute	Nacht Idee Besserung Musik Laune Neuigkeiten
+gute besserung	und
+gutem	Wetter
+gutem wetter	komme
+guten	Tag Morgen Zweck Abend Idee
+guten morgen	und wünsche
+guter	Anfang
+gäbe	es
+haare	zu
+hab	ich
+habe	ich mich noch keine gerade die das eine den es ein einen keinen mir doch sie
+habe das	Gefühl
+habe die	Datei Änderungen
+habe doch	gesagt
+habe gerade	deine viel
+habe ich	noch schon das mir doch eine mich es nichts den alles nur zu nicht meinen gerade
+habe keine	Lust Ahnung
+habe noch	nie eine nichts
+habe sie	nicht
+haben	wir Sie die sich sie einen es ein das uns eine alle mich noch keine oft
+haben die	beiden
+haben sich	die geändert über
+haben sie	sich ein denn schon die auch das eine einen Verständnis es etwas keine noch zuletzt
+haben wir	noch die schon denn es uns nicht auch doch den einen leider hier ja
+habt	ihr noch doch es euch
+habt ihr	schon euch die den es denn
+halb	so
+halbe	Stunde
+halben	Stunde
+halt	nicht auch die mal einen so ein
+halt auch	nicht
+halte	ich
+halte ich	für
+halten	Sie sich die wir
+halten sie	sich von
+haltet	euch mir
+hand	in
+hand in	Hand
+handelt	es sich
+handelt es	sich
+handelt sich	um
+handy	fehlt
+handy fehlt	mir
+harry	Potter
+hartz	vier
+hast	du dich ja mich doch es mir das die eine einen immer nicht
+hast du	die schon noch heute das den einen dir eine dich denn deine mich mal auch jetzt
+hat	sich er sie die es das man der einen eine mir den ein mich schon nicht
+hat anspruch	auf
+hat bock	auf
+hat das	Recht
+hat der	Mann
+hat die	Absicht ganze
+hat doch	einen
+hat dreck	am
+hat eine	sehr
+hat er	sich die schon auch nicht mir das den mich denn
+hat es	nicht noch den
+hat immer	so die
+hat ja	keine
+hat jemand	den eine
+hat mal	wieder
+hat man	die das nicht es sich
+hat mir	das ein
+hat nicht	den
+hat nichts	mit
+hat noch	nicht
+hat schon	wieder
+hat sich	die der ein einen das als auf im eine nicht
+hat sie	sich nicht einen es zu mit ihm mir
+hat uns	eine
+hatte	ich sich sie er man mich die eine auch der einen das eigentlich ein vergessen heute
+hatte er	sich
+hatte ich	mir schon mich
+hatte sich	die
+hatte sie	noch
+hatten	wir die sie sich
+hattest	du
+hauptsache	es
+haus	ist
+hausaufgaben	schon
+hause	gefahren
+heavy	Metal
+heißen	die
+heißes	Eisen
+heißt	es das der die hier nicht noch
+heißt das	nicht
+heißt noch	mal
+hemd	hat
+hergestellt	werden
+herr	Song Doktor Meier Nans Professor Wachtmeister
+herrn	Song
+herrscht	ein
+herstellung	von
+herz	für
+herzlichen	Glückwunsch
+heute	schon noch Abend ist nicht morgen mit Morgen habe zu Nachmittag muss sind Nacht wird etwas
+heute abend	Zeit an
+heute bin	ich
+heute bringe	ich
+heute etwas	später
+heute gibt	es
+heute habe	ich
+heute ist	es das
+heute mit	dem
+heute nicht	mehr
+heute noch	den
+heute schon	etwas wieder
+heutzutage	so noch
+hey	Firefox
+hielt	sie
+hier	ist nicht noch die eigentlich auch sind ein in so kommt im und nur gibt hat
+hier eigentlich	wen
+hier gar	nichts
+hier geht	es
+hier gibt	es
+hier haben	wir
+hier in	der
+hier ist	eine die kein das meine ein noch
+hier kommt	die
+hier muss	man
+hier nicht	so den
+hier riecht	es
+hier sieht	es
+hier sind	die
+hier sonst	noch
+hier und	da
+hierbei	handelt
+hierbei handelt	es
+hiermit	erkläre
+hiermit erkläre	ich
+hilf	mir
+hilfe	zu
+hilft	auch mir
+himmel	ist
+hin	und
+hinter	der sich dem dir einem den dieser mir
+hinter sich	her
+hinterlässt	eine
+hinweis	zum
+hinweis zum	letzten
+hoch	ist und oder wie auf die
+hoch ist	der
+hoffnung	auf
+hohe	Frequenzen
+hol	mal
+holen	Sie dich
+holen dich	mit
+holt	mich die
+holt mich	hier
+hose	ist zu
+hund	hat
+hunde	sind
+hundert	Euro Meter Prozent
+hälfte	der
+hält	sich die der er das nicht auch sie man länger
+hältst	du
+hältst du	von
+hände	hoch voll waschen
+hängt	von er sehr
+hängt sehr	von
+hängt von	der
+hätte	ich man er sie gern es gedacht das die sich nichts so der lieber niemand gerne
+hätte er	die
+hätte gern	eine einen
+hätte ich	gerne auch nicht
+hätte man	auch
+hätte sie	es
+hätten	wir Sie
+hättest	du
+höchsten	Tönen
+höchstens	ein
+höhe	der
+höher	als der
+hör	auf doch mir dir
+höre	sich ich
+höre sich	das
+hören	Sie können kann
+hören sie	auf nun
+hörst	du
+hörst du	mir
+hört	man sich mal auf
+hört mal	auf
+hört sich	das
+ich	habe bin nicht mich kann mir will die muss das glaube noch möchte weiß den dir
+ich ab	Mittag
+ich aber	nicht
+ich am	liebsten
+ich auch	nicht mal noch schon
+ich auf	die dich Deutsch dem
+ich bin	nicht der sehr kein schon in hier doch ein mir noch gleich nur wieder auf jetzt
+ich brauche	noch ein
+ich bringe	ihn
+ich da	bin
+ich dachte	mir
+ich danke	Ihnen
+ich dann	auch
+ich das	auch noch nicht Menü Wörterbuch jetzt
+ich den	PR
+ich denke	nicht
+ich denn	jetzt
+ich deutsche	Anführungszeichen
+ich dich	abholen
+ich die	Einstellungen neue Schrift Vorschläge Tasten Sprache
+ich dir	eine noch nicht mal jetzt
+ich doch	nicht
+ich ein	großes
+ich einen	kurzen
+ich einfach	nicht
+ich es	nicht noch mir
+ich euch	noch
+ich fahre	heute morgen
+ich finde	es das die
+ich frage	mich
+ich freue	mich
+ich fühle	mich
+ich gar	nicht
+ich gebe	dir
+ich gehe	dann gleich
+ich glaube	nicht es die dir da ich
+ich habe	mich noch keine gerade die das eine den einen keinen mir es ein doch ihm dich
+ich hatte	mich
+ich heute	schon
+ich hier	nicht eigentlich
+ich hätte	gern lieber gerne es
+ich ihn	nicht
+ich ihnen	das helfen nicht den die
+ich in	der dieser
+ich ja	schon auch
+ich je	gesehen
+ich jetzt	auch nicht
+ich kann	das nicht mir mich es dir Ihnen heute jetzt euch auch die nur
+ich keine	Erektion
+ich kenne	sie ihn die mich
+ich komme	diesmal morgen hier mit
+ich lasse	mir
+ich liebe	dich
+ich mache	mir dir
+ich mag	es keine
+ich mal	kurz einen
+ich mein	Handy
+ich meine	gespeicherten
+ich melde	mich
+ich mich	nicht in auch nur mit immer bei
+ich mir	nicht auch den mal sicher das noch jetzt die nichts
+ich mit	dir dem meinem einem
+ich muss	mal den jetzt nur meine mich zugeben das morgen noch
+ich möchte	nicht das mich auch dich eine
+ich natürlich	nicht
+ich nehme	ein
+ich nenne	es
+ich nicht	mit von auf so mal bereit ganz mehr
+ich noch	nie nicht mal einen eine
+ich nur	noch
+ich rufe	dich
+ich sage	dir
+ich schaue	mir euch mal
+ich schicke	dir
+ich schlage	vor
+ich schon	mal verabredet alles wieder
+ich sie	nicht in
+ich sonst	noch
+ich versichere	Ihnen
+ich verstehe	nicht
+ich war	schon
+ich warte	auf
+ich weiß	nicht ja auch gar
+ich werde	es mich
+ich will	auch nicht mich das endlich noch die ein hier jetzt nur
+ich wollte	nur doch mich
+ich wusste	gar nicht
+ich wünsche	dir mir Ihnen
+ich würde	gerne mir den gern
+ich zeige	dir
+ihm	die nicht einen auch ein den ist eine gehört keine doch immer noch das zu gut
+ihn	nicht zu auf wieder nur mit einmal in so an auch ja doch als die braucht
+ihn nicht	mehr
+ihnen	nicht das die ein auch den nun zu diese der eine in helfen ist einen noch
+ihr	euch die habt schon seid nicht das denn den könnt auch mit es alle mich eigenes
+ihr euch	schon denn
+ihr habt	noch doch es euch
+ihr schon	mal wieder
+ihr seid	doch
+ihr wollt	mich
+ihre	eigene Stimme Nummer Kinder Meinung Daten Mutter erste Nase Eltern Freundin Beleidigungen Rede
+ihrem	Zimmer
+ihren	Namen Kindern kleinen eigenen Beitrag Nachbarn
+ihrer	eigenen Wohnung Familie Frau
+ihres	Vertrauens
+im	Internet Wald Gegensatz Sommer Leben Kopf Keller Grunde Jahr Kühlschrank Vergleich Hintergrund Moment Auto Bett Alter
+im alter	von
+im auge	des
+im gegensatz	zu dazu zur
+im grunde	ist
+im keller	ist
+im querformat	besser
+im selben	Ordner
+im sinne	von dieses
+im sommer	ist
+im stich	gelassen
+im umgang	mit
+im vergleich	zu dazu
+im vorbeigehen	erhaschte
+im öffentlichen	Dienst
+immer	noch wieder so die nur ein mehr eine das wenn mit auf in einen an zu
+immer das	Gleiche
+immer eine	gute
+immer in	der
+immer noch	nicht keine am ein besser
+immer nur	die
+immer so	viel lange
+immer wenn	es die
+impfen	lassen
+impfstoff	von
+in	der den die einer diesem einem dem Deutschland dieser meinem eine meiner das Berlin ihrer einen
+in alle	Richtungen
+in aller	Munde
+in betrieb	genommen
+in deinem	Alter Leben
+in deiner	Nähe
+in dem	Moment Fall
+in den	letzten Mund Arm Schatten Augen Griff Wald Garten sauren Ofen meisten Fluss Keller höchsten nächsten Müll
+in der	Nähe Schule Regel Stadt Mitte Küche Lage Natur Luft Schweiz Ecke Wohnung Nacht Hand Ferne zweiten
+in deutschland	ist
+in die	Hand Augen Höhe falsche Schule Luft Hose Sonne Küche Pfanne stabile Kirche Biotonne nächste andere Werkstatt
+in diesem	Fall Moment Land Video
+in dieser	Angelegenheit Stadt
+in eine	andere
+in einer	Woche Stunde
+in jeder	Kultur
+in letzter	Zeit
+in meinem	Leben Alter
+in meiner	Küche
+in seinem	Leben
+in so	einem einer
+in tränen	aus
+in unserem	Garten
+in unserer	Gesellschaft
+in zehn	Minuten Jahren
+in zwei	Wochen
+indem	man er
+informationen	zum zur zu
+informieren	Sie
+informieren sie	sich
+innerhalb	von der eines
+innerhalb der	nächsten
+innerhalb eines	Jahres
+ins	Bett Gesicht Wasser Büro Auge Grab Feuer Körbchen Innere Stadion Wohnzimmer
+insbesondere	die dann
+installation	möchte
+installation möchte	ich
+installiert	werden
+intelligenz	kann
+interesse	an
+interessiert	sich
+internationalen	Raumstation
+internet	ist zu für
+investieren	Sie
+inzwischen	ist
+irgendwann	ist muss
+irgendwelche	Fragen
+irgendwer	hat
+irgendwie	ist in auf muss auch waren
+irgendwo	in im auf eine muss
+irgendwo in	der
+isst	du
+ist	das die ein es der eine nicht doch ja schon auch mir so mit noch nur
+ist aber	nicht die ein
+ist auch	noch ein nicht eine schon
+ist auf	dem jeden
+ist aus	dem
+ist bei	den
+ist besser	als
+ist bloß	eine
+ist das	denn für nicht ein noch so in Internet auch jetzt eine ja schon bitte natürlich hier
+ist denn	jetzt das ein der
+ist der	Unterschied nächste größte
+ist die	beste nächste Tastatur Arbeit Stadt neue denn Frage
+ist doch	alles nicht kein nur auch keine
+ist eigentlich	der
+ist ein	bisschen ganz sehr echter schlechter
+ist eine	gute der
+ist einer	der
+ist er	in
+ist es	nicht ein eine zu aber schon so wieder denn kein mir ja immer genau jetzt die
+ist fast	schon
+ist für	mich Sie
+ist ganz	schön
+ist gar	nicht
+ist hier	die
+ist ihr	Beruf
+ist immer	noch ein
+ist in	der Wirklichkeit diesem dem
+ist ja	auch das alles der nicht eine
+ist jetzt	der nicht
+ist mal	wieder
+ist mir	zu noch auch echt
+ist mit	dem der den
+ist nicht	so nur mehr der immer zu das die jedermanns schwer gut meine
+ist noch	nicht ein zu
+ist nun	mal auch
+ist nur	so eine der ein für die
+ist schon	wieder ziemlich ein mal lange
+ist sie	denn nicht
+ist so	ein alt
+ist sowas	von
+ist stärker	als
+ist viel	zu
+ist wie	ein immer
+ist wieder	am da
+ja	auch nicht noch schon alles mal ja das keine ganz nur ein gar doch eigentlich die
+ja auch	nicht noch eine
+ja gar	nicht
+ja mal	ein
+ja nicht	so
+ja nichts	zu
+ja noch	ein mehr
+ja sind	denn
+jahr	zweitausend in
+jahre	alt war später
+jahren	nicht im wird
+januar	zweitausendeinundzwanzig
+je	nach mehr weniger höher gesehen eine größer länger weiter
+je gesehen	habe
+je höher	der
+jede	Woche Art
+jede art	von
+jedem	klar
+jeden	Fall Tag Abend Morgen anderen
+jeden fall	einen
+jeden tag	das
+jedenfalls	nicht
+jeder	hat Mensch weiß Ecke Kultur ist kann Hinsicht darf in sollte
+jeder hat	das
+jedermanns	Sache
+jedes	Mal Jahr Kind Wort Lebensmittel Land Ding
+jedes kind	hat
+jedoch	nicht ist hat
+jemand	die eine den ein auf von anderes hat mit aus in zu so das anders
+jemand auf	die
+jetzt	nicht ist schon noch auch aber habe auf mal wird hat die eine so der ein
+jetzt aber	nicht zu auch
+jetzt auch	nicht
+jetzt bin	ich
+jetzt erst	mal
+jetzt geht	es
+jetzt gibt	es
+jetzt habe	ich
+jetzt haben	wir
+jetzt hast	du
+jetzt hat	er sie
+jetzt höre	sich
+jetzt ist	der es er mir sie
+jetzt muss	ich
+jetzt nicht	so mehr
+jetzt noch	ein
+jetzt nur	noch
+jetzt schon	wieder
+jetzt sind	wir
+jetzt weiß	ich
+jetzt wird	es
+jetzt zum	Satz
+joachim	Löw
+job	als
+joe	Biden
+jugend	von
+junge	Mann Frau
+jungen	Leute
+juni	zweitausendneunzehn
+jünger	als
+kaffee	und
+kam	es er die mir ein ich der
+kam es	zu
+kamen	wir über
+kann	man ich es nicht sich das er die mir der auch sie doch schon ein mich
+kann das	nicht auch schon
+kann doch	nicht
+kann er	sich
+kann es	sein nicht einfach gehen
+kann euch	nicht
+kann heute	noch
+kann ich	nicht die Ihnen mir das mich dir bitte es auf einfach auch euch noch meine leider
+kann jetzt	nicht
+kann man	nicht sich das die auch auf nur hier da in den mit doch es so eigentlich
+kann mich	mal nicht
+kann mir	jemand
+kann nicht	mehr alles
+kann schon	sein
+kann sich	nicht nur auch
+kann sie	sich
+kannst	du doch dich mich dir mir das es ja
+kannst doch	nicht
+kannst du	mir die das mal bitte dir auch mich nicht dich mit noch den es ihn in
+kannst mich	mal
+kannte	sich
+kaputt	gemacht zu machen ist
+kartoffeln	schälen
+katze	aus im
+katze aus	dem
+katze im	Sack
+kaufe	ich
+kaufen	kann
+kauft	man
+kaum	zu jemand noch etwas ein verstehen erwarten eine hatte
+kaum zu	glauben
+kehren	Sie
+kein	Problem Wunder einziges Wort Geld gutes Mensch Platz Kind Stück anerkannter Bier zweites Signal Grund Hexenwerk
+kein einziges	Mal
+kein geld	mehr
+kein platz	mehr
+kein zweites	Mal
+keine	Ahnung Lust Zeit Chance Sorgen Angst Rede Updates Lösung Sorge Geschenke Probleme neuen Socken Frau Hilfe
+keine lust	mehr auf
+keinen	Sinn Spaß Grund Fall Unterschied Bock Ärger Umständen
+keiner	mehr von traut der nach guckt kann
+keiner traut	sich
+keines	der
+keller	ist
+kenne	ich sie ihn die mich
+kenne ich	mich nur
+kenne ihn	nur
+kennen	Sie die das wir
+kennst	du mich
+kennst du	dich die
+kennt	sich die ihr man dich
+kennt ihr	das
+kennt sich	mit
+kerl	ist
+kind	hat ist wird zu auf
+kinder	sind nicht haben die der in gedacht mit sollen brauchen und werden
+kindern	zu
+kippen	holen
+klagt	über
+klappt	das
+klappt das	im
+klar	im ist
+klar im	Vorteil
+klare	Ansage
+klarer	Fall
+klarer fall	von
+klassische	Musik
+klatsch	und
+klatsch und	Tratsch
+klatschenden	Geräuschen
+klaus	Ender
+klein	und
+kleine	Kinder Junge
+kleine kinder	nicht
+kleinen	Bruder
+kleines	Kind
+klicken	Sie
+klicken sie	hier auf
+klingt	nach doch wirklich das es
+klingt nach	einer
+klingt wirklich	lecker
+knapp	werden
+komm	her schon mal du mit
+komma	fünf
+komme	ich diesmal morgen hier mit
+komme diesmal	mit
+komme hier	nicht
+komme ich	mit am
+komme morgen	mit
+kommen	Sie die wir aus sehen mir bei
+kommen sie	zurück
+kommentare	schon
+kommentare schon	gelesen
+kommst	du jetzt
+kommst du	mit morgen noch denn
+kommt	die es man der sie das aus noch er eine auf in von mit nicht immer
+kommt aus	dem
+kommt darauf	an
+kommt drauf	an
+kommt es	nicht mir zum
+kommt heute	etwas
+komplett	vernachlässigen
+komplexität	der
+konnte	man ich sich er der es sie die das nicht den so keine auch nur
+konnte er	sich
+konnte es	nicht
+konnten	sie
+konntest	du
+konsum	von
+kopf	und schütteln gehen
+kopf und	Kragen
+koryphäe	auf
+koryphäe auf	seinem
+kostet	das eine die der
+kraft	des
+krankenwagen	rufen
+kratzt	sich
+kriege	ich
+kriegen	wir
+kriegst	du
+kriegt	man die
+kriegt man	den
+kuala	Lumpur
+kunden	haben nicht
+kurz	vor nach und auf die darauf einen helfen in mein nachschauen
+kurze	Hosen
+kurzen	Blick
+kurzen blick	durch
+kurzer	Zeit Hose
+köche	verderben
+köche verderben	den
+können	wir Sie die sich sie nicht auch das den mit es ja sehr diese uns einen
+können den	doppelten
+können die	vorhandene
+können sich	nicht
+können sie	mir sich das uns
+können wir	uns das den bitte nicht die es sie auch noch
+könnt	ihr
+könnt ihr	mich
+könnte	man ich es die sie ein dir er das sich
+könnte man	sie
+könnten	Sie wir sich sie auch
+könntest	du
+könntet	ihr
+körpers	nicht
+küche	wird
+kümmerst	dich
+kümmerst dich	um
+kümmert	sich
+kümmert sich	um
+künstliche	Intelligenz
+lage	ist
+land	der wird
+lang	und ist
+lange	nicht dauert kann muss her dauern braucht auf kein halten in ist hat haben will
+lange dauert	es
+lange kann	man
+lange nicht	mehr
+langsam	mal zu durch und wieder hat
+lass	uns mich es dich sie die mal das
+lass dich	nicht
+lass mich	mal doch bloß
+lass uns	das mal
+lasse	ich mir
+lasse ich	mir mich nicht
+lassen	sich Sie wir müssen
+lassen sich	die nicht
+lassen sie	sich mich uns
+lassen wir	das uns die
+lasst	uns euch die es mich
+lauten	Knall
+lautet	die der
+laß	das
+leben	in ist nicht im wir retten geht auf
+leben in	der
+lebensmittel	werden
+leck	mich
+lediglich	die
+leer	ist
+legt	eine man der das
+leicht	zu
+leichter	ist
+leiden	unter
+leider	nicht auch keine ist habe hat sind absagen oft gar zu schon kann wurde
+leider habe	ich
+leider hat	er
+leider nicht	mehr
+leisten	können
+lernt	man
+lese	ich
+lesen	kann Sie
+letzte	Woche Wort Nacht
+letzten	Jahren Änderungen Abschnitt Worte drei Tagen Jahr
+letzten änderungen	gesehen
+letzter	Zeit
+letzter zeit	immer
+letztes	Jahr Mal
+leuchtet	ein
+leute	mit haben sind nicht zu im aus kennen auf vor
+licht	aus an und ist am im
+licht am	Ende
+lieb	von
+lieb von	mir
+liebe	ist dich
+lieber	nicht gleich das einen eine zu mit Freund ein Gott die
+lied	von davon
+lied davon	singen
+liegen	lassen auf noch die
+liegt	das im der an die in es ein denn doch direkt auch daran noch am eine
+liegt an	der
+liegt das	an
+liegt es	an
+liegt im	selben
+liegt in	der
+liest	sich
+ließ	sich
+ließe	sich
+links	und
+liste	der
+loch	in
+loch in	der
+lohnt	sich es
+los	ist jetzt mit
+los mit	dir
+luft	ist zu nach an
+luft nach	oben
+lust	auf mehr
+lust auf	einen
+lust mehr	auf
+länger	als
+längere	Zeit
+längst	in
+lässt	sich sie es man er die einen
+lässt es	sich
+lässt sich	die nicht der das nichts wieder auf viel ganz
+lässt sie	sich
+läuft	die es das der wieder
+läuft wieder	durch
+löcher	in
+löcher in	die den
+lösen	können
+löst	sich
+löw	ist
+lübcke	wurde
+lübcke wurde	am
+mach	mal das dir doch dich den es
+mach dich	nicht
+mache	ich mir das dir hier
+mache ich	nicht
+machen	Sie wir das die sich es will einen
+machen das	auch
+machen sie	sich
+machen wir	das
+machst	du
+machst du	das sonst
+macht	es man das sich er die ihr mich nichts nur einen doch sie eine den keinen
+macht er	sich
+macht es	möglich sich keinen
+macht man	das
+machte	sich ein
+machten	wir sie
+made	in
+mag	es keine ich die er sein
+mag es	nicht
+magst	du
+mal	wieder ein kurz die eine auf einen den mit in an nicht so das sehen schnell
+mal an	die
+mal auf	den die
+mal durch	den
+mal ein	paar bisschen Foto
+mal einen	Blick
+mal etwas	näher
+mal in	die der Ruhe den
+mal kurz	einen mein auf
+mal mit	dem
+mal nicht	so
+mal von	vorn
+mal wieder	ein nicht die eine der
+mama	hat
+man	sich nicht die kann das muss den es sollte auch in mit einen sie nur auf
+man am	besten
+man auch	nicht mal
+man auf	der den dem
+man bei	der
+man das	nicht doch auch
+man die	Kugeln
+man doch	nicht
+man erst	mal
+man es	auch als sich
+man gar	nicht
+man hat	es
+man hier	auch
+man ihn	nicht braucht
+man in	den der die
+man ja	auch
+man kann	nicht es sich auch schon ihn doch
+man könnte	es
+man mit	dem der einem
+man muss	sich nicht es nur das die auch schon
+man nicht	mehr in so aufhalten mit immer viel aufpasst als auf
+man nur	so die
+man schon	von mal
+man sein	Leben
+man sich	nicht die als noch selbst so ja auf mal ein immer ruhig von das über den
+man sie	auch mit mal
+man so	etwas
+man sollte	die nicht
+man spricht	auch
+man von	der
+manch	einer
+manche	Menschen Leute sind Dinge Frauen
+manches	Mal
+manchmal	muss ist auch zu frage gibt
+manchmal frage	ich
+manchmal ist	es
+manchmal muss	man
+mangel	an
+mangelt	es
+mann	mit ist in nicht auf der gelesen
+markt	wird
+maschine	ist läuft
+mauer	zu
+mehr	als zu so auf in mit haben für im oder Geld sein der an Zeit braucht
+mehr als	nur zwei genug drei ein
+mehr oder	weniger
+mehr zu	tun
+mein	Herr Freund Vater Gott Name Sohn Kind Nachbar Handy neues Auto Haus Schatz Geld Bier Lieber
+mein akku	ist
+mein name	ist
+meine	Frau ich Freundin Mutter Damen Nachbarn Eltern Meinung neue Kinder Freunde Aussage Stimme Gefühle Güte Finger
+meine damen	und
+meine gespeicherten	Dateien
+meine ich	nicht
+meine mutter	ist
+meinem	Leben Vater Handy Alter
+meinen	Sie Vater Schlüssel Computer Namen
+meiner	Meinung Freundin Sicht Seite Beerdigung Bewerbung Frau Küche
+meiner meinung	nach
+meines	Lebens
+meinst	du
+meinst du	nicht
+meint	er
+meinte	ich
+meinung	nach
+meist	nicht
+meisten	Menschen davon
+meisten davon	sind
+meistens	nicht eher nur
+melde	mich dich
+melde mich	nach
+meldet	sich
+menge	an
+mensch	hat ist
+menschen	sind ist in haben können mit zu im die
+menü	für
+menü für	die
+merken	kann können
+merkst	du
+merkt	man
+messer	und
+meter	tief
+mich	nicht mit mal zu auf schon noch an jetzt auch in zum bitte doch bei hier
+mich auf	die dem
+mich gar	nicht
+mich hier	raus
+mich ist	das
+mich jetzt	nicht schon
+mich mal	kurz
+mich mit	einem dem
+mich nach	dem
+mich nicht	so aus mehr
+mich schon	auf
+mich wohl	auf
+mich zum	nächsten
+milch	und
+millionen	Menschen
+mindestens	eine zwanzig
+minuten	da ab nach Zeit später
+mir	die nicht das bitte mal den eine zu noch ein leid auch einen doch ist jetzt
+mir auch	nicht schon
+mir bitte	den einen beim
+mir das	alles nicht
+mir den	Fehler
+mir die	Adresse obere Änderungen
+mir doch	egal nicht mal
+mir eine	Erinnerung
+mir fehlen	die
+mir gefällt	die
+mir geht	es
+mir in	die
+mir ist	das
+mir jetzt	aber
+mir klappt	das
+mir kurz	helfen
+mir mal	kurz den eine
+mir nicht	vorstellen sicher auf
+mir noch	mal
+mir später	Bescheid
+mir vor	wie
+mir überhaupt	zu
+misst	man
+mit	dem der einem den einer mir dir seiner ihm seinem ihr meinem dieser ihrem diesem seinen
+mit allen	Mitteln
+mit an	Sicherheit
+mit auf	den die
+mit beiden	Händen
+mit dem	Auto Zug Fahrrad Finger Rauchen richtigen Rad neuen Hund großen Fuß Hammer Tode Alter
+mit den	Ohren Leuten Augen Armen
+mit der	Zeit Maus Hand
+mit dir	zu in
+mit ein	paar
+mit einem	lauten
+mit etwas	anderem
+mit ihm	nicht
+mit in	die
+mit ins	Stadion
+mit mir	zu
+mit nach	Hause
+mit nur	einem
+mit oder	ohne
+mit seinem	Vater
+mit so	viel einer
+mit sofortiger	Wirkung
+mitarbeiter	des
+mitglied	der
+mitglieder	der des
+mithilfe	von
+mittag	Zeit
+mitte	der
+mittel	gegen sind zur
+mittelpunkt	von
+mitten	im in auf
+mitten auf	der
+mitten in	der
+mittlerweile	sind
+moment	für noch
+momentan	nicht
+morgen	mit ist noch früh nicht war Abend wird Lust und wünsche schon um
+morgen früh	an
+morgen lust	auf
+morgen mit	dem
+morgen noch	einmal
+morgen und	einen
+morgen war	es
+morgen wünsche	ich
+morgens	früh
+musik	hören zu läuft wird
+muss	man ich es der die das sich er sie nur nicht ein noch den auch mal
+muss atmen	können
+muss den	Termin
+muss doch	nicht
+muss es	ja
+muss ich	noch mich mir jetzt sagen das den immer hier
+muss mal	kurz
+muss man	sich die nicht immer das schon mit bei einfach den denn es hier
+musst	du nicht dir noch
+musst du	dir mir es
+musste	er die ich man der sie sich
+mussten	wir
+musstest	du
+mutter	ist
+muß	das er nett
+muß nett	sein
+männer	mit in
+märz	zweitausendeinundzwanzig
+möchte	ich man nicht sich das er die mich dich den ein hier auch eine sie
+möchte das	Tastaturlayout
+möchte den	PR
+möchte ich	mich mit nicht die euch
+möchte man	nicht
+möchten	Sie wir
+möchten sie	nicht noch
+möchtest	du
+möchtet	ihr
+möglich	ist zu
+möglicherweise	ist
+möglichst	nicht schnell
+mühe	geben
+müsli	mit
+müssen	wir Sie die sie sich nicht alle noch stets auch es uns
+müssen sie	achtsam
+müssen wir	uns noch
+müsst	ihr
+müsst ihr	euch
+müsste	man ich das mal der
+müsste mal	jemand
+müsste man	sich
+müssten	noch die wir
+na	ja gut dann los was also bitte
+nach	dem der einem Hause einer den oben außen und hinten rechts links seiner einiger zwei unten
+nach dem	anderen Essen zweiten Brexit Frühstück
+nach der	anderen Installation
+nach einer	guten
+nach einiger	Zeit
+nach hause	gefahren
+nach kurzer	Zeit
+nach und	nach
+nach wie	vor
+nach zwei	Stunden
+nachbar	hat
+nachdem	Sie ich das sie
+nachgewiesen	werden
+nachricht	gelesen
+nacht	und hat
+nachts	in
+nah	an
+nahm	sich
+name	ist des
+namen	sind alle der und hat
+namen alle	Ehre
+natalia	Danielle
+natalia danielle	Dyer
+nathalie	Delon
+nationalen	Volksarmee
+natur	aus
+natürlich	auch nicht nur ist eine sind
+natürlich auch	nicht
+natürlich ist	es
+navigiere	mich
+navigiere mich	zum
+neben	der dem den ihm ihr
+nehme	ich ein
+nehmen	Sie wir die
+nehmen sie	sich
+nehmt	euch
+nein	Mann
+nenne	ich es
+nennen	Sie es
+nennst	du
+nennt	man
+nennt man	das den eine
+nett	sein zu
+netzteil	ist
+neu	in
+neue	Version Leute Sätze Waschmaschine Infektionen
+neue version	öffnen
+neuen	Film
+neues	Jahr Smartphone
+neuinfektionen	mit registriert
+neuinfektionen mit	Corona
+neun	Uhr
+neunten	März
+neuronale	Netz
+new	York
+nicht	mehr so zu in mit auf die nur aus an immer als einfach von einmal alles
+nicht an	den der
+nicht auch	mal
+nicht auf	die den diese dem
+nicht aus	dem der
+nicht bereit	für
+nicht das	erste
+nicht der	Rede
+nicht ein	bisschen einziges
+nicht einfach	mal ein auf
+nicht einmal	mehr
+nicht frei	von
+nicht für	eine die
+nicht ganz	so
+nicht groß	genug
+nicht gut	aus
+nicht im	Regen
+nicht immer	die
+nicht in	die der den diesem
+nicht jedermanns	Sache
+nicht lange	dauern
+nicht langsam	mal
+nicht mal	ein
+nicht mehr	so als zu auf mit in viel im der hören sehen
+nicht mit	dem der mir dir
+nicht noch	einmal
+nicht nur	in die um
+nicht oft	genug
+nicht ohne	Grund
+nicht schon	wieder
+nicht sehr	erfreut
+nicht so	viel einfach gut schnell an ein lange laut voll sicher leicht wichtig schlecht
+nicht stehen	bleiben
+nicht viel	von
+nicht von	der mir
+nicht vor	dem
+nicht wahr	sein
+nicht zu	Hause erklären nahe
+nicht über	den die das
+nichts	zu mehr mit von ist an als anderes wird machen sagen anfangen gegen sehen gesagt für
+nichts ist	so
+nichts mehr	zu
+nichts mit	der zu
+nichts von	ihm
+nichts wie	weg
+nichts zu	tun verbergen sehen
+nie	so etwas in gehört gesehen ein wieder auf eine einen zu gedacht hatte habe die
+nie habe	ich
+niemals	den
+niemand	hat will mehr darf kann ist mag die wollte weiß wusste etwas versteht möchte wird
+niemand hat	die
+niemanden	mehr
+nimm	dir doch die das mich
+nimm dir	einen
+nimm doch	mal
+nimm mich	mit
+nimmst	du
+nimmt	man die sie der eine den
+noch	nicht mal ein nie einmal eine etwas einen die mehr in jemand zu immer mit im
+noch am	Leben
+noch auf	der
+noch besser	als
+noch den	PR
+noch ein	paar bisschen wenig Platz
+noch eine	Frage Weile Runde
+noch einen	alten
+noch einmal	in absprechen hochladen
+noch etwas	Zeit
+noch gar	nicht
+noch immer	nicht
+noch in	der die den
+noch lange	nicht
+noch mal	kurz von schnell die das mit ein in
+noch mit	dem
+noch nicht	erlebt so gesehen zu alle bereit
+noch nichts	von
+noch nie	gesehen so gehört einen habe
+noch schnell	die
+notarzt	rufen
+notfalls	auch
+null	zu
+nun	mal wirklich ein auch eine das endlich wieder ist der die zum muss stehen doch einen
+nun ein	paar
+nun ist	es
+nun mal	nicht
+nun stehe	ich
+nun wirklich	nicht
+nun zeige	ich
+nur	noch ein die eine so mit für einen in der das weil von nicht bei um
+nur auf	die
+nur das	Beste
+nur den	Kopf
+nur ein	bisschen
+nur für	die einen dich
+nur in	der den
+nur mal	kurz
+nur noch	mal eine die mit an den auf um
+nur ums	Geld
+nur wegen	der
+nur weil	man es
+nutzen	Sie
+nutzt	du
+nächste	Woche Bus
+nächsten	zwei Wochen Mal Station Morgen
+nächsten zwei	Wochen
+nächstes	Mal Jahr
+nähe	von des der zu
+näheren	Bestimmungen
+näheren bestimmungen	über
+nähern	uns
+nämlich	nicht schon
+nämlich nicht	mehr
+nördlichste	Stadt
+nützt	einem
+ob	ich sie er das die es der du man wir ihr eine mein Sie da jemand
+ob ich	das
+oben	auf
+obere	Reihe
+obwohl	sie es ich er
+oder	was ein nicht ist die so eine mit der einen warum muss den im schon in
+oder geht	es
+oder ist	das er es
+oder mehr	so
+oder mit	Corona
+oder muss	ich man
+oder so	ähnlich
+of	Warcraft
+offen	stehen
+offenbar	will nicht hat ist
+offline	nutzen
+oft	nicht mit genug als eine falsch in das ist werden muss
+oh	ja Gott Mann nein oh mein
+oh mein	Gott
+ohne	die Grund es dass den dich Anmeldung ihn zu Unterschrift das ein sich
+ohne anmeldung	kannst
+ohnehin	schon
+ohren	lang
+opa	hat
+organe	der
+orientiert	sich
+paar	Minuten Tage Jahre Leute Monate Jahren neue
+panisch	schreiend
+party	und
+pass	auf mal
+passen	Sie jetzt
+passen jetzt	zum
+passen sie	doch bitte
+passiert	ist sein mir das mit
+passt	es nicht das auf die
+passt es	dir
+pech	für
+per	Hand E
+person	und
+pferd	und
+platz	für zu mehr frei
+plural	von
+pok	é
+pok é	mon
+polizei	ist
+pr	aktualisieren erstellen prüfen
+preis	für ist
+prinzip	der
+privat	versichert
+privaten	Modus
+privatisierung	der
+pro	Tag Sekunde
+probier	mal
+probiere	ich
+probieren	Sie
+probieren sie	es
+problem	mit ist damit
+probleme	mit lösen verursacht beim
+probleme mit	der
+prozent	der aller aus
+punkt	ist
+quasi	auf
+quer	durch
+querformat	besser
+rande	des
+raus	aus mit
+raus aus	dem
+rayen	hat
+rayen hat	Paul
+rechnet	mit
+rechnung	zu
+recht	auf herzlich haben
+rechten	Seite
+rechtliche	Sender
+rechts	und
+rede	sein wert
+reden	wir hier
+reden hier	von
+redest	du
+redet	sich
+regeln	der
+regensburg	ist
+regnet	es
+regt	mich
+reich	mir
+reichen	nicht
+reicht	es das für die der diese
+reimt	sich
+rein	und
+reise	nach
+reißen	Sie
+repariert	werden
+rest	der des ist
+rest des	Körpers
+richtet	sich
+richtig	gut und gute viel
+richtige	für
+richtung	der
+rieche	ich
+riecht	es
+riecht es	hier
+rolle	des der
+ruder	gelaufen
+ruf	mich
+rufe	dich
+rufe dich	gleich morgen
+rufen	Sie
+ruhe	da
+ruhig	mal
+rund	um
+rund um	die
+rückgängig	machen
+s	auch denn
+sache	zu ist
+sag	mir mal du ich
+sag mir	bitte einfach
+sage	ich dir
+sage ich	es
+sagen	Sie können würde will
+sagst	du
+sagt	man der es das denn ja mir er
+sagte	der
+sah	er man sie die
+sahen	wir
+salz	und
+sammelt	sich
+sand	am
+satz	ist hat wurde
+sauren	Apfel
+sauren apfel	beißen
+schaffen	wir
+schafft	es man
+schalte	ich
+schaltet	sich
+scharfe	Kanten
+schau	mal dir einmal hier
+schaue	mir euch mal
+schaue euch	gern
+schaue mir	die den
+schauen	Sie wir
+schaust	du
+schaut	es euch
+scheint	die es mir so irgendwie
+scheint die	Sonne
+schick	mir
+schicke	dir
+schicke dir	den gleich
+schicken	Sie
+schicken sie	mir
+schickst	du
+schickst du	mir
+schickt	mir
+schieben	Sie
+schieben sie	den
+schien	die
+schien die	Sonne
+schlaf	gut
+schlage	vor
+schlagen	Sie
+schlange	stehen
+schlecht	aus für
+schlechtes	Gewissen Wetter
+schließen	Sie
+schließlich	nicht die auch sind
+schlimmer	als kommen
+schluss	mit
+schläfst	du
+schlägt	sich
+schlüssel	ist zum
+schmeckt	das am
+schmeckt am	besten
+schnell	die wieder ein einen auf wie zum gehen mit genug kann
+schnelle	Antwort
+schneller	als geht
+schokolade	und
+schon	wieder mal immer ein die etwas einmal so in auf seit im den von beim lange
+schon auf	dem
+schon den	ganzen
+schon die	ganze
+schon ein	paar wenig
+schon einmal	mit
+schon etwas	vor
+schon immer	mal so
+schon in	der den
+schon lange	nicht
+schon länger	als
+schon mal	mit ein die einen in auf eine nicht
+schon mit	zwei
+schon von	einer
+schon wieder	ein die so los einen an Verspätung nur den eine im etwas Ferien mit ist
+schreiben	geöffnet wir Sie
+schreibst	du
+schreibt	man es die mir
+schrift	vergrößern
+schule	war
+schuppen	von
+schuppen von	den
+schutz	gegen
+schwangerschaft	ist
+schwarz	vor und
+schwarz vor	Augen
+schwarze	Tonne
+schwer	zu sein verletzt
+schwer zu	verstehen
+schätze	ich
+schätzen	Sie
+schön	die und
+schönen	Tag Abend Gruß Urlaub
+schönen tag	wünsche
+schöner	als
+schönes	Wochenende Wetter
+schützt	vor
+sechs	Stunden Monaten
+sehe	ich
+sehen	Sie uns können wir sie aus kann
+sehen aus	wie
+sehen sie	hier sich
+sehen uns	morgen am
+sehr	gut schön schnell viel alt praktisch viele gerne früh schöne von oft gute lange guten schmutzig
+sehr von	der
+seht	ihr
+sei	Dank nicht froh denn doch
+sei dank	nicht
+sei nicht	so
+seid	ihr doch nicht
+seid ihr	mit nicht
+seien	Sie
+seien sie	nicht
+sein	Leben soll als Auto heißt muss lassen Handy eigenes Vater erstes Name sollte Ziel oder wie
+sein als	die
+seine	Stimme Frau eigene Kinder Eltern Tochter Mutter Gefolgsleute Macht eigenen Arbeit Rede neue Hose Augen Haare
+seinem	Namen Vater Gebiet Leben
+seinen	Namen eigenen Kopf Posten Gegner Kindern Job
+seiner	Frau eigenen Kindheit Mutter
+seines	Lebens
+seit	Jahren einer wann ich der über Tagen zwei Beginn Wochen einem Jahrzehnten fünf gestern dem
+seit beginn	der
+seit einem	Jahr
+seit einer	halben Woche
+seit wann	gibt
+seit zwei	Stunden
+seitdem	ist
+seite	ist des der
+selben	Ordner
+selber	schuld
+selbst	nicht der zu wenn für ist in schuld die dann aus auf
+selten	vor so
+selten so	einen
+senden	Sie
+server	ist
+setz	dich
+setzen	Sie wir
+setzt	sich die der man
+setzte	sich
+sich	die nicht das der in um an mit auf selbst zu ein im nur eine einen
+sich aber	nicht
+sich an	der den die
+sich auch	in
+sich auf	den die der
+sich das	nicht noch einmal
+sich die	Tastaturlayouts Beine Wellen Leute
+sich doch	nicht
+sich durch	die
+sich einen	Bart
+sich erst	mal
+sich für	den eine die
+sich ganz	schnell
+sich gar	nicht
+sich im	Zimmer
+sich immer	wieder so
+sich in	der den die
+sich kein	Stück
+sich mal	ein
+sich mir	nicht
+sich mit	dem der
+sich nach	der
+sich nicht	mehr von für so mit als einmal in an vorstellen wundern
+sich noch	nicht
+sich nur	noch
+sich ruhig	mal
+sich schon	wieder mal
+sich sehr	gut
+sich um	ein eine die einen das
+sich von	der
+sich wie	ein
+sich wieder	öffnen
+sich über	die nichts den
+sicher	nicht ist eine
+sicherheit	grenzender
+sicherheit grenzender	Wahrscheinlichkeit
+sicht	wäre
+sie	sich nicht die mir den hat das es mit noch ist in mich auch einen bitte
+sie achtsam	sein
+sie an	dem
+sie auch	andere
+sie auf	die der den das
+sie aus	dem
+sie bei	der
+sie bitte	die auf so
+sie das	Spiel
+sie den	Mauszeiger
+sie denn	schon
+sie die	Augen
+sie doch	mal nicht auf
+sie ein	Problem
+sie einen	Account
+sie erst	mal
+sie es	sich später
+sie haben	es sich mir eine keine mich
+sie hat	sich es eine ja schon
+sie ihm	ein
+sie ihn	nicht
+sie ihr	Passwort
+sie im	Internet
+sie in	die der den
+sie ist	eine nicht noch sehr
+sie ja	schon
+sie kann	nicht
+sie können	sich
+sie mal	braucht
+sie mich	auf nicht
+sie mir	sagen bitte ein nicht das einen Ihren mal auch die
+sie mit	dem einer der
+sie nicht	so auf in zu im mehr verstehen
+sie noch	ein nicht im einen heute etwas
+sie nur	noch
+sie schafft	es
+sie schon	einmal
+sie sich	nicht in selbst die mit bitte das an vor von den gut mal schon über zu
+sie sind	ja sehr
+sie unter	dem
+sie verwendet	werden
+sie von	der
+sie war	schon
+sieben	Uhr
+sieh	dir mal
+siehst	du
+sieht	man es die das aus nicht der so sie alles sehr doch nach ein denn
+sieht aus	wie
+sieht das	aus
+sieht es	aus mit
+sieht man	mal
+sieht nicht	gut
+sieht so	aus
+sind	die wir Sie nicht das sie ein alle in ja immer keine hier doch noch auch
+sind all	die
+sind auf	dem
+sind das	alles für
+sind denn	schon das die
+sind die	drei
+sind doch	kein eigentlich
+sind einfach	nur zu
+sind hier	nicht
+sind in	der
+sind ja	ganz
+sind je	nach
+sind nicht	immer
+sind nun	mal
+sind sie	denn schon auf mit
+sind wir	alle jetzt
+sind zum	Beispiel
+sinn	des ergeben
+sinn des	Lebens
+sinne	von dieses des
+sitz	in
+sitze	ich
+sitzt	im ein schon das da
+sitzt das	Problem
+smartphone	von
+so	ein viel eine etwas schnell lange gut viele einen ist weit einfach wie kann einer laut
+so alt	wie
+so aus	wie
+so eine	Art
+so etwas	gibt habe nicht wie
+so früh	am
+so geht	das es
+so gut	wie
+so habe	ich
+so hat	es
+so hoch	wie
+so ist	es das
+so jetzt	aber
+so kann	man ich
+so lassen	sich
+so läuft	das
+so oder	so
+so schnell	wie wieder
+so schwer	sein
+so sieht	es
+so sind	sie
+so viel	Geld Zeit zu wie Spaß
+so viele	Menschen
+so war	das
+so wie	es
+so wird	das
+sobald	ich die der sie man
+sobald ich	da
+sofort	in ein wieder das
+sofortiger	Wirkung
+software	ist
+sogar	noch ein die der im in
+solange	sie du der die man ich es
+solch	ein
+solche	Fragen Dinge Kraftausdrücke Leute
+solchen	Themen Fällen
+soll	ich das man es der ein die sich er ja denn eine den nicht an sie
+soll das	denn alles
+soll ich	dir es mir den dich nur auf das die mit sie sagen
+soll man	nicht sich
+sollen	wir die auch es
+sollst	du
+sollte	man nicht die das es sich ich sie der er einen jeder verboten auch den
+sollte er	sich
+sollte man	sich nicht die in keine einen mal auf es
+sollte sich	das nicht
+sollte sie	sich
+sollte verboten	werden
+sollten	wir Sie nicht sich die uns sie alle
+sollten nicht	in
+solltest	du dich
+solltest du	dir
+solltet	ihr
+sommer	ist gut
+sondern	auch die eine das ein im auf der
+song	ist
+sonne	scheint ist so
+sonntag	fahren
+sonntag fahren	wir
+sonst	noch auch ist kommt nichts so nie wird hat würde
+sonst noch	jemand irgendwelche etwas
+sorgen	machen um
+sorgte	für
+sowas	von in
+sowas in	der
+soweit	ich
+soweit ich	weiß
+sowieso	nicht keiner schon nichts alles noch immer in
+sowieso nichts	mehr
+sowohl	in
+sozialen	Netzwerken
+sparen	Sie
+sperren	sie lassen
+spiegel	und
+spiel	spielen
+spielen	kann wir
+spielst	du
+spielt	die mit
+sport	treiben
+sprache	beim ist zu
+sprache beim	Tippen
+sprachen	lassen
+sprachen lassen	sich
+spreche	ich
+sprechen	Sie
+sprecher	des
+sprichst	du
+spricht	man auch
+spricht auch	von
+spricht man	von
+spät	dran es
+spät es	ist
+später	noch Bescheid wieder
+später bescheid	geben
+spürst	du
+spürt	man
+stabile	Seitenlage
+stadt	in ist
+stand	der auf ein ich
+stand auf	der
+stand der	Technik
+standen	wir
+star	Wars
+starb	am
+statt	mit in einer auf die
+steckt	dahinter
+stehe	ich
+stehen	bleiben die sie auf lassen und Sie im in noch
+steht	der das die auf noch eine ein für an in er nicht auch vor unter dir
+steht an	der
+steht auf	der dem
+steht die	Abkürzung
+steht in	der
+steigen	Sie
+steigt	die
+stell	dir
+stell dir	vor
+stelle	ich würde
+stelle ich	mir
+stelle würde	ich
+stellen	Sie sich wir eine
+stellen sie	sich
+stellst	du
+stellt	sich man euch
+stellt man	sich
+stellt sich	die
+stellte	sich
+stellte sich	heraus
+stellten	sich
+stets	von in die auf
+steuern	und
+stich	gelassen
+stiegen	die
+still	und
+stimme	ist zu
+stimmt	doch
+stinkt	nicht
+stolz	auf
+strecke	von
+streit	vom
+streit vom	Zaun
+streiten	sich
+strengstens	untersagt
+strom	aus und
+stunde	früher ist
+stunde früher	treffen
+ständig	die neue auf
+stärker	als
+stück	vom weiter
+such	dir
+suche	nach
+suche nach	einer
+suchen	Sie
+sucht	den man nach
+system	ist von
+sätze	zu in für von aus mit
+tablet	kannst ist funktioniert
+tablet funktioniert	das
+tablet ist	die
+tablet kannst	du
+tag	im ist der und über nicht noch das in wünsche
+tag der	offenen
+tag wünsche	ich
+tage	nicht
+tages	wird wirst
+tastatur	zu bleibt verdeckt
+tastatur bleibt	beim
+tastatur verdeckt	das
+tastatur zu	klein
+tastaturlayout	ändern
+tastaturlayouts	anpassen
+tasten	breiter
+tasten breiter	machen
+tatsächlich	ist
+tausend	Euro
+technischer	Sicht
+teil	der des
+teile	der
+termin	verschieben schon leider gerne gleich
+termin gerne	bestätigen
+termin gleich	ein
+termin leider	absagen
+termin schon	festmachen
+test	läuft
+test läuft	wieder
+teurer	als wird
+tief	im ins durchatmen
+tiere	müssen
+tim	Pritlove
+tippe	ich
+tippe ich	ein deutsche
+tippen	wechseln
+tisch	kommt war und
+titel	und
+tonne	mit
+total	in
+toten	Hosen
+trag	dir
+trag dir	den
+trage	ich
+tragen	Sie
+trainer	hat
+traue	ich
+trauen	sich
+traut	sich
+traute	sich
+traute sich	nicht
+treffen	uns sich wir
+treffen uns	vor direkt um
+treffen wir	uns
+treten	Sie
+tricks	der
+trifft	sich
+trotz	der
+trotzdem	nicht noch
+trug	einen
+trägst	du
+trägt	die einen eine ein
+tränen	aus
+tue	ich
+tun	Sie haben hat kann wir
+tut	mir es man das so er
+tut mir	leid
+typ	hat ist
+täte	ich
+tür	nicht auf öffnet zu ist
+uhr	ist geht auf wird nicht
+uhr ist	es
+um	die das den ein eine sich einen diese zu sie alles ihn nicht etwas seine Ihr
+um das	es
+um die	Ecke Ohren Uhr
+um diese	Zeit Uhrzeit
+um dreizehn	Uhr
+um ehrlich	zu
+um ein	paar
+umfasst	weit
+umfasst weit	mehr
+umgang	mit
+umgehen	können
+ums	Geld
+umso	mehr
+unbedingt	ein den noch
+unbegrenzten	Wachstum
+und	das die dann ich ein so der was nun es nicht einen zu wie schon hat
+und an	die
+und bis	bald
+und da	ein
+und dann	noch ist
+und das	ist
+und du	bist
+und einen	schönen
+und es	war
+und für	die
+und ich	habe dachte
+und in	der
+und ist	dann
+und mit	den
+und nehmen	Sie
+und noch	dazu
+und schon	ist wieder
+und so	weiter wurde geht
+und was	nicht ist machst
+und wenn	das
+und wie	man viele
+ungefähr	so
+universität	Wien
+unmengen	an
+uns	das nicht eine die mal an ein noch auf alle der morgen am doch den mit
+uns am	Montag
+uns an	die der
+uns das	mal
+uns direkt	am
+uns ein	Taxi
+uns eine	Stunde
+uns morgen	noch
+uns vor	dem
+unsere	Kunden Zukunft
+unserem	Garten
+unserer	Gesellschaft
+unten	im
+unter	der dem den die uns anderem Umständen Wasser Kontrolle einem seiner einen einer solchen
+unter der	Dusche
+unter die	Gürtellinie
+unterhalten	sich
+unterhielten	sich
+unterlassen	Sie
+unterm	Strich
+unterscheiden	sich
+unterschied	zwischen
+urlaub	auf
+vater	hat
+verbergen	hat
+verboten	werden
+verbrannt	werden
+verdammt	noch
+verdammt noch	mal
+verdeckt	das
+verdeckt das	letzte
+verderben	den
+verderben den	Brei
+verdient	sich man
+vereinigten	Staaten
+verfügt	über
+verfügt über	eine
+vergessen	haben hatte Sie
+vergessen sie	nicht
+vergiss	nicht
+vergleich	zu dazu
+verglichen	mit
+verhalten	sich und
+verhält	sich es
+verhält es	sich
+verkauf	von
+verlassen	Sie
+verliert	man
+verloren	gegangen
+vermieden	werden
+verringert	sich
+verringert sich	die
+verschoben	werden
+versichere	Ihnen
+version	öffnen
+verstanden	hat
+versteckt	sich
+verstehe	ich nicht
+verstehen	Sie
+verstehst	du
+versteht	man der
+verstreichen	lassen
+verständnis	für
+versuch	es
+versuche	ich
+versuchen	Sie
+versuchen sie	es
+versucht	man die sie
+vertraust	du
+verwenden	wir
+verwendet	werden
+verwendung	von
+verzichte	ich
+viel	zu besser mehr Geld Zeit Spaß Arbeit mit Uhr weniger über schlimmer ist von im schneller
+viel besser	als
+viel hast	du
+viel teurer	als
+viel uhr	ist
+viel zu	tun viele
+viele	Menschen Leute der andere davon Probleme Stunden Touristen Schritte Bürger Millionen Köche
+viele köche	verderben
+vielen	Dank Menschen Jahren
+vielen dank	für
+vielleicht	ist sollte hat nicht ein doch ja eine etwas können war
+vielleicht ist	die es das
+vielleicht sollte	man ich
+vier	Stunden Monate von Jahre
+viertel	der
+vierundzwanzig	Stunden
+vierzehn	Wörter
+vierzig	Tage
+vierzig tage	nicht
+voll	der auf die ist in mit drauf zu
+voll auf	die
+voll der	gute
+voll in	die
+vom	Tisch Himmel Staat Zaun Amt Fass unbegrenzten Bundeskanzler Bund Bundesnachrichtendienst
+vom unbegrenzten	Wachstum
+von	der den mir einem dem einer sich meinem ihm allen wem euch Anfang anderen ihnen selbst
+von anfang	an
+von common	Voice
+von dem	Geld
+von den	Augen vielen
+von der	Arbeit Bettkante Polizei Straße Politik
+von ihm	gehört
+von meinem	Vater
+von mir	aus
+von natur	aus
+von new	York
+von sich	gibt geben aus
+von zu	Hause
+voneinander	getrennt
+vor	dem allem der den sich die einer einem mir Gericht wie Augen Ort uns und lauter
+vor allem	aber
+vor dem	Spiegel Eingang
+vor der	Tür
+vor die	Tür
+vor ein	paar
+vor einem	Jahr
+vor sich	hin
+voraussetzung	ist
+vorbei	und
+vorbeigehen	erhaschte
+vorbeigehen erhaschte	ich
+vorbereitet	sein
+vorhandene	Funktion
+vorhandene funktion	verwenden
+vorher	nicht schon noch
+vorlesen	ist der
+vorlesen der	Termine
+vorschläge	ausschalten passen erscheinen
+vorschläge erscheinen	erst
+vorschläge passen	jetzt
+vorsichtig	sein
+vorwurf	machen
+völlig	aus
+völlig aus	dem
+wahl	des zwischen der
+wahr	sein
+wahrheit	ist
+wahrscheinlich	nicht hat ist
+wald	spazieren
+walter	Lübcke
+walter lübcke	wurde
+wann	wird ist fährt haben kommt sind gibt werden hast du bist und war er
+wann bist	du
+wann du	losfährst
+wann fährt	der dein
+wann gibt	es
+wann haben	Sie
+wann hast	du
+wann ist	die
+wann kommt	die
+wann sind	Sie
+wann wird	die der
+war	das es die der ein nicht ich schon noch so eine sie er auch doch sehr
+war aber	nicht
+war alles	besser
+war das	jetzt eine ein
+war der	erste
+war einfach	zu
+war es	ein nicht eine dann für das
+war ich	auch
+war in	dem
+war nicht	mehr als die
+war noch	mal
+war schon	immer
+war von	Anfang
+war wohl	doch
+war zuerst	da
+waren	die sie wir noch es alle schon so auch nur in nicht das
+waren noch	Zeiten
+waren schon	immer
+waren sie	schon
+warm	und ist zu
+warme	Luft
+warst	du
+warst du	schon
+wart	ihr
+wart ihr	schon
+warte	mal ich auf nur
+warte ich	auf
+warte mal	ab
+wartet	die der ihr
+warum	ist hat sollte gibt kann muss wird sollten nicht ich haben müssen sind
+warum gibt	es
+warum ist	die das
+warum kann	man
+was	ist für ich soll die du er sie hat das haben man passiert macht nicht wir
+was auch	immer
+was auf	den
+was bist	du
+was das	angeht Zeug
+was die	Menschen
+was du	willst brauchst
+was er	will
+was für	ein eine den
+was genau	ist
+was gibt	es
+was habe	ich
+was haben	Sie wir
+was habt	ihr
+was halten	Sie
+was hast	du
+was hat	das er der
+was heißt	hier
+was hältst	du
+was ich	will in dir sage
+was ist	das denn mit der ein los eigentlich
+was kann	ich
+was kostet	eine
+was mache	ich
+was machen	wir Sie
+was machst	du
+was macht	man die eigentlich
+was muss	ich
+was möchten	Sie
+was nützt	einem
+was passiert	ist mit
+was sagst	du
+was sagt	der
+was sich	die
+was sie	sagen nicht wollen
+was sind	das denn
+was soll	ich das man an denn
+was steht	noch
+was tut	man
+was täte	ich
+was war	das
+was willst	du
+was wollt	ihr
+wasser	in zu ist und
+wechseln	sich
+weg	nach zum ist und dorthin ins von zur der geben frei zu
+wegen	der des eines ihrer seiner Corona
+weichen	Sie
+weigert	sich
+weil	sie es ich die er man das du der ihr sich
+weiss	es
+weiss es	nicht
+weit	kann mehr ist über kommen
+weit mehr	als
+weiter	geht zu an so nichts
+weitere	Informationen
+weiß	nicht ich man das der es er auch ja gar
+weiß auch	nicht
+weiß gar	nicht
+weiß ich	nicht Bescheid
+weiß nicht	mehr woher
+weiße	Flecken
+weiße flecken	auf
+weißt	du schon ja
+weißt du	schon eigentlich noch
+welch	ein
+welche	Farbe Sprache Sprachen
+welches	die ist
+welt	ist zu noch nicht
+wem	gehört
+wen	interessiert haben
+wenden	Sie
+wenden sie	sich
+wenig	mit Geld
+weniger	als
+wenigstens	ein die einen nicht
+wenn	man du ich es sie die Sie er der das wir ihr ein alle nicht sich
+wenn das	so
+wenn du	es mich die nicht mir dich mit so das mal
+wenn er	das sich
+wenn es	nicht sich doch
+wenn ich	es auf den so das mich ihn einen
+wenn ihr	euch
+wenn man	sie die es sich nicht ihn mit den seine einen ein weiß das im so in
+wenn sie	sich nicht das mit einen es mir keine den von die wüssten
+wer	hat ist sich will kann weiß möchte soll nichts nicht hätte den in sagt die mit
+wer anderen	eine
+wer hat	sich den die denn euch Bock das eigentlich
+wer hätte	gedacht
+wer ist	denn der eigentlich
+wer lesen	kann
+wer möchte	den
+wer nichts	zu
+wer noch	nie
+wer sind	die
+wer soll	sich das
+wer von	euch
+wer will	schon
+wer zuletzt	lacht
+werbung	für
+werde	ich es mich den
+werde ich	nicht mich mir meine dir
+werden	die sie wir von nicht Sie in muss durch immer vom kann können uns alle auch
+werden durch	Bundesgesetz
+werden sich	die
+werden sie	sich
+werden von	der den
+werdet	ihr
+werfe	den
+werfen	wir
+wertvolle	Zeit
+weshalb	ich
+wetter	in komme
+wetter komme	ich
+wich	sie
+wichtig	ist
+wichtiger	als ist
+wie	viele ein die lange kann viel es man ich geht sie er eine soll der oft
+wie alt	ist
+wie aus	dem
+wie bekommt	man
+wie der	Wind
+wie ein	Hund kleines
+wie er	will
+wie es	aussieht sich geht in scheint
+wie fühlt	es
+wie geht	es
+wie groß	ist
+wie hast	du
+wie heißen	die
+wie heißt	der die noch
+wie hoch	ist
+wie in	der
+wie ist	das es
+wie kann	ich man
+wie kannst	du
+wie komme	ich
+wie kommt	man
+wie konnte	ich
+wie könnt	ihr
+wie lange	dauert kann muss braucht
+wie lautet	der die
+wie macht	man
+wie man	die
+wie nennt	man
+wie schaut	es
+wie schuppen	von
+wie sich	die
+wie sie	das
+wie sieht	es denn die
+wie soll	ich man es
+wie spricht	man
+wie spät	es
+wie tippe	ich
+wie viel	Uhr hast
+wie viele	Stunden Leute Millionen davon
+wie war	die dein es
+wie willst	du
+wie wir	die
+wie wird	das
+wie wäre	es
+wieder	ein die an nicht in zu so da eine auf aus zurück einen mit mal los
+wieder an	zu
+wieder auf	dem
+wieder für	eine
+wieder in	die
+wieder ist	die
+wieder mit	dem
+wieder so	ein
+wiedergabeliste	nach
+wieso	ist kann sind hast hat muss ich dauert fragst gibt
+wieso fragst	du
+wieso hast	du
+wieso ist	es der
+wieso kann	man
+wieviel	Uhr kostet
+wikipedia	nach
+will	ich die sich nicht man er auch das noch schon sie es der mich den ein
+will ich	nicht mich
+will mich	nicht
+will nicht	mit
+willkommen	im
+willst	du es Du
+willst du	nicht es mit die das dich mir heute auch mich mal sie
+wind	weht
+windows	ist
+windows ist	das
+wir	haben uns sind das die noch nicht können den es mal müssen wollen brauchen einen alle
+wir aber	noch
+wir auch	noch
+wir bitte	aufhören
+wir brauchen	mehr
+wir das	nicht
+wir den	Termin
+wir denn	da hier jetzt
+wir die	Einstellungen
+wir erst	mal
+wir es	uns
+wir fahren	mit
+wir haben	uns das einen es alles die sie
+wir holen	dich
+wir in	der
+wir können	die den auch nicht uns
+wir leider	nicht
+wir machen	das
+wir mal	wieder
+wir mit	dem
+wir müssen	die uns
+wir noch	mal ein
+wir nähern	uns
+wir reden	hier
+wir schon	wieder
+wir sehen	uns
+wir sie	nicht
+wir sind	hier doch die auf in
+wir sollten	uns
+wir treffen	uns
+wir uns	das morgen nicht eine die jetzt wieder
+wir werden	uns
+wird	es das der die nicht auch man in er ein sich sie von mir im eine
+wird auch	als
+wird das	nichts Wetter Material
+wird er	sich
+wird es	auch nicht wieder Zeit
+wird euch	noch
+wird in	den
+wird man	nicht
+wird mir	jetzt
+wird nicht	mit mehr lange
+wird nächste	Woche
+wird sich	das
+wird sie	es
+wird von	einem den
+wirf	das
+wirfst	du
+wirft	mit
+wirklich	nicht so sehr lecker eine auf die alles in zu mit kein nichts gut von schon
+wirst	du die es
+wissen	Sie das nicht die wir
+wissen sie	eigentlich
+wisst	ihr
+wisst ihr	eigentlich
+witwe	ist
+witz	sein
+wo	ist finde soll sind kann sie die der hast geht habe es bleibt man ich du
+wo befindet	sich
+wo bekomme	ich
+wo bist	du
+wo bleibt	mein
+wo die	erste
+wo finde	ich
+wo geht	es
+wo gibt	es
+wo habe	ich
+wo hast	du
+wo ist	der die denn mein hier
+wo kann	man ich
+wo kommen	die
+wo sind	die
+wo soll	ich das
+wo willst	du
+woche	in
+wochen	hat
+wofür	steht
+woher	kommt soll kommen haben
+woher haben	die
+woher kommt	die
+woher soll	ich
+wohl	nicht auch ein noch doch in einen auf nur der eine oder jemand nie bekannteste als
+wohl doch	nicht
+wohl in	den
+wohl oder	übel
+wohne	ich
+wohnt	im
+wohnung	ist
+wollen	wir Sie die mich unbedingt
+wollen sie	mich mir es
+wollen wir	mal heute das nicht zusammen uns
+wollt	ihr mich
+wollt ihr	denn die
+wollt mich	wohl
+wollte	ich nur er sich nicht schon sie das unbedingt die eigentlich den mir doch mich
+wollte ich	nur
+wollte nur	noch
+wollte schon	immer
+wollten	wir
+wolltest	du doch
+womit	kann
+womit kann	ich
+womöglich	ist
+world	of
+world of	Warcraft
+wort	ist für von mit
+worum	es geht
+worum geht	es
+wozu	braucht soll
+wozu braucht	man
+wurde	die der von er in am eine ein das es schon noch nicht ich bereits aus
+wurde am	zweiten
+wurde noch	nicht
+wurde von	einem
+wurden	die sie mit in mehrere nicht alle als schon
+wurden mit	dem
+wusste	ich gar nicht
+wusste gar	nicht
+wusste ich	es
+wussten	Sie
+wusstest	du
+wusstet	ihr
+wählen	Sie
+wählen sie	Ihr
+während	der des einer
+während der	Schwangerschaft
+wäre	es das ich ein der eine auch die doch ja nicht dann mir so er schon
+wäre das	nicht
+wäre es	nicht mit
+wäre nicht	das
+wären	wir sie Sie die
+wäsche	waschen
+wörterbuch	auch
+wörterbuch auch	offline
+wünsche	ich dir mir Ihnen
+wünsche dir	einen ein alles
+wünsche ich	Ihnen dir
+wünschen	Sie übrig
+wünschen sie	noch
+wünscht	sich
+würde	ich gerne man es er die mich mir sich das den sie eine der ein gern
+würde den	Termin
+würde gerne	mal
+würde ich	mich mir nicht sagen auch gerne
+würden	Sie wir
+würden sie	mir
+würdest	du
+würdest du	mir
+wüsste	ich
+zahl	der
+zehn	Minuten Jahren Uhr Meter Jahre
+zehn minuten	da
+zeichen	der
+zeig	mir mal
+zeige	ich dir mir
+zeige ich	Ihnen
+zeigen	Sie
+zeigen sie	mir
+zeigt	ein die es
+zeit	für zu in ist schon nicht des immer zum hatte im hat wird
+zeit für	eine
+zeit nicht	verstanden
+zeug	daher hält
+zieh	dir
+ziehe	ich
+ziehen	sich Sie wir
+zieht	sich der es die euch
+ziel	ist
+zimmer	ist auf
+zitate	sind
+zog	sie durch er die
+zog durch	die
+zu	tun sein den Hause einem viel haben einer werden machen spät verstehen viele sehen können finden
+zu bett	gehen
+zu diesem	Thema
+zu tun	haben hat
+zu verbergen	hat
+zu wünschen	übrig
+zubereitet	werden
+zueinander	passen
+zuerst	da muss die
+zufrieden	sein mit
+zug	nach ans ab hat zur
+zug ans	Meer
+zug hat	schon
+zug nach	Hause
+zug zur	Arbeit
+zugriff	auf
+zuletzt	lacht
+zum	Beispiel Glück nächsten ersten Geburtstag Schluss Ende Teufel Einsatz Essen Kotzen Arzt Thema Frühstück See Satz
+zum beispiel	die
+zum ersten	Mal
+zum glück	ist nicht habe
+zum letzten	Abschnitt
+zumindest	nicht dann
+zur	Verfügung Arbeit Zeit Sache Seite Auswahl Not nächsten Schau Welt Sicherheit Party Mitte Einkaufsliste Hölle Wehr
+zur einkaufsliste	hinzu
+zurück	in und auf
+zurück in	die
+zusammen	mit
+zwanzig	Minuten Jahren Uhr Prozent
+zwar	nicht
+zwei	Wochen Stunden Jahre Minuten Seiten Jahren bis der Kinder mal verschiedene Sekunden Komma ist von Flaschen
+zwei bis	drei
+zweifel	sind
+zweitausendeinundzwanzig	in
+zweite	Chance
+zweiten	Wort
+zweites	Mal
+zwingend	erforderlich
+zwischen	den zwei einem einer beiden
+zwölf	Uhr
+zählt	nicht nur
+zähne	geputzt
+ähnlich	wie
+älter	als aussieht
+ändert	sich
+änderungen	übernommen heute gesehen
+änderungen heute	Abend
+äpfel	mit
+äpfel mit	Birnen
+ärger	mit
+é	mon
+öffentlichen	Dienst
+öffnet	sich
+öffnete	die
+öfter	mal
+üben	wir
+üben wir	aber
+über	die den das eine einen dem meine zehn ihre deine der ein sein Nacht mich so
+über den	Weg Durst
+über die	Bühne
+überall	auf
+überhaupt	nicht noch keinen nichts zu kein in
+überhaupt keinen	Sinn
+überlasse	ich
+überlegt	haben euch
+überprüfen	Sie
+überprüfen sie	Ihre die
+überzeugen	Sie
+übrigens	auch

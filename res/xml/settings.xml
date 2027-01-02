@@ -18,8 +18,17 @@
   </PreferenceCategory>
   <PreferenceCategory android:title="@string/pref_category_suggestions">
     <CheckBoxPreference android:key="suggestions" android:defaultValue="true" android:title="@string/pref_suggestions_title" android:summary="@string/pref_suggestions_summary" />
+    <PreferenceScreen android:title="@string/pref_suggestion_keys">
+      <juloo.keyboard2.prefs.IntSlideBarPreference android:key="suggestions_count_left" android:defaultValue="2" min="0" max="3" android:title="@string/pref_suggestions_count_left" android:summary="%s" />
+      <juloo.keyboard2.prefs.IntSlideBarPreference android:key="suggestions_count_right" android:defaultValue="2" min="0" max="3" android:title="@string/pref_suggestions_count_right" android:summary="%s" />
+      <juloo.keyboard2.prefs.SlideBarPreference android:key="suggestions_key_width" android:defaultValue="3.0" min="1.5" max="4" android:title="@string/pref_suggestions_key_width" android:summary="@string/pref_key_widths" />
+      <juloo.keyboard2.prefs.IntSlideBarPreference android:key="suggestions_text_percent" android:defaultValue="80" min="40" max="120" android:title="@string/pref_suggestions_text_size" android:summary="%s%%" />
+      <juloo.keyboard2.prefs.SlideBarPreference android:key="suggestions_offset_left" android:defaultValue="0.0" min="0" max="3" android:title="@string/pref_suggestions_offset_left" android:summary="@string/pref_key_widths" />
+      <juloo.keyboard2.prefs.SlideBarPreference android:key="suggestions_offset_right" android:defaultValue="0.0" min="0" max="3" android:title="@string/pref_suggestions_offset_right" android:summary="@string/pref_key_widths" />
+    </PreferenceScreen>
     <CheckBoxPreference android:key="space_bar_auto_complete" android:defaultValue="false" android:title="@string/pref_space_bar_auto_complete_title" android:summary="@string/pref_space_bar_auto_complete_summary" />
     <CheckBoxPreference android:key="suggestions_add_space" android:defaultValue="true" android:title="@string/pref_suggestions_add_space_title" android:summary="@string/pref_suggestions_add_space_summary" />
+    <CheckBoxPreference android:key="german_context" android:defaultValue="true" android:title="@string/pref_german_context_title" android:summary="@string/pref_german_context_summary" />
   </PreferenceCategory>
   <PreferenceCategory android:title="@string/pref_category_typing">
     <ListPreference android:key="swipe_dist" android:defaultValue="15" android:entries="@array/pref_swipe_dist_entries" android:entryValues="@array/pref_swipe_dist_values" android:title="@string/pref_swipe_dist_title" android:summary="@string/pref_swipe_dist_summary" />
