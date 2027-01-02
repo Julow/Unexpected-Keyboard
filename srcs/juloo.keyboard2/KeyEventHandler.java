@@ -142,12 +142,9 @@ public final class KeyEventHandler
   {
     if (add_space_after)
       text = text + " ";
-    String old = _typedword.get();
     int cur_rel = _typedword.cursor_relative();
     replace_surrounding_text(_recv.getCurrentInputConnection(),
-        old.length() + cur_rel, -cur_rel, text, add_space_after);
-    last_replaced_word = old;
-    last_replacement_word_len = text.length();
+        _typedword.get().length() + cur_rel, -cur_rel, text, add_space_after);
     _next_last_action = LastAction.SUGGESTION_ENTERED;
   }
 
@@ -298,13 +295,6 @@ public final class KeyEventHandler
     return !text.isEmpty();
   }
 
-  void replace_surrounding_text(int remove_before, int remove_after,
-      String new_text)
-  {
-    replace_surrounding_text(_recv.getCurrentInputConnection(),
-        remove_before, remove_after, new_text, false);
-  }
-
   private void replace_surrounding_text(InputConnection conn, int remove_before,
       int remove_after, String new_text, boolean suggestion_with_space)
   {
@@ -373,7 +363,7 @@ public final class KeyEventHandler
       case FORWARD_DELETE_WORD: send_key_down_up(KeyEvent.KEYCODE_FORWARD_DEL, KeyEvent.META_CTRL_ON | KeyEvent.META_CTRL_LEFT_ON); break;
       case SELECTION_CANCEL: cancel_selection(); break;
       case SPACE_BAR: handle_space_bar(); break;
-      case BACKSPACE: handle_backspace(); break;
+      case BACKSPACE: send_key_down_up(KeyEvent.KEYCODE_DEL); break;
     }
   }
 
@@ -605,14 +595,6 @@ public final class KeyEventHandler
       _recv.selection_state_changed(false);
   }
 
-  /** The word that was replaced by a suggestion when the last action was to
-      enter a suggestion (with the space bar or the candidates view) or [null]
-      otherwise. */
-  String last_replaced_word = null;
-  /** Length of the text before the cursor that should be replaced by
-      backspace. */
-  int last_replacement_word_len = 0;
-
   /** Implement autocorrect when enabled in the settings. */
   void handle_space_bar()
   {
@@ -630,22 +612,6 @@ public final class KeyEventHandler
       }
     }
     send_text(" ");
-  }
-
-  /** Undo the last autocorrect. */
-  void handle_backspace()
-  {
-    if (_last_action == LastAction.SUGGESTION_ENTERED
-        && last_replaced_word != null)
-    {
-      replace_surrounding_text(last_replacement_word_len, 0, last_replaced_word + " ");
-      last_replaced_word = null;
-      _next_last_action = LastAction.SUGGESTION_UNDO;
-    }
-    else
-    {
-      send_key_down_up(KeyEvent.KEYCODE_DEL);
-    }
   }
 
   public static interface IReceiver extends Suggestions.Callback
