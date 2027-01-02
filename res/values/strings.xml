@@ -35,6 +35,8 @@
     <string name="pref_extra_keys_internal">Select keys to add to the keyboard</string>
     <string name="pref_category_suggestions">Suggestions</string>
     <string name="pref_suggestions_title">Suggestions</string>
+    <string name="pref_adaptive_taps_title">Adaptive taps</string>
+    <string name="pref_adaptive_taps_summary">Learn where you tap on each key and move key borders to match. Stays on this device</string>
     <string name="pref_suggestions_summary">Enable word completion and spell checking</string>
     <string name="pref_space_bar_auto_complete_title">Autocomplete with the space bar</string>
     <string name="pref_space_bar_auto_complete_summary">Enter the best suggestion by pressing space</string>
