@@ -114,6 +114,7 @@ public class Keyboard2 extends InputMethodService
     _keyboard_container_view = (ViewGroup)inflate_view(R.layout.keyboard);
     _keyboard_layout_view = (Keyboard2View)_keyboard_container_view.findViewById(R.id.keyboard_view);
     _candidates_view = (CandidatesView)_keyboard_container_view.findViewById(R.id.candidates_view);
+    _keyboard_layout_view.setCandidatesView(_candidates_view);
   }
 
   InputMethodManager get_imm()
@@ -135,6 +136,7 @@ public class Keyboard2 extends InputMethodService
       dict_name = (_config.device_locales.default_ != null) ?
         _config.device_locales.default_.dictionary : null;
     _dictionaries.set_current_dictionary(_config, dict_name);
+    _suggestions.configure_learning(this);
   }
 
   /** Remember and apply the dictionary chosen by the user for the current
@@ -150,8 +152,7 @@ public class Keyboard2 extends InputMethodService
   {
     boolean should_show =
       _config.suggestions
-      && _config.editor_config.should_show_candidates_view
-      && !_config.split_layout;
+      && _config.editor_config.should_show_candidates_view;
     if (should_show)
     {
       _candidates_view.refresh_config(_config);
@@ -166,6 +167,7 @@ public class Keyboard2 extends InputMethodService
   {
     int prev_theme = _config.theme;
     _config.refresh(getResources(), _foldStateTracker.isUnfolded(), _dictionaries);
+    _config.refresh_layout_group(this);
     refresh_current_dictionary();
     // Refreshing the theme config requires re-creating the views
     if (prev_theme != _config.theme)
@@ -220,7 +222,7 @@ public class Keyboard2 extends InputMethodService
   @Override
   public void onStartInputView(EditorInfo info, boolean restarting)
   {
-    _config.editor_config.refresh(info, getResources());
+    _config.editor_config.refresh(info, getResources(), restarting);
     refresh_config();
     _config.refresh_special_layout(getResources());
     set_layout(_config.current_layout());
@@ -331,6 +333,7 @@ public class Keyboard2 extends InputMethodService
   public void onFinishInputView(boolean finishingInput)
   {
     super.onFinishInputView(finishingInput);
+    _keyeventhandler.finished();
     _keyboard_layout_view.reset();
   }
 
@@ -440,9 +443,7 @@ public class Keyboard2 extends InputMethodService
           break;
 
         case ACTION:
-          InputConnection conn = getCurrentInputConnection();
-          if (conn != null)
-            conn.performEditorAction(_config.editor_config.actionId);
+          _keyeventhandler.editor_action();
           break;
 
         case SWITCH_FORWARD:
@@ -510,6 +511,9 @@ public class Keyboard2 extends InputMethodService
     public void set_suggestions(Suggestions suggestions)
     {
       _candidates_view.set_candidates(suggestions);
+      // Moving the cursor by tapping the editor doesn't trigger a key redraw.
+      if (_config.split_layout)
+        _keyboard_layout_view.invalidate();
     }
 
     public String provide_stateful_key_symbol(KeyValue.Stateful q)

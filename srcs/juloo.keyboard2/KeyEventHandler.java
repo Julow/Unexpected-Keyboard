@@ -9,6 +9,7 @@ import android.view.inputmethod.ExtractedText;
 import android.view.inputmethod.ExtractedTextRequest;
 import android.view.inputmethod.InputConnection;
 import java.util.Iterator;
+import juloo.keyboard2.suggestions.PersonalDictionary;
 import juloo.keyboard2.suggestions.Suggestions;
 
 public final class KeyEventHandler
@@ -20,6 +21,7 @@ public final class KeyEventHandler
   IReceiver _recv;
   Autocapitalisation _autocap;
   Suggestions _suggestions;
+  private boolean _macro_key;
   CurrentlyTypedWord _typedword;
   /** State of the system modifiers. It is updated whether a modifier is down
       or up and a corresponding key event is sent. */
@@ -52,18 +54,29 @@ public final class KeyEventHandler
   {
     InputConnection ic = _recv.getCurrentInputConnection();
     _autocap.started(_config, ic);
-    _typedword.started(_config, ic);
     _suggestions.started();
+    _typedword.context = _suggestions.use_context() ? "" : null;
+    _typedword.started(_config, ic);
     _move_cursor_force_fallback =
       _config.editor_config.should_move_cursor_force_fallback;
     _last_action = null;
+  }
+
+  void finished()
+  {
+    _typedword.finished();
+    _suggestions.finished();
   }
 
   /** Selection has been updated. */
   public void selection_updated(int oldSelStart, int newSelStart, int newSelEnd)
   {
     _autocap.selection_updated(oldSelStart, newSelStart);
+    boolean moved = newSelStart != newSelEnd || newSelStart != _typedword._cursor;
     _typedword.selection_updated(oldSelStart, newSelStart, newSelEnd);
+    // A remote editor can flush its local buffer without moving the remote caret.
+    if (moved && !_typedword._typed_at_end)
+      _suggestions.reset_learning();
   }
 
   /** A key is being pressed. There will not necessarily be a corresponding
@@ -109,8 +122,8 @@ public final class KeyEventHandler
     update_meta_state(mods);
     switch (key.getKind())
     {
-      case Char: send_text(String.valueOf(key.getChar())); break;
-      case String: send_text(key.getString()); break;
+      case Char: send_text(String.valueOf(key.getChar()), true); break;
+      case String: send_text(key.getString(), true); break;
       case Event: _recv.handle_event_key(key.getEvent()); break;
       case Keyevent: send_key_down_up(key.getKeyevent()); break;
       case Modifier: break;
@@ -133,6 +146,9 @@ public final class KeyEventHandler
   @Override
   public void suggestion_entered(String text)
   {
+    // A completion key can be empty after moving to a different word.
+    if (text.isEmpty())
+      return;
     suggestion_entered(text,
         _config.suggestions_add_space && _typedword.is_eol());
     _last_action = _next_last_action;
@@ -142,11 +158,14 @@ public final class KeyEventHandler
   {
     if (add_space_after)
       text = text + " ";
-    String old = _typedword.get();
+    String word = _typedword.get();
     int cur_rel = _typedword.cursor_relative();
-    replace_surrounding_text(old.length() + cur_rel, -cur_rel, text);
-    last_replaced_word = old;
-    last_replacement_word_len = text.length();
+    _suggestions.reset_learning();
+    // RDP may only have the tail of the word. Leave the prefix in place.
+    boolean append = _typedword.remote_word_at_end() && !word.isEmpty() && text.startsWith(word);
+    if (!append || text.length() > word.length())
+      replace_surrounding_text(append ? 0 : word.length() + cur_rel, -cur_rel,
+          append ? text.substring(word.length()) : text, add_space_after);
     _next_last_action = LastAction.SUGGESTION_ENTERED;
   }
 
@@ -159,13 +178,19 @@ public final class KeyEventHandler
   @Override
   public void currently_typed_word(String word)
   {
-    _suggestions.currently_typed_word(word);
+    if (!_typedword._typed_at_end && !word.isEmpty())
+      _suggestions.reset_learning();
+    _suggestions.currently_typed_word(word, _typedword.context);
   }
 
+  @Override
   public void dictionary_changed()
   {
     // Refresh the suggestions immediately after dictionary changed.
-    _suggestions.currently_typed_word(_typedword.get());
+    boolean enabled = _suggestions.use_context();
+    if (enabled != (_typedword.context != null))
+      _typedword.context = enabled ? "" : null;
+    currently_typed_word(_typedword.get());
   }
 
   public void layout_changed(KeyboardData l)
@@ -253,11 +278,18 @@ public final class KeyEventHandler
   void send_keyevent(int eventAction, int eventCode, int metaState)
   {
     InputConnection conn = _recv.getCurrentInputConnection();
+    boolean enter = eventCode == KeyEvent.KEYCODE_ENTER && eventAction == KeyEvent.ACTION_DOWN;
+    PersonalDictionary active = enter ? learning_input(conn, true, true) : null;
+    boolean shift = eventCode == KeyEvent.KEYCODE_SHIFT_LEFT || eventCode == KeyEvent.KEYCODE_SHIFT_RIGHT;
+    if (eventCode != KeyEvent.KEYCODE_ENTER && !shift)
+      _suggestions.reset_learning();
     if (conn == null)
       return;
-    conn.sendKeyEvent(new KeyEvent(1, 1, eventAction, eventCode, 0,
+    boolean sent = conn.sendKeyEvent(new KeyEvent(1, 1, eventAction, eventCode, 0,
           metaState, KeyCharacterMap.VIRTUAL_KEYBOARD, 0,
           KeyEvent.FLAG_SOFT_KEYBOARD | KeyEvent.FLAG_KEEP_TOUCH_MODE));
+    if (active != null)
+      confirmed(active, sent, "\n", _typedword.get());
     if (eventAction == KeyEvent.ACTION_UP)
     {
       _autocap.event_sent(eventCode, metaState);
@@ -267,26 +299,92 @@ public final class KeyEventHandler
 
   void send_text(String text)
   {
+    send_text(text, false);
+  }
+
+  void editor_action()
+  {
     InputConnection conn = _recv.getCurrentInputConnection();
+    PersonalDictionary active = learning_input(conn, true, true);
+    boolean sent = conn != null && conn.performEditorAction(_config.editor_config.actionId);
+    if (active != null)
+      confirmed(active, sent, "\n", _typedword.get());
+    if (sent)
+      _typedword.remote_line_ended();
+  }
+
+  private void confirmed(PersonalDictionary active, boolean sent, String text, String completed)
+  {
+    if (!sent)
+      _suggestions.reset_learning();
+    else if (active != null && active == _suggestions.personal())
+      active.typed(text, completed, _config.current_dictionary, _config.editor_config.transient_input_buffer);
+  }
+
+  private PersonalDictionary learning_input(InputConnection conn, boolean from_key, boolean boundary)
+  {
+    PersonalDictionary active = _suggestions.personal();
+    if (active == null)
+      return null;
+    if (!from_key || _macro_key || conn == null || conn != _typedword._ic
+        || _typedword._refresh_pending || _typedword.is_selection_not_empty()
+        || _typedword.cursor_relative() != 0
+        || (boundary && !_config.editor_config.check_learning_text(
+            conn.getTextBeforeCursor(CurrentlyTypedWord.CONTEXT_LENGTH, 0))))
+    {
+      _suggestions.reset_learning();
+      return null;
+    }
+    return active;
+  }
+
+  private void send_text(String text, boolean from_key)
+  {
+    InputConnection conn = _recv.getCurrentInputConnection();
+    PersonalDictionary active = learning_input(conn, from_key, PersonalDictionary.separator(text));
     if (conn == null)
       return;
     _autocap.typed(text);
+    String completed = active != null && (text.length() != 1 || !Character.isLetter(text.charAt(0)))
+        ? _typedword.get() : null;
     _typedword.typed(text);
-    conn.commitText(text, 1);
+    confirmed(active, conn.commitText(text, 1), text, completed);
+  }
+
+  /** Closing punctuation is only a potential boundary until whitespace follows. */
+  public static boolean closes_word(String text)
+  {
+    for (int i = 0; i < text.length(); i++)
+    {
+      char c = text.charAt(i);
+      if (".,;:!?…‥⁇⁈⁉‼。！？、，：；،؛؟".indexOf(c) < 0
+          && Character.getType(c) != Character.END_PUNCTUATION)
+        return false;
+    }
+    return !text.isEmpty();
   }
 
   void replace_surrounding_text(int remove_before, int remove_after,
-      String new_text)
+      String new_text, boolean suggestion_with_space)
   {
     InputConnection conn = _recv.getCurrentInputConnection();
     if (conn == null)
       return;
     conn.beginBatchEdit();
-    conn.deleteSurroundingText(remove_before, remove_after);
-    conn.commitText(new_text, 1);
-    _typedword.remove_surrounding_text(remove_before, remove_after);
-    _typedword.typed(new_text);
-    conn.endBatchEdit();
+    try
+    {
+      boolean deleted = (remove_before != 0 || remove_after != 0)
+          && conn.deleteSurroundingText(remove_before, remove_after);
+      boolean committed = conn.commitText(new_text, 1);
+      if (deleted)
+        _typedword.remove_surrounding_text(remove_before, remove_after);
+      if (committed)
+        _typedword.typed(new_text, suggestion_with_space);
+    }
+    finally
+    {
+      conn.endBatchEdit();
+    }
   }
 
   /** See {!InputConnection.performContextMenuAction}. */
@@ -319,6 +417,8 @@ public final class KeyEventHandler
   @SuppressLint("InlinedApi")
   void handle_editing_key(KeyValue.Editing ev)
   {
+    if (ev != KeyValue.Editing.SPACE_BAR)
+      _suggestions.reset_learning();
     switch (ev)
     {
       case COPY: if(_typedword.is_selection_not_empty()) send_context_menu_action(android.R.id.copy); break;
@@ -336,7 +436,7 @@ public final class KeyEventHandler
       case FORWARD_DELETE_WORD: send_key_down_up(KeyEvent.KEYCODE_FORWARD_DEL, KeyEvent.META_CTRL_ON | KeyEvent.META_CTRL_LEFT_ON); break;
       case SELECTION_CANCEL: cancel_selection(); break;
       case SPACE_BAR: handle_space_bar(); break;
-      case BACKSPACE: handle_backspace(); break;
+      case BACKSPACE: send_key_down_up(KeyEvent.KEYCODE_DEL); break;
     }
   }
 
@@ -357,6 +457,7 @@ public final class KeyEventHandler
   /** [r] might be negative, in which case the direction is reversed. */
   void handle_slider(KeyValue.Slider s, int r, boolean key_down)
   {
+    _suggestions.reset_learning();
     switch (s)
     {
       case Cursor_left: move_cursor(-r); break;
@@ -504,8 +605,14 @@ public final class KeyEventHandler
       }
       else
       {
-        key_down(kv, false);
-        key_up(kv, mods);
+        boolean was_macro = _macro_key;
+        _macro_key = true;
+        try
+        {
+          key_down(kv, false);
+          key_up(kv, mods);
+        }
+        finally { _macro_key = was_macro; }
         mods = Pointers.Modifiers.EMPTY;
       }
       should_delay = wait_after_macro_key(kv);
@@ -568,18 +675,11 @@ public final class KeyEventHandler
       _recv.selection_state_changed(false);
   }
 
-  /** The word that was replaced by a suggestion when the last action was to
-      enter a suggestion (with the space bar or the candidates view) or [null]
-      otherwise. */
-  String last_replaced_word = null;
-  /** Length of the text before the cursor that should be replaced by
-      backspace. */
-  int last_replacement_word_len = 0;
-
   /** Implement autocorrect when enabled in the settings. */
   void handle_space_bar()
   {
     if (_config.space_bar_auto_complete && _suggestions.count > 0
+        && !_suggestions.manual_only
         && !_typedword.is_selection_not_empty()
         && _typedword.cursor_relative() == 0
         && _last_action == LastAction.OTHER)
@@ -592,23 +692,7 @@ public final class KeyEventHandler
         return;
       }
     }
-    send_text(" ");
-  }
-
-  /** Undo the last autocorrect. */
-  void handle_backspace()
-  {
-    if (_last_action == LastAction.SUGGESTION_ENTERED
-        && last_replaced_word != null)
-    {
-      replace_surrounding_text(last_replacement_word_len, 0, last_replaced_word + " ");
-      last_replaced_word = null;
-      _next_last_action = LastAction.SUGGESTION_UNDO;
-    }
-    else
-    {
-      send_key_down_up(KeyEvent.KEYCODE_DEL);
-    }
+    send_text(" ", true);
   }
 
   public static interface IReceiver extends Suggestions.Callback

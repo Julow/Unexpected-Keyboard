@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+  <string name="pairing_search">Search for new devices</string>
+  <string name="pairing_searching">Searching for nearby devices…</string>
+  <string name="pairing_settings">Open Bluetooth settings</string>
+  <string name="pairing_send">Send to %1$s</string>
+  <string name="pairing_pair_send">Pair and send to %1$s</string>
+  <string name="pairing_wait">Pairing with %1$s…</string>
+  <string name="pairing_failed">Couldn’t connect to a device. Check Bluetooth settings and try again.</string>
+</resources>

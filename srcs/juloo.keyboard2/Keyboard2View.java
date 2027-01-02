@@ -5,6 +5,7 @@ import android.content.ContextWrapper;
 import android.graphics.Canvas;
 import android.graphics.Insets;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.inputmethodservice.InputMethodService;
@@ -19,11 +20,17 @@ import android.view.WindowManager;
 import android.view.WindowMetrics;
 import java.util.Arrays;
 import java.util.List;
+import juloo.keyboard2.suggestions.CandidatesView;
+import juloo.keyboard2.suggestions.SuggestionLayout;
 
 public class Keyboard2View extends View
   implements View.OnTouchListener, Pointers.IPointerEventHandler
 {
   private KeyboardData _keyboard;
+  private CandidatesView _candidates;
+  private SuggestionLayout _suggestion_layout;
+  private float _suggestion_height;
+  private float _measured_rows;
 
   /** The key holding the shift key is used to set shift state from
       autocapitalisation. */
@@ -54,6 +61,23 @@ public class Keyboard2View extends View
   private Theme.Computed _tc;
 
   private static RectF _tmpRect = new RectF();
+
+  private static final Path EDIT_PENCIL = new Path();
+  static
+  {
+    // A filled pencil in a 20 by 20 box, independent of the label font.
+    EDIT_PENCIL.moveTo(0, 20);
+    EDIT_PENCIL.lineTo(1, 15);
+    EDIT_PENCIL.lineTo(13, 3);
+    EDIT_PENCIL.lineTo(17, 7);
+    EDIT_PENCIL.lineTo(5, 19);
+    EDIT_PENCIL.close();
+    EDIT_PENCIL.moveTo(14, 2);
+    EDIT_PENCIL.lineTo(16, 0);
+    EDIT_PENCIL.lineTo(20, 4);
+    EDIT_PENCIL.lineTo(18, 6);
+    EDIT_PENCIL.close();
+  }
 
   enum Vertical
   {
@@ -102,6 +126,11 @@ public class Keyboard2View extends View
     setSystemUiVisibility(uiFlags);
   }
 
+  void setCandidatesView(CandidatesView candidates)
+  {
+    _candidates = candidates;
+  }
+
   public void setKeyboard(KeyboardData kw)
   {
     _keyboard = kw;
@@ -115,8 +144,16 @@ public class Keyboard2View extends View
   {
     _mods = Pointers.Modifiers.EMPTY;
     _pointers.clear();
-    requestLayout();
+    refresh_geometry();
     invalidate();
+  }
+
+  /** A layout or preference change can affect spacing and paints at the same size. */
+  public void refresh_geometry()
+  {
+    _suggestion_layout = null;
+    _measured_rows = Float.NaN;
+    requestLayout();
   }
 
   void set_fake_ptr_latched(KeyboardData.Key key, KeyValue kv, boolean latched,
@@ -225,7 +262,7 @@ public class Keyboard2View extends View
 
   private KeyboardData.Row getRowAtPosition(float ty)
   {
-    float y = _config.marginTop;
+    float y = _config.marginTop + _suggestion_height;
     if (ty < y)
       return null;
     for (KeyboardData.Row row : _keyboard.rows)
@@ -268,21 +305,39 @@ public class Keyboard2View extends View
     int width = dm.widthPixels;
     _marginLeft = Math.max(_config.horizontal_margin, _insets_left);
     _marginRight = Math.max(_config.horizontal_margin, _insets_right);
-    _marginBottom = _config.margin_bottom + _insets_bottom;
-    _keyWidth = (width - _marginLeft - _marginRight) / _keyboard.keysWidth;
-    _tc = new Theme.Computed(_theme, _config, _keyWidth, _keyboard);
+    float bottom = _config.margin_bottom + _insets_bottom;
+    float keyWidth = (width - _marginLeft - _marginRight) / _keyboard.keysWidth;
+    boolean visible = _candidates != null && _candidates.getVisibility() == VISIBLE;
+    if (visible && _suggestion_layout == null)
+      _suggestion_layout = new SuggestionLayout(_keyboard, _config.suggestions_count_left,
+          _config.suggestions_count_right, _config.suggestions_key_width,
+          _config.suggestions_offset_left, _config.suggestions_offset_right,
+          _config.emoji_dictionary != null);
+    float suggestionRows = visible ? _suggestion_layout.height : 0;
+    float rows = _keyboard.keysHeight + suggestionRows;
+    if (_tc == null || rows != _measured_rows || keyWidth != _keyWidth || bottom != _marginBottom)
+    {
+      _measured_rows = rows;
+      _keyWidth = keyWidth;
+      _marginBottom = bottom;
+      _tc = new Theme.Computed(_theme, _config, _keyWidth, rows, _marginBottom);
+    }
+    _suggestion_height = suggestionRows * _tc.row_height;
+    if (_candidates != null)
+      _candidates.set_geometry(this, visible ? _suggestion_layout : null, _tc, _marginLeft,
+          width - _marginRight, _keyWidth);
     // Compute the size of labels based on the width or the height of keys. The
     // margin around keys is taken into account. Keys normal aspect ratio is
     // assumed to be 3/2 for a 10 columns layout. It's generally more, the
     // width computation is useful when the keyboard is unusually high.
     float labelBaseSize = Math.min(
-        _tc.row_height - _tc.vertical_margin,
+        _tc.keyHeight(1f),
         (width / 10 - _tc.horizontal_margin) * 3/2
         ) * _config.characterSize;
     _mainLabelSize = labelBaseSize * _config.labelTextSize;
     _subLabelSize = labelBaseSize * _config.sublabelTextSize;
     int height =
-      (int)(_tc.row_height * _keyboard.keysHeight
+      (int)(_tc.row_height * rows
           + _config.marginTop + _marginBottom);
     setMeasuredDimension(width, height);
   }
@@ -351,12 +406,12 @@ public class Keyboard2View extends View
               _tc.keyboard_background_paint);
     }
 
-    float y = _tc.margin_top;
+    float y = _tc.margin_top + _suggestion_height;
     for (KeyboardData.Row row : _keyboard.rows)
     {
       y += row.shift * _tc.row_height;
       float x = _marginLeft + _tc.margin_left;
-      float keyH = row.height * _tc.row_height - _tc.vertical_margin;
+      float keyH = _tc.keyHeight(row.height);
       for (KeyboardData.Key k : row.keys)
       {
         x += k.shift * _keyWidth;
@@ -393,6 +448,38 @@ public class Keyboard2View extends View
   public void onDetachedFromWindow()
   {
     super.onDetachedFromWindow();
+  }
+
+  /** Unlike transparent in-layout shortcuts, these suggestions use the
+      frames, pressed colors and font of regular keys. */
+  public void drawSuggestion(Canvas canvas, String word, int width, int height,
+      boolean pressed, boolean editable)
+  {
+    Theme.Computed.Key key = pressed ? _tc.key_activated : _tc.key;
+    drawKeyFrame(canvas, 0, 0, width, height, key);
+    Paint paint = key.label_paint(false, pressed ? _theme.pressedColor : _theme.labelColor,
+        _mainLabelSize * _config.suggestions_text_scale);
+    float center = width / 2f;
+    float available = width;
+    if (editable)
+    {
+      float size = Math.min(height * .32f, width * .17f);
+      float inset = size * .32f;
+      float right = width - inset - size;
+      canvas.save();
+      canvas.translate(right, inset);
+      canvas.scale(size / 20, size / 20);
+      canvas.drawPath(EDIT_PENCIL, paint);
+      canvas.restore();
+      // Keep short labels centered. Longer ones can use all space to the left.
+      available = 2 * right - width;
+      if (paint.measureText(word) + 2 * _config.keyPadding > available)
+      {
+        available = right;
+        center = right / 2;
+      }
+    }
+    KeyLabel.draw(canvas, paint, word, center, 0, available, height, _config.keyPadding);
   }
 
   /** Draw borders and background of the key. */

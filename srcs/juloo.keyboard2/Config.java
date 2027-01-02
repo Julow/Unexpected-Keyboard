@@ -1,10 +1,12 @@
 package juloo.keyboard2;
 
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.util.DisplayMetrics;
 import android.util.TypedValue;
+import androidx.core.math.MathUtils;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -13,7 +15,9 @@ import juloo.cdict.Cdict;
 import juloo.keyboard2.dict.Dictionaries;
 import juloo.keyboard2.prefs.CustomExtraKeysPreference;
 import juloo.keyboard2.prefs.ExtraKeysPreference;
+import juloo.keyboard2.prefs.LayoutGroupsPreference;
 import juloo.keyboard2.prefs.LayoutsPreference;
+import juloo.keyboard2.suggestions.GermanModel;
 
 public final class Config extends ConfigPrefs
 {
@@ -38,6 +42,8 @@ public final class Config extends ConfigPrefs
   // From preferences
   /** [null] represent the [system] layout. */
   public List<KeyboardData> layouts;
+  private final LayoutGroups _groups = new LayoutGroups();
+  private SharedPreferences _layout_selections;
   public boolean show_numpad = false;
   public float swipe_dist_px;
   public float slide_step_px;
@@ -54,6 +60,7 @@ public final class Config extends ConfigPrefs
   public int keyOpacity; // 0 - 255
   public int keyActivatedOpacity; // 0 - 255
   public float characterSize; // Ratio
+  public float suggestions_text_scale;
   public int theme; // Values are R.style.*
   public boolean clipboard_history_enabled;
 
@@ -67,6 +74,7 @@ public final class Config extends ConfigPrefs
   public DeviceLocales device_locales = null;
   public Cdict current_dictionary = null; // Might be 'null'.
   public Cdict emoji_dictionary = null; // Might be 'null'.
+  public GermanModel german_model;
   public String current_dictionary_name = null; // Internal name for the current dictionary
   /** Whether to show the dictionary switching button in the candidates view. */
   public boolean should_show_dictionary_switch = false;
@@ -107,6 +115,10 @@ public final class Config extends ConfigPrefs
   public void refresh(Resources res, Boolean foldableUnfolded, Dictionaries dicts)
   {
     load(_prefs);
+    if (!german_context || !suggestions)
+      german_model = null;
+    else if (german_model == null)
+      german_model = GermanModel.load(res);
     DisplayMetrics dm = res.getDisplayMetrics();
     orientation_landscape = res.getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
     foldable_unfolded = foldableUnfolded;
@@ -154,6 +166,12 @@ public final class Config extends ConfigPrefs
           horizontal_margin_portrait_unfolded, horizontal_margin_landscape_unfolded));
     float characterSizeScale = orientation_landscape ? 1.25f : 1.f;
     characterSize = character_size * characterSizeScale;
+    suggestions_count_left = MathUtils.clamp(suggestions_count_left, 0, 3);
+    suggestions_count_right = MathUtils.clamp(suggestions_count_right, 0, 3);
+    suggestions_key_width = MathUtils.clamp(suggestions_key_width, 1.5f, 4f);
+    suggestions_offset_left = MathUtils.clamp(suggestions_offset_left, 0f, 3f);
+    suggestions_offset_right = MathUtils.clamp(suggestions_offset_right, 0f, 3f);
+    suggestions_text_scale = MathUtils.clamp(suggestions_text_percent, 40, 120) / 100f;
     theme = getThemeId(res, super.theme);
     extra_keys_param = ExtraKeysPreference.get_extra_keys(_prefs);
     extra_keys_custom = CustomExtraKeysPreference.get(_prefs);
@@ -171,7 +189,22 @@ public final class Config extends ConfigPrefs
     }
   }
 
+  /** Number of visible word slots, excluding emoji. */
+  public int suggestion_count()
+  {
+    return suggestions_count_left + suggestions_count_right;
+  }
+
   /** Current layout. */
+
+  void refresh_layout_group(Context context)
+  {
+    _layout_selections = app_layouts_enabled
+        ? LayoutGroupsPreference.selections(context) : null;
+    _groups.refresh(LayoutGroupsPreference.read(app_layouts_enabled ? _prefs : null),
+        app_layouts_enabled ? editor_config.packageName : null, layouts.size(),
+        wide_screen, LayoutGroupsPreference.read(_layout_selections));
+  }
 
   public void refresh_device_locale(Resources res, DeviceLocales locs)
   {
@@ -214,17 +247,22 @@ public final class Config extends ConfigPrefs
 
   public int current_layout_index()
   {
-    return (wide_screen)
-            ? _current_layout_id_wide : _current_layout_id_narrow;
+    return _groups.current(wide_screen
+        ? _current_layout_id_wide : _current_layout_id_narrow);
   }
 
   public void set_current_layout(int l)
   {
+    _current_special_layout = null;
+    if (_groups.select_for_app(l))
+    {
+      LayoutGroupsPreference.write(_layout_selections, _groups.selections());
+      return;
+    }
     if (wide_screen)
       _current_layout_id_wide = l;
     else
       _current_layout_id_narrow = l;
-    _current_special_layout = null;
     SharedPreferences.Editor e = _prefs.edit();
     e.putInt("current_layout_portrait", _current_layout_id_narrow);
     e.putInt("current_layout_landscape", _current_layout_id_wide);
@@ -234,7 +272,8 @@ public final class Config extends ConfigPrefs
   public void incr_current_layout(int delta)
   {
     int s = layouts.size();
-    set_current_layout((current_layout_index() + delta + s) % s);
+    if (s > 0)
+      set_current_layout(_groups.next(current_layout_index(), delta, s));
   }
 
   public void set_special_layout(KeyboardData l)
@@ -362,6 +401,7 @@ public final class Config extends ConfigPrefs
     public void key_up(KeyValue value, Pointers.Modifiers mods);
     public void mods_changed(Pointers.Modifiers mods);
     public void suggestion_entered(String text);
+    public default void dictionary_changed() {}
   }
 
   /** Config migrations. */

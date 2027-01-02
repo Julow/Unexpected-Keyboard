@@ -2,9 +2,11 @@ package juloo.keyboard2.dict;
 
 import android.content.res.Resources;
 import android.util.Base64;
+import java.io.IOException;
 import java.security.MessageDigest;
 import java.util.Arrays;
 import juloo.keyboard2.R;
+import juloo.keyboard2.Utils;
 
 /** Access arrays in [dictionaries.xml]. */
 public class SupportedDictionaries
@@ -24,7 +26,7 @@ public class SupportedDictionaries
     _res = res;
   }
 
-  public static SupportedDictionaries get(Resources res)
+  public static synchronized SupportedDictionaries get(Resources res)
   {
     if (_cached == null)
       _cached = new SupportedDictionaries(res);
@@ -53,11 +55,17 @@ public class SupportedDictionaries
     return (i >= 0) ? names[i] : dict_name;
   }
 
-  /** Return the name of the dictionary if it is known, [null] otherwise. */
-  public String find_by_checksum(byte[] data) throws Exception
+  public String find_by_checksum(byte[] data) throws IOException
   {
-    String hash = Base64.encodeToString(
-        MessageDigest.getInstance("SHA-256").digest(data), Base64.NO_WRAP);
+    MessageDigest digest = Utils.sha256();
+    digest.update(data);
+    return find_by_checksum(digest);
+  }
+
+  /** Return the name of the dictionary if it is known, [null] otherwise. */
+  public String find_by_checksum(MessageDigest digest)
+  {
+    String hash = Base64.encodeToString(digest.digest(), Base64.NO_WRAP);
     String[] hashes = get_sha256s();
     for (int i = 0; i < hashes.length; i++)
       if (hashes[i].equals(hash))
@@ -72,7 +80,7 @@ public class SupportedDictionaries
     return _sizes;
   }
 
-  String[] get_sha256s()
+  synchronized String[] get_sha256s()
   {
     if (_sha256 == null)
       _sha256 = _res.getStringArray(R.array.dictionaries_sha256);

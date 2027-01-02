@@ -2,10 +2,10 @@ package juloo.keyboard2.dict;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.content.res.Resources;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
@@ -13,21 +13,25 @@ import java.util.TreeMap;
 import juloo.cdict.Cdict;
 import juloo.keyboard2.Config;
 import juloo.keyboard2.DirectBootAwarePreferences;
-import juloo.keyboard2.Logs;
 import juloo.keyboard2.Utils;
 
 /** Manage and load installed dictionaries. */
 public final class Dictionaries
 {
-  public static Dictionaries instance(Context ctx)
+  public static final String SELECTION = "selection:";
+
+  public static SharedPreferences preferences(Context ctx)
+  {
+    return DirectBootAwarePreferences.get_protected_prefs(ctx, "dictionaries");
+  }
+
+  public static synchronized Dictionaries instance(Context ctx)
   {
     if (_instance == null)
     {
       // Device protected storage so the installed dictionaries are known during
       // direct boot, when credential protected storage is locked.
-      SharedPreferences prefs =
-        DirectBootAwarePreferences.get_protected_prefs(ctx, "dictionaries");
-      _instance = new Dictionaries(ctx, prefs);
+      _instance = new Dictionaries(ctx, preferences(ctx));
     }
     return _instance;
   }
@@ -60,7 +64,7 @@ public final class Dictionaries
 
   /** Load an installed dictionary. Return [null] if the requested dictionary
       is not installed or the dictionary couldn't be loaded. */
-  public Cdict[] load(String dict_name)
+  public synchronized Cdict[] load(String dict_name)
   {
     if (_loaded_dictionaries.containsKey(dict_name))
       return _loaded_dictionaries.get(dict_name);
@@ -69,7 +73,17 @@ public final class Dictionaries
     return dict;
   }
 
-  public Set<String> get_installed() { return _installed_dictionaries; }
+  public synchronized Set<String> get_installed()
+  {
+    return new HashSet<>(_installed_dictionaries);
+  }
+
+  public synchronized Set<String> get_missing(Set<String> names)
+  {
+    Set<String> missing = new HashSet<>(names);
+    missing.removeAll(_installed_dictionaries);
+    return missing;
+  }
 
   /** The selected dictionary for the current layout. */
   public String get_selected(Config config)
@@ -85,13 +99,45 @@ public final class Dictionaries
       .apply();
   }
 
-  public void install(String dict_name, byte[] data) throws IOException
+  public synchronized void install(String dict_name, byte[] data) throws IOException
   {
-    FileOutputStream outp = _context.openFileOutput(dict_file_name(dict_name),
-        Context.MODE_PRIVATE);
-    outp.write(data);
-    outp.close();
+    try (FileOutputStream outp = _context.openFileOutput(dict_file_name(dict_name),
+          Context.MODE_PRIVATE))
+    {
+      outp.write(data);
+    }
     set_installed(dict_name);
+  }
+
+  /** Publish verified files together. Never replace a dictionary that was
+      installed while the transfer was awaiting confirmation. */
+  public synchronized Set<String> install_missing(Map<String, File> files,
+      Set<String> additions) throws IOException
+  {
+    Set<String> missing = get_missing(files.keySet());
+    if (!missing.equals(additions))
+      throw new IOException("Dictionary selection changed");
+    if (missing.isEmpty())
+      return missing;
+    Set<String> moved = new HashSet<>();
+    try
+    {
+      for (String name : missing)
+      {
+        File target = get_install_location(name);
+        if (target.exists() || !files.get(name).renameTo(target))
+          throw new IOException("Cannot install dictionary");
+        moved.add(name);
+      }
+      if (!set_installed(moved))
+        throw new IOException("Cannot save installed dictionaries");
+      return moved;
+    }
+    catch (IOException | RuntimeException e)
+    {
+      uninstall(moved);
+      throw e;
+    }
   }
 
   /** Return the absolute path used to store the dictionary with the given
@@ -103,18 +149,31 @@ public final class Dictionaries
 
   /** Declare a dictionary as installed. A dictionary file must exist at the
       path returned by [get_install_location(dict_name)]. */
-  public void set_installed(String dict_name)
+  public synchronized void set_installed(String dict_name)
   {
-    _installed_dictionaries.add(dict_name);
-    _loaded_dictionaries.remove(dict_name);
-    save();
+    set_installed(Collections.singleton(dict_name));
+  }
+
+  private boolean set_installed(Set<String> names)
+  {
+    _installed_dictionaries.addAll(names);
+    _loaded_dictionaries.keySet().removeAll(names);
+    return save();
   }
 
   public void uninstall(String dict_name)
   {
-    _context.deleteFile(dict_file_name(dict_name));
-    _installed_dictionaries.remove(dict_name);
-    _loaded_dictionaries.remove(dict_name);
+    uninstall(Collections.singleton(dict_name));
+  }
+
+  public synchronized void uninstall(Set<String> names)
+  {
+    if (names.isEmpty())
+      return;
+    for (String name : names)
+      _context.deleteFile(dict_file_name(name));
+    _installed_dictionaries.removeAll(names);
+    _loaded_dictionaries.keySet().removeAll(names);
     save();
   }
 
@@ -154,9 +213,9 @@ public final class Dictionaries
     catch (Cdict.ConstructionError e) { return null; }
   }
 
-  void save()
+  boolean save()
   {
-    _shared_prefs.edit()
+    return _shared_prefs.edit()
       .putStringSet(PREF_INSTALLED_DICTS, _installed_dictionaries)
       .commit();
   }
@@ -170,6 +229,6 @@ public final class Dictionaries
   {
     String lang_tag = (config.device_locales.default_ != null) ?
       config.device_locales.default_.lang_tag : "";
-    return "selection:" + lang_tag + "-" + config.current_layout_index();
+    return SELECTION + lang_tag + "-" + config.current_layout_index();
   }
 }

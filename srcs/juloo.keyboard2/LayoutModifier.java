@@ -60,9 +60,10 @@ public final class LayoutModifier
     // Add the bottom row before computing the extra keys
     if (kw.bottom_row)
       kw = kw.insert_row(bottom_row, kw.rows.size());
-    // Split the layout in landscape orientation
+    // The suggestion row replaces the automatic middle column. Keep
+    // completion shortcuts placed explicitly in the user's layout.
     if (globalConfig.split_layout)
-      kw = LayoutLandscapeModifier.transform_to_landscape(kw);
+      kw = LayoutLandscapeModifier.transform_to_landscape(kw, false);
     // Compose keys to add to the layout
     // 'extra_keys_keyset' reflects changes made to 'extra_keys'
     Set<KeyValue> extra_keys_keyset = extra_keys.keySet();

@@ -3,6 +3,7 @@ package juloo.keyboard2;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Build.VERSION;
+import android.os.UserManager;
 import android.preference.PreferenceManager;
 import androidx.annotation.RequiresApi;
 import java.util.Map;
@@ -10,6 +11,14 @@ import java.util.Set;
 
 public final class DirectBootAwarePreferences
 {
+  /** Private state which must never be copied into direct boot preferences. */
+  public static SharedPreferences unlocked(Context context, String name)
+  {
+    if (VERSION.SDK_INT >= 24 && !context.getSystemService(UserManager.class).isUserUnlocked())
+      return null;
+    return context.getSharedPreferences(name, Context.MODE_PRIVATE);
+  }
+
   /* On API >= 24, preferences are read from the device protected storage. This
    * storage is less protected than the default, no personnal or sensitive
    * information is stored there (only the keyboard settings). This storage is
@@ -75,11 +84,18 @@ public final class DirectBootAwarePreferences
   static void copy_shared_preferences(SharedPreferences src, SharedPreferences dst)
   {
     SharedPreferences.Editor e = dst.edit();
-    Map<String, ?> entries = src.getAll();
+    put_entries(e, src.getAll());
+    e.apply();
+  }
+
+  static void put_entries(SharedPreferences.Editor e, Map<String, ?> entries)
+  {
     for (String k : entries.keySet())
     {
       Object v = entries.get(k);
-      if (v instanceof Boolean)
+      if (v == null)
+        e.remove(k);
+      else if (v instanceof Boolean)
         e.putBoolean(k, (Boolean)v);
       else if (v instanceof Float)
         e.putFloat(k, (Float)v);
@@ -92,6 +108,5 @@ public final class DirectBootAwarePreferences
       else if (v instanceof Set)
         e.putStringSet(k, (Set<String>)v);
     }
-    e.apply();
   }
 }

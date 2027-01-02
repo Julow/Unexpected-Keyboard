@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="transfer_title">Auf anderes Gerät übertragen</string>
+    <string name="transfer_summary">Einstellungen, gelernte Wörter und Wörterbücher direkt per Bluetooth übertragen.</string>
+    <string name="transfer_intro">Öffne diesen Dialog auf beiden Geräten. Tippe auf dem Zielgerät zuerst auf „Empfangen“. Wähle dann auf dem bisherigen Gerät aus, was du senden möchtest.</string>
+    <string name="transfer_receive">Empfangen</string>
+    <string name="transfer_all">Alles senden</string>
+    <string name="transfer_words">Nur gelernte Wörter senden</string>
+    <string name="transfer_detail">„Alles senden“ enthält auch alle installierten Wörterbücher. Unter „Kategorien auswählen“ kannst du den Umfang einschränken. Der Inhalt der Zwischenablage bleibt auf diesem Gerät.</string>
+    <string name="transfer_choose">Wähle das Zielgerät aus. Ist es noch nicht gekoppelt, mache es im Empfangsdialog sichtbar und starte hier die Suche. Bestätige die Kopplung auf beiden Geräten.</string>
+    <string name="transfer_visible">Zum Koppeln sichtbar machen</string>
+    <string name="transfer_waiting">Bereit zum Empfangen. Falls die Geräte noch nicht gekoppelt sind, mache dieses Gerät sichtbar. Suche dann auf dem anderen Gerät nach diesem Gerät.</string>
+    <string name="transfer_sending">Daten werden gesendet … Bestätige die Übertragung auf dem Zielgerät.</string>
+    <string name="transfer_from">Anfrage von %1$s</string>
+    <string name="transfer_accept">Sichern und übernehmen</string>
+    <string name="transfer_sent">Das Zielgerät hat die Übernahme bestätigt.</string>
+    <string name="transfer_received">Übernahme abgeschlossen. Den vorherigen Stand kannst du hier wiederherstellen.</string>
+    <string name="transfer_restore">Vorherigen Stand wiederherstellen</string>
+    <string name="transfer_reading">Sicherung wird geprüft …</string>
+    <string name="transfer_saving">Bisheriger Stand wird gesichert …</string>
+    <string name="transfer_restored">Der vorherige Stand ist wiederhergestellt.</string>
+    <string name="transfer_unavailable">Bluetooth ist auf diesem Gerät nicht verfügbar.</string>
+    <string name="transfer_permission">Erlaube den Zugriff auf Geräte in der Nähe und aktiviere Bluetooth.</string>
+    <string name="transfer_failed">Übertragung nicht bestätigt. Prüfe, ob die Tastatur auf beiden Geräten aktuell ist und das Zielgerät auf Empfang steht.</string>
+    <string name="transfer_timeout">Zeit abgelaufen. Starte die Übertragung erneut.</string>
+    <string name="transfer_capacity">Gerät gesperrt oder zu viele Einträge für den gemeinsamen Wortschatz. Es wurde nichts übernommen.</string>
+    <string name="transfer_invalid">Die Daten konnten nicht gelesen werden.</string>
+    <string name="transfer_backup_failed">Sicherung oder Installation fehlgeschlagen. Es wurde nichts übernommen.</string>
+    <string name="transfer_ack_failed">Daten übernommen. Die Bestätigung konnte nicht gesendet werden.</string>
+    <string name="transfer_apply_failed">Übernahme fehlgeschlagen. Prüfe den vorherigen Stand unter „Wiederherstellen“.</string>
+    <string name="transfer_custom">Kategorien auswählen</string>
+    <string name="transfer_next">Zielgerät auswählen</string>
+    <string name="transfer_settings">Allgemeine Einstellungen und Zusatztasten</string>
+    <string name="transfer_layouts">Layouts mit eigenen XML-Layouts und Reihenfolge</string>
+    <string name="transfer_app_rules">Layout-Zuordnungen je App</string>
+    <string name="transfer_app_selections">Letztes Layout je App und Bildschirmbreite</string>
+    <string name="transfer_exclusions">Vom Lernen ausgeschlossene Apps</string>
+    <string name="transfer_vocabulary">Gelernte Wörter, Wortfolgen und Häufigkeiten</string>
+    <string name="transfer_choices">Wörterbuchauswahl je Layout</string>
+    <string name="transfer_files">Installierte Wörterbuchdateien</string>
+    <string name="transfer_reading_data">Empfangene Daten werden geprüft …</string>
+    <string name="transfer_receiving_files">Wörterbücher werden empfangen und geprüft …</string>
+    <string name="transfer_confirm">Die aufgeführten Kategorien sichern und übernehmen? Ausgewählte Einstellungen werden ersetzt, gelernte Wörter zusammengeführt und fehlende Wörterbücher installiert. Eine frühere Sicherung wird ersetzt.</string>
+    <string name="transfer_undo">Die aufgeführten Kategorien wiederherstellen? Spätere Änderungen an diesen Einstellungen und Wörtern gehen verloren. Die bei der Übertragung hinzugefügten Wörterbücher werden entfernt.</string>
+    <string name="transfer_mismatch">Die Layouts oder ihre Reihenfolge weichen ab. Übertrage die Layouts zusammen mit ihren Zuordnungen oder verwende auf beiden Geräten dieselben Layouts in derselben Reihenfolge.</string>
+</resources>

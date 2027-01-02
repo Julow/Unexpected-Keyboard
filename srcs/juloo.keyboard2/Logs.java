@@ -19,7 +19,7 @@ public final class Logs
 
   public static void debug_startup_input_view(EditorInfo info, Config conf)
   {
-    if (_debug_logs == null)
+    if (_debug_logs == null || conf.learn_locally)
       return;
     info.dump(_debug_logs, "");
     if (info.extras != null)

@@ -13,10 +13,18 @@ import android.view.WindowManager;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.Locale;
 
 public final class Utils
 {
+  /** Shared by the manual app picker and portable app preferences. */
+  public static boolean valid_package_name(String name)
+  {
+    return name.matches("[A-Za-z0-9_.]{1,255}");
+  }
+
   /** Turn the first letter of a string uppercase. */
   public static String capitalize_string(String s)
   {
@@ -50,6 +58,12 @@ public final class Utils
   public static String read_all_utf8(InputStream inp) throws Exception
   {
     return new String(read_all_bytes(inp), "UTF-8");
+  }
+
+  public static MessageDigest sha256() throws IOException
+  {
+    try { return MessageDigest.getInstance("SHA-256"); }
+    catch (NoSuchAlgorithmException e) { throw new IOException(e); }
   }
 
   /** Read all bytes of [inp] then close it. */

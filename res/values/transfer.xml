@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="transfer_title">Transfer to another device</string>
+    <string name="transfer_summary">Send settings, learned words and dictionaries directly over Bluetooth.</string>
+    <string name="transfer_intro">Open this screen on both devices. Tap Receive on the new device first, then choose what to send on the old device.</string>
+    <string name="transfer_receive">Receive</string>
+    <string name="transfer_all">Send everything</string>
+    <string name="transfer_words">Send learned words only</string>
+    <string name="transfer_detail">Send everything includes all installed dictionaries. For a smaller transfer, choose individual categories. Clipboard contents stay on this device.</string>
+    <string name="transfer_choose">Choose the receiving device. If it is not paired yet, make it visible on the receiving screen and search here. Confirm pairing on both devices.</string>
+    <string name="transfer_visible">Make visible for pairing</string>
+    <string name="transfer_waiting">Ready to receive. If the devices are not paired, make this device visible and search for it on the sending device.</string>
+    <string name="transfer_sending">Sending data… Confirm the transfer on the receiving device.</string>
+    <string name="transfer_from">Request from %1$s</string>
+    <string name="transfer_accept">Back up and apply</string>
+    <string name="transfer_sent">The receiving device confirmed the transfer.</string>
+    <string name="transfer_received">Transfer complete. You can restore the previous state here.</string>
+    <string name="transfer_restore">Restore previous state</string>
+    <string name="transfer_reading">Checking backup…</string>
+    <string name="transfer_saving">Backing up the previous state…</string>
+    <string name="transfer_restored">The previous state has been restored.</string>
+    <string name="transfer_unavailable">Bluetooth is unavailable on this device.</string>
+    <string name="transfer_permission">Allow access to nearby devices and enable Bluetooth.</string>
+    <string name="transfer_failed">Transfer not confirmed. Check that the keyboard is up to date on both devices and that the receiving device is ready.</string>
+    <string name="transfer_timeout">Timed out. Start the transfer again.</string>
+    <string name="transfer_capacity">Device locked or too many entries to merge. Nothing was imported.</string>
+    <string name="transfer_invalid">Could not read the data.</string>
+    <string name="transfer_backup_failed">Could not back up or install the data. Nothing was imported.</string>
+    <string name="transfer_ack_failed">Data applied. Could not send confirmation.</string>
+    <string name="transfer_apply_failed">Could not apply data. Check the previous state using Restore.</string>
+    <string name="transfer_custom">Choose categories</string>
+    <string name="transfer_next">Choose receiving device</string>
+    <string name="transfer_settings">General settings and extra keys</string>
+    <string name="transfer_layouts">Layouts, custom XML and layout order</string>
+    <string name="transfer_app_rules">Layout assignments by app</string>
+    <string name="transfer_app_selections">Last layout by app and screen width</string>
+    <string name="transfer_exclusions">Apps excluded from learning</string>
+    <string name="transfer_vocabulary">Learned words, phrases and frequencies</string>
+    <string name="transfer_choices">Dictionary selections by layout</string>
+    <string name="transfer_files">Installed dictionary files</string>
+    <string name="transfer_reading_data">Checking incoming data…</string>
+    <string name="transfer_receiving_files">Receiving and checking dictionaries…</string>
+    <string name="transfer_confirm">Back up and apply the listed categories? Selected settings will be replaced, learned words merged and missing dictionaries installed. The previous backup will be replaced.</string>
+    <string name="transfer_undo">Restore the listed categories? This discards later changes to those settings and words and removes the dictionaries added by this transfer.</string>
+    <string name="transfer_mismatch">Layout order differs. Send layouts together with their assignments, or use the same layouts in the same order on both devices.</string>
+</resources>

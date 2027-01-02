@@ -368,7 +368,7 @@ public class ExtraKeysPreference
 
   /** Preference implementation. */
 
-  static final String KEY = "extra_keys";
+  public static final String KEY = "extra_keys";
 
   /** Whether a key is enabled by the user or is enabled by default. */
   static boolean is_enabled(Map<String, Boolean> sel, String key_name)

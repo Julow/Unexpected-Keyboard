@@ -11,6 +11,12 @@ def preferences():
   return [
     Category("pref_category_layout", [
       Custom("juloo.keyboard2.prefs.LayoutsPreference"),
+      Screen("pref_app_layouts", [
+        Bool("app_layouts_enabled", False, title="pref_app_layouts_enable"),
+        Custom("juloo.keyboard2.prefs.LayoutGroupsPreference",
+          title="pref_layout_groups", summary="@string/pref_layout_groups_summary",
+          dependency="app_layouts_enabled"),
+      ]),
       Screen("pref_extra_keys_title", [
         Category("pref_extra_keys_custom", [
           Custom("juloo.keyboard2.prefs.CustomExtraKeysPreference"),
@@ -43,12 +49,39 @@ def preferences():
     Category("pref_category_suggestions", [
       Bool("suggestions", True, title="pref_suggestions_title",
            summary="@string/pref_suggestions_summary"),
+      Screen("pref_suggestion_keys", [
+        Int("suggestions_count_left", 2, 0, 3,
+            title="pref_suggestions_count_left", summary="%s"),
+        Int("suggestions_count_right", 2, 0, 3,
+            title="pref_suggestions_count_right", summary="%s"),
+        Float("suggestions_key_width", 3.0, 1.5, 4,
+              title="pref_suggestions_key_width", summary="@string/pref_key_widths"),
+        Int("suggestions_text_percent", 80, 40, 120,
+            title="pref_suggestions_text_size", summary="%s%%"),
+        Float("suggestions_offset_left", 0.0, 0, 3,
+              title="pref_suggestions_offset_left", summary="@string/pref_key_widths"),
+        Float("suggestions_offset_right", 0.0, 0, 3,
+              title="pref_suggestions_offset_right", summary="@string/pref_key_widths"),
+      ]),
       Bool("space_bar_auto_complete", False,
            title="pref_space_bar_auto_complete_title",
            summary="@string/pref_space_bar_auto_complete_summary"),
       Bool("suggestions_add_space", True,
            title="pref_suggestions_add_space_title",
            summary="@string/pref_suggestions_add_space_summary"),
+      Bool("german_context", True,
+           title="pref_german_context_title",
+           summary="@string/pref_german_context_summary"),
+      Bool("learn_locally", False, dependency="german_context",
+           title="pref_learn_locally", summary="@string/pref_learn_locally_summary"),
+      Custom("juloo.keyboard2.prefs.LearningAppsPreference", attrs={"android:key": "learning_exclusions"},
+             title="pref_learning_exclusions", summary="@string/pref_learning_exclusions_summary"),
+      Custom("Preference", attrs={"android:key": "add_vocabulary"}, dependency="learn_locally",
+             title="pref_add_vocabulary", summary="@string/pref_add_vocabulary_summary"),
+      Custom("Preference", attrs={"android:key": "clear_vocabulary"},
+             title="pref_clear_vocabulary", summary="@string/pref_clear_vocabulary_summary"),
+      Custom("Preference", attrs={"android:key": "device_transfer"},
+             title="transfer_title", summary="@string/transfer_summary"),
     ]),
 
     Category("pref_category_typing", [
