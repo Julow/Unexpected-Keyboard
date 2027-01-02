@@ -113,10 +113,40 @@ public class Keyboard2View extends View
 
   public void reset()
   {
+    interruptTaps();
     _mods = Pointers.Modifiers.EMPTY;
     _pointers.clear();
     requestLayout();
     invalidate();
+  }
+
+  private AdaptiveTaps _adaptive;
+
+  private boolean adaptiveEnabled()
+  {
+    return _config.adaptive_taps && _config.editor_config.adaptive_taps_allowed
+      && _keyboard != null && _tc != null && _keyWidth > 0f;
+  }
+
+  @Override
+  public KeyboardData.Key resolveTap(KeyboardData.Key key, float x, float y, long downTime)
+  {
+    if (!adaptiveEnabled())
+      return key;
+    if (_adaptive == null)
+      _adaptive = new AdaptiveTaps(getContext());
+    float gx = x - _marginLeft;
+    float gy = y - _config.marginTop;
+    KeyboardData.Key resolved = _adaptive.resolve(_keyboard, _tc.row_height,
+        _keyWidth, key, gx, gy, downTime, android.os.SystemClock.uptimeMillis());
+    return resolved;
+  }
+
+  @Override
+  public void interruptTaps()
+  {
+    if (_adaptive != null)
+      _adaptive.interrupt();
   }
 
   void set_fake_ptr_latched(KeyboardData.Key key, KeyValue kv, boolean latched,

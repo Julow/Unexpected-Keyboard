@@ -179,6 +179,26 @@ public final class Pointers implements Handler.Callback
     {
       clearLatched();
       removePtr(ptr);
+      // Only a tap that never left the key's centre and carries its central
+      // value may be moved to a neighbouring key. Swipes are never corrected.
+      if (ptr.gesture == null && ptr.pointerId != -1 && !ptr.longPressed
+          && !ptr.modifiers.has(KeyValue.Modifier.CTRL)
+          && !ptr.modifiers.has(KeyValue.Modifier.ALT)
+          && !ptr.modifiers.has(KeyValue.Modifier.META)
+          && ptr.value != null
+          && ptr.value.equals(_handler.modifyKey(ptr.key.keys[0], ptr.modifiers)))
+      {
+        KeyboardData.Key resolved = _handler.resolveTap(ptr.key, ptr.downX,
+            ptr.downY, ptr.downTime);
+        if (resolved != null && resolved != ptr.key && resolved.keys[0] != null)
+        {
+          KeyValue v = _handler.modifyKey(resolved.keys[0], ptr.modifiers);
+          if (v != null)
+            ptr_value = v;
+        }
+      }
+      else
+        _handler.interruptTaps();
       _handler.onPointerUp(ptr_value, ptr.modifiers);
     }
   }
@@ -431,6 +451,7 @@ public final class Pointers implements Handler.Callback
   /** A pointer is long pressing. */
   private void handleLongPress(Pointer ptr)
   {
+    ptr.longPressed = true;
     // Long press toggle lock on modifiers
     if ((ptr.flags & FLAG_P_LATCHABLE) != 0)
     {
@@ -548,6 +569,9 @@ public final class Pointers implements Handler.Callback
     public KeyValue value;
     public float downX;
     public float downY;
+    public final long downTime = android.os.SystemClock.uptimeMillis();
+    /** A long press or key repeat happened: the release is not a plain tap. */
+    public boolean longPressed = false;
     /** Modifier flags at the time the key was pressed. */
     public Modifiers modifiers;
     /** See [FLAG_P_*] flags. */
@@ -833,5 +857,12 @@ public final class Pointers implements Handler.Callback
 
     /** Key is repeating. */
     public void onPointerHold(KeyValue k, Modifiers mods, VibratorCompat.Mode vibrateStrength);
+
+    /** A plain tap on [key] at ([x], [y]) is released. Returns the key to
+        send, [key] when no correction applies. */
+    public KeyboardData.Key resolveTap(KeyboardData.Key key, float x, float y, long downTime);
+
+    /** A release that is not a plain tap: learned text becomes final. */
+    public void interruptTaps();
   }
 }

@@ -42,6 +42,8 @@ public final class EditorConfig
   /** Suggestions. */
   // Doesn't override [_config.suggestions_enabled].
   public boolean should_show_candidates_view;
+  /** Adaptive taps are off in password fields and raw terminals. */
+  public boolean adaptive_taps_allowed = false;
 
   public EditorConfig() {}
 
@@ -54,6 +56,12 @@ public final class EditorConfig
     selection_mode_enabled = inputType != InputType.TYPE_NULL;
     /* Editors with type null may not handle [performContextMenuAction]. */
     should_paste_using_commit_text = inputType == InputType.TYPE_NULL;
+    int variation = info.inputType & InputType.TYPE_MASK_VARIATION;
+    adaptive_taps_allowed = inputType == InputType.TYPE_CLASS_TEXT
+      && variation != InputType.TYPE_TEXT_VARIATION_PASSWORD
+      && variation != InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+      && variation != InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD
+      && (info.imeOptions & EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING) == 0;
     enter_key_replacement = null;
     /* Action key. Looks at [info.actionLabel] first. */
     if (info.actionLabel != null)
