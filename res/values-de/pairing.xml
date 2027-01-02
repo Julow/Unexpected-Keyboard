@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="pairing_search">Neue Geräte suchen</string>
+  <string name="pairing_searching">Geräte in der Nähe werden gesucht…</string>
+  <string name="pairing_settings">Bluetooth-Einstellungen öffnen</string>
+  <string name="pairing_send">Senden an %1$s</string>
+  <string name="pairing_pair_send">Koppeln und senden an %1$s</string>
+  <string name="pairing_wait">Kopplung läuft…\n%1$s</string>
+  <string name="pairing_failed">Keine Verbindung möglich. Prüfe die Bluetooth-Einstellungen und versuche es erneut.</string>
+</resources>

@@ -12,6 +12,7 @@ import java.util.Locale;
     is empty. */
 public final class CurrentlyTypedWord
 {
+  static final int CONTEXT_LENGTH = 20;
   InputConnection _ic = null;
   Handler _handler;
   Callback _callback;
@@ -23,6 +24,7 @@ public final class CurrentlyTypedWord
   /** This can be disabled if the editor doesn't support looking at the text
       before the cursor. */
   boolean _enabled = false;
+  private boolean _suppress_text;
   /** The current word is empty while the selection is ongoing. */
   boolean _has_selection = false;
   /** Used to avoid concurrent refreshes in [delayed_refresh()]. */
@@ -76,13 +78,23 @@ public final class CurrentlyTypedWord
   public void started(Config conf, InputConnection ic)
   {
     _refresh_pending = false;
-    _ic = ic;
-    _enabled = true;
     EditorConfig e = conf.editor_config;
+    _suppress_text = !e.should_show_candidates_view;
+    _ic = _suppress_text ? null : ic;
+    _enabled = true;
     _has_selection = e.initial_sel_start != e.initial_sel_end;
     _cursor = e.initial_sel_start;
     set_current_word(_has_selection ? null : e.initial_text_before_cursor,
         e.initial_text_after_cursor);
+  }
+
+  void finished()
+  {
+    _refresh_pending = false;
+    _enabled = false;
+    _ic = null;
+    _w = new StringBuilder();
+    context = null;
   }
 
   public void typed(String s)
@@ -90,6 +102,8 @@ public final class CurrentlyTypedWord
     if (!_enabled)
       return;
     _has_selection = false;
+    if (_suppress_text)
+      return;
     type_chars(s);
     callback();
   }
@@ -227,13 +241,13 @@ public final class CurrentlyTypedWord
     Logs.debug("Refresh current word");
     _refresh_pending = false;
     _w_cursor = 0;
-    if (_has_selection)
+    if (_has_selection || _ic == null)
       set_current_word(null, null);
     else if (VERSION.SDK_INT >= 31)
-      set_current_word(_ic.getSurroundingText(20, 20, 0));
+      set_current_word(_ic.getSurroundingText(CONTEXT_LENGTH, CONTEXT_LENGTH, 0));
     else
-      set_current_word(_ic.getTextBeforeCursor(20, 0),
-          _ic.getTextAfterCursor(20, 0));
+      set_current_word(_ic.getTextBeforeCursor(CONTEXT_LENGTH, 0),
+          _ic.getTextAfterCursor(CONTEXT_LENGTH, 0));
   }
 
   /** [before] and [after] can be null. */

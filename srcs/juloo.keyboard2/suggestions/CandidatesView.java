@@ -61,6 +61,7 @@ public class CandidatesView extends LinearLayout
 
   public void set_candidates(Suggestions s)
   {
+    PersonalDictionary personal = s.personal();
     int s_count = s.count;
     for (int i = 0; i < Suggestions.MAX_COUNT; i++)
       _items[i] = (i < s_count) ? s.suggestions[i] : null;
@@ -73,7 +74,11 @@ public class CandidatesView extends LinearLayout
       TextView v = _item_views[i];
       if (_items[i] != null)
       {
-        v.setText(_items[i]);
+        boolean learned = i < s_count && personal != null && personal.contains(_items[i]);
+        v.setText(learned ? _items[i] + " ✎" : _items[i]);
+        v.setLongClickable(learned);
+        if (VERSION.SDK_INT >= 30)
+          v.setStateDescription(learned ? getContext().getString(R.string.learned_suggestion) : null);
         v.setVisibility(View.VISIBLE);
       }
       else
@@ -159,6 +164,12 @@ public class CandidatesView extends LinearLayout
   private void setup_item_view(final int item_index, int item_id)
   {
     TextView v = (TextView)findViewById(item_id);
+    v.setOnLongClickListener(view -> {
+      if (!view.isLongClickable() || _items[item_index] == null)
+        return false;
+      PersonalWordActivity.show(getContext(), _items[item_index]);
+      return true;
+    });
     v.setOnClickListener(new View.OnClickListener()
         {
           @Override

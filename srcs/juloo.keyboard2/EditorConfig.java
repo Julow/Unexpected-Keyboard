@@ -5,6 +5,7 @@ import android.os.Build.VERSION;
 import android.text.InputType;
 import android.text.TextUtils;
 import android.view.inputmethod.EditorInfo;
+import java.util.regex.Pattern;
 import juloo.keyboard2.suggestions.CandidatesView;
 
 public final class EditorConfig
@@ -14,6 +15,7 @@ public final class EditorConfig
   /** Key that replaces the "ENTER" key. Might be [null] to not replace the
       enter key. */
   public KeyValue enter_key_replacement = null;
+  public String packageName;
   public int actionId;
   /** Whether selection mode turns on automatically when text is selected. */
   public boolean selection_mode_enabled = true;
@@ -38,16 +40,47 @@ public final class EditorConfig
   public CharSequence initial_text_after_cursor = null; // Might be [null].
   public int initial_sel_start;
   public int initial_sel_end;
+  /** The remote document can keep the text when the local input buffer is cleared. */
+  boolean transient_input_buffer;
 
   /** Suggestions. */
   // Doesn't override [_config.suggestions_enabled].
   public boolean should_show_candidates_view;
   public boolean allow_context;
+  private boolean allow_learning;
+  private static final Pattern MASK = Pattern.compile("[•●⬤⚫◉∙◦]|[*＊]{2,}");
+
+  /** Editors can reveal a mask even when they omit the password variation. */
+  boolean check_learning_text(CharSequence before)
+  {
+    if (before == null || before.length() == 0)
+      return false;
+    if (MASK.matcher(before).find())
+      allow_learning = false;
+    return allow_learning;
+  }
+
+  public boolean allows_learning(Config conf)
+  {
+    return allow_learning && conf.learn_locally;
+  }
+
+  private static final Pattern SENSITIVE = Pattern.compile(
+      "password|passwort|kennwort|passphrase|passcode|passwd|passkey|secret|token|"
+      + "einmalcode|sicherheitscode|bestätigungscode|verification.?code|login|"
+      + "(?:^|[^a-z])(?:pin|tan|otp|2fa|cvv|cvc|pwd|pass)(?:$|[^a-z])",
+      Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+
+  public static boolean sensitive_hint(CharSequence hint)
+  {
+    return hint != null && (SENSITIVE.matcher(hint).find() || MASK.matcher(hint).find());
+  }
 
   public EditorConfig() {}
 
   public void refresh(EditorInfo info, Resources res)
   {
+    packageName = info.packageName;
     int inputType = info.inputType & InputType.TYPE_MASK_CLASS;
     int options = info.imeOptions;
     /* Selection mode.
@@ -98,18 +131,29 @@ public final class EditorConfig
     caps_initially_enabled = (info.initialCapsMode != 0);
     caps_initially_updated = caps_should_update_state(info);
     /* CurrentlyTypedWord */
-    if (VERSION.SDK_INT >= 30)
+    should_show_candidates_view = CandidatesView.should_show(info);
+    if (VERSION.SDK_INT >= 30 && should_show_candidates_view)
     {
-      initial_text_before_cursor = info.getInitialTextBeforeCursor(20, 0);
-      initial_text_after_cursor = info.getInitialTextAfterCursor(20, 0);
+      initial_text_before_cursor = info.getInitialTextBeforeCursor(CurrentlyTypedWord.CONTEXT_LENGTH, 0);
+      initial_text_after_cursor = info.getInitialTextAfterCursor(CurrentlyTypedWord.CONTEXT_LENGTH, 0);
     }
+    else
+      initial_text_before_cursor = initial_text_after_cursor = null;
     initial_sel_start = info.initialSelStart;
     initial_sel_end = info.initialSelEnd;
+    transient_input_buffer = "com.microsoft.rdc.androidx".equals(info.packageName);
     /* Suggestions */
-    should_show_candidates_view = CandidatesView.should_show(info);
     allow_context = should_show_candidates_view
         && (info.inputType & InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS) == 0
         && (VERSION.SDK_INT < 26 || (options & EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING) == 0);
+    int variation = info.inputType & InputType.TYPE_MASK_VARIATION;
+    allow_learning = allow_context && (variation == InputType.TYPE_TEXT_VARIATION_NORMAL
+        || variation == InputType.TYPE_TEXT_VARIATION_LONG_MESSAGE
+        || variation == InputType.TYPE_TEXT_VARIATION_SHORT_MESSAGE
+        || variation == InputType.TYPE_TEXT_VARIATION_WEB_EDIT_TEXT)
+        && !sensitive_hint(info.hintText) && !sensitive_hint(info.label)
+        && !sensitive_hint(info.fieldName)
+        && !sensitive_hint(initial_text_before_cursor) && !sensitive_hint(initial_text_after_cursor);
   }
 
   String actionLabel_of_imeAction(int action, Resources res)
@@ -137,7 +181,7 @@ public final class EditorConfig
           InputType.TYPE_TEXT_VARIATION_PASSWORD) != 0)
       return true;
     // Godot editor: Doesn't handle setSelection() but returns true.
-    return info.packageName.startsWith("org.godotengine.editor");
+    return info.packageName != null && info.packageName.startsWith("org.godotengine.editor");
   }
 
   /** Whether the caps state should be updated when input starts. [inputType]

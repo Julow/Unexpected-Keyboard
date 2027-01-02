@@ -19,15 +19,20 @@ import juloo.keyboard2.Utils;
 /** Manage and load installed dictionaries. */
 public final class Dictionaries
 {
+  public static final String SELECTION = "selection:";
+
+  public static SharedPreferences preferences(Context ctx)
+  {
+    return DirectBootAwarePreferences.get_protected_prefs(ctx, "dictionaries");
+  }
+
   public static Dictionaries instance(Context ctx)
   {
     if (_instance == null)
     {
       // Device protected storage so the installed dictionaries are known during
       // direct boot, when credential protected storage is locked.
-      SharedPreferences prefs =
-        DirectBootAwarePreferences.get_protected_prefs(ctx, "dictionaries");
-      _instance = new Dictionaries(ctx, prefs);
+      _instance = new Dictionaries(ctx, preferences(ctx));
     }
     return _instance;
   }
@@ -170,6 +175,6 @@ public final class Dictionaries
   {
     String lang_tag = (config.device_locales.default_ != null) ?
       config.device_locales.default_.lang_tag : "";
-    return "selection:" + lang_tag + "-" + config.current_layout_index();
+    return SELECTION + lang_tag + "-" + config.current_layout_index();
   }
 }

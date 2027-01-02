@@ -49,13 +49,20 @@ public final class GermanModel
       dictionary. Only keep spelling corrections if nothing fits the prefix. */
   int complete(String context, String word, Cdict dict, String[] slots, int count, int limit)
   {
+    return complete(context, word, dict, slots, count, limit, null);
+  }
+
+  int complete(String context, String word, Cdict dict, String[] slots, int count,
+      int limit, PersonalDictionary personal)
+  {
     boolean exact = count > 0 && word.equalsIgnoreCase(slots[0]);
     int space = context.indexOf(' ');
     String previous = context.substring(space + 1);
     // A recognized singular may still lack its plural in the word list.
     boolean split = word.length() >= MIN_COMPOUND && word.length() <= 64;
     String fallback = lowercase_completion(word, slots, count);
-    if (!split && fallback == null && !_next.containsKey(context) && !_next.containsKey(previous))
+    if (personal == null && !split && fallback == null
+        && !_next.containsKey(context) && !_next.containsKey(previous))
       return count;
     LinkedHashSet<String> ranked = new LinkedHashSet<>();
     if (exact)
@@ -63,9 +70,18 @@ public final class GermanModel
     else if (word.equals(fallback))
       ranked.add(word);
     int max_predictions = word.isEmpty() ? limit : limit - 1;
-    predict(ranked, context, word, max_predictions);
+    if (personal != null)
+    {
+      if (space >= 0)
+        predict(ranked, personal.matches(context, word, max_predictions), word, max_predictions);
+      if (!previous.isEmpty() && ranked.size() < max_predictions)
+        predict(ranked, personal.matches(previous, word, max_predictions), word, max_predictions);
+      if (word.length() >= 2 && ranked.size() < max_predictions)
+        predict(ranked, personal.matches("", word, max_predictions), word, max_predictions);
+    }
+    predict(ranked, _next.get(context), word, max_predictions);
     if (space >= 0 && ranked.size() < max_predictions)
-      predict(ranked, previous, word, max_predictions);
+      predict(ranked, _next.get(previous), word, max_predictions);
     if (fallback != null && ranked.size() < max_predictions)
       ranked.add(fallback);
     // Keep literal completions ahead of speculative compound splits.
@@ -102,15 +118,14 @@ public final class GermanModel
     return null;
   }
 
-  private void predict(LinkedHashSet<String> ranked, String context, String prefix, int limit)
+  private void predict(LinkedHashSet<String> ranked, String[] words, String prefix, int limit)
   {
-    String[] words = _next.get(context);
     if (words == null)
       return;
     boolean upper = !prefix.isEmpty() && Character.isUpperCase(prefix.codePointAt(0));
     for (String word : words)
     {
-      if (ranked.size() >= limit)
+      if (word == null || ranked.size() >= limit)
         break;
       if (word.regionMatches(true, 0, prefix, 0, prefix.length()))
         ranked.add(upper ? Utils.capitalize_string(word) : word);

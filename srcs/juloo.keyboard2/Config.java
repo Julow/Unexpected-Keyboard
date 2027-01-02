@@ -368,6 +368,7 @@ public final class Config extends ConfigPrefs
     public void key_up(KeyValue value, Pointers.Modifiers mods);
     public void mods_changed(Pointers.Modifiers mods);
     public void suggestion_entered(String text);
+    public default void dictionary_changed() {}
   }
 
   /** Config migrations. */

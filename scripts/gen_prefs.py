@@ -52,6 +52,16 @@ def preferences():
       Bool("german_context", False,
            title="pref_german_context_title",
            summary="@string/pref_german_context_summary"),
+      Bool("learn_locally", False, dependency="german_context",
+           title="pref_learn_locally", summary="@string/pref_learn_locally_summary"),
+      Custom("juloo.keyboard2.prefs.LearningAppsPreference", attrs={"android:key": "learning_exclusions"},
+             title="pref_learning_exclusions", summary="@string/pref_learning_exclusions_summary"),
+      Custom("Preference", attrs={"android:key": "add_vocabulary"}, dependency="learn_locally",
+             title="pref_add_vocabulary", summary="@string/pref_add_vocabulary_summary"),
+      Custom("Preference", attrs={"android:key": "clear_vocabulary"},
+             title="pref_clear_vocabulary", summary="@string/pref_clear_vocabulary_summary"),
+      Custom("Preference", attrs={"android:key": "device_transfer"},
+             title="transfer_title", summary="@string/transfer_summary"),
     ]),
 
     Category("pref_category_typing", [

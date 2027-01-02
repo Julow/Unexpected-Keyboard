@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" android:hardwareAccelerated="false">
   <uses-permission android:name="android.permission.VIBRATE"/>
+  <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
+  <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30"/>
+  <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+  <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation"/>
+  <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE"/>
+  <uses-feature android:name="android.hardware.bluetooth" android:required="false"/>
   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
 
-  <application android:label="@string/app_name" android:allowBackup="true" android:icon="@mipmap/ic_launcher" android:hardwareAccelerated="false">
+  <application android:label="@string/app_name" android:allowBackup="true"
+      android:fullBackupContent="@xml/backup_rules" android:dataExtractionRules="@xml/data_extraction_rules"
+      android:icon="@mipmap/ic_launcher" android:hardwareAccelerated="false">
     <service android:name="juloo.keyboard2.Keyboard2" android:label="@string/app_name" android:permission="android.permission.BIND_INPUT_METHOD" android:exported="true" android:directBootAware="true">
       <intent-filter>
         <action android:name="android.view.InputMethod"/>
@@ -16,6 +24,16 @@
         <action android:name="android.service.quicksettings.action.QS_TILE"/>
       </intent-filter>
     </service>
+
+    <activity android:name="juloo.keyboard2.TransferActivity"
+        android:exported="false" android:launchMode="singleTop"
+        android:theme="@style/settingsTheme" android:label="@string/transfer_title"
+        android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" />
+
+    <activity android:name="juloo.keyboard2.suggestions.PersonalWordActivity"
+        android:exported="false" android:excludeFromRecents="true" android:taskAffinity=""
+        android:theme="@android:style/Theme.DeviceDefault.Dialog.NoActionBar"
+        android:windowSoftInputMode="adjustResize|stateAlwaysVisible" />
 
     <activity android:name="juloo.keyboard2.SettingsActivity" android:icon="@mipmap/ic_launcher" android:theme="@style/settingsTheme" android:exported="true" android:directBootAware="true">
       <intent-filter>
@@ -37,8 +55,13 @@
     </activity>
   </application>
 
-  <!-- To query enabled input methods for voice IME detection -->
   <queries>
+    <!-- List launchable apps that can be excluded from learning. -->
+    <intent>
+      <action android:name="android.intent.action.MAIN" />
+      <category android:name="android.intent.category.LAUNCHER" />
+    </intent>
+    <!-- To query enabled input methods for voice IME detection -->
     <intent>
       <action android:name="android.view.InputMethod" />
     </intent>

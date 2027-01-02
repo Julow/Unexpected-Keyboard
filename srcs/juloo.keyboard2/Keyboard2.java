@@ -135,6 +135,7 @@ public class Keyboard2 extends InputMethodService
       dict_name = (_config.device_locales.default_ != null) ?
         _config.device_locales.default_.dictionary : null;
     _dictionaries.set_current_dictionary(_config, dict_name);
+    _suggestions.configure_learning(this);
   }
 
   /** Remember and apply the dictionary chosen by the user for the current
@@ -441,9 +442,7 @@ public class Keyboard2 extends InputMethodService
           break;
 
         case ACTION:
-          InputConnection conn = getCurrentInputConnection();
-          if (conn != null)
-            conn.performEditorAction(_config.editor_config.actionId);
+          _keyeventhandler.editor_action();
           break;
 
         case SWITCH_FORWARD:

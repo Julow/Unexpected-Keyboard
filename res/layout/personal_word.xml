@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent" android:layout_height="wrap_content">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="vertical" android:padding="16dp">
+    <TextView android:id="@+id/learned_word" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:textAppearance="?android:attr/textAppearanceMedium"
+        android:paddingBottom="16dp" />
+    <TextView android:id="@+id/word_label" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="@string/corrected_word"
+        android:labelFor="@+id/corrected_word" />
+    <EditText android:id="@id/corrected_word" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:inputType="textNoSuggestions"
+        android:imeOptions="actionDone|flagNoPersonalizedLearning" android:saveEnabled="false"
+        android:importantForAutofill="no" tools:targetApi="o" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="end" android:paddingTop="12dp">
+      <Button android:id="@+id/delete_word" style="?android:attr/buttonBarButtonStyle"
+          android:layout_width="wrap_content" android:layout_height="wrap_content"
+          android:textAllCaps="false" android:text="@string/delete_word" />
+      <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+          android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="end">
+        <Button android:id="@+id/cancel_word" style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textAllCaps="false" android:text="@android:string/cancel" />
+        <Button android:id="@+id/change_word" style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textAllCaps="false" android:text="@string/change_word" />
+      </LinearLayout>
+    </LinearLayout>
+  </LinearLayout>
+</ScrollView>

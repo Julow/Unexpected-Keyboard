@@ -1,5 +1,6 @@
 package juloo.keyboard2.suggestions;
 
+import android.content.Context;
 import java.util.Arrays;
 import juloo.cdict.Cdict;
 import juloo.keyboard2.ComposeKey;
@@ -14,6 +15,7 @@ public final class Suggestions
   Callback _callback;
   Config _config;
   boolean _enabled;
+  private PersonalDictionary _personal;
   /** Never commit a prediction automatically on space. */
   public boolean manual_only;
 
@@ -35,13 +37,35 @@ public final class Suggestions
   public void started()
   {
     _enabled = _config.editor_config.should_show_candidates_view;
+    if (_personal != null)
+      _personal.reset();
     clear();
   }
 
   public void finished()
   {
     _enabled = false;
+    reset_learning();
+    _personal = null;
     clear();
+  }
+
+  public void configure_learning(Context ctx)
+  {
+    reset_learning();
+    _personal = use_context() ? PersonalDictionary.for_editor(ctx, _config) : null;
+  }
+
+  public void reset_learning()
+  {
+    if (_personal != null)
+      _personal.interrupt();
+  }
+
+  public PersonalDictionary personal()
+  {
+    return _enabled && _config.editor_config.allows_learning(_config)
+        && use_context() ? _personal : null;
   }
 
   public boolean use_context()
@@ -59,7 +83,7 @@ public final class Suggestions
 
   public void currently_typed_word(String word, String context)
   {
-    if (!_enabled)
+    if (!_enabled || !_config.editor_config.should_show_candidates_view)
       return;
     clear();
     if (word.length() >= 2 && _config.current_dictionary != null)
@@ -68,7 +92,7 @@ public final class Suggestions
     {
       String first = suggestions[0];
       count = _config.german_model.complete(context, word, _config.current_dictionary,
-          suggestions, count, MAX_COUNT);
+          suggestions, count, MAX_COUNT, personal());
       manual_only = count > 0 && !suggestions[0].equals(first);
     }
     _callback.set_suggestions(this);
