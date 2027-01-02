@@ -56,7 +56,7 @@
   </application>
 
   <queries>
-    <!-- List launchable apps that can be excluded from learning. -->
+    <!-- List launchable apps for layout rules and learning exclusions. -->
     <intent>
       <action android:name="android.intent.action.MAIN" />
       <category android:name="android.intent.category.LAUNCHER" />

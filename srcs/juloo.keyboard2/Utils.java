@@ -19,6 +19,12 @@ import java.util.Locale;
 
 public final class Utils
 {
+  /** Shared by the manual app picker and portable app preferences. */
+  public static boolean valid_package_name(String name)
+  {
+    return name.matches("[A-Za-z0-9_.]{1,255}");
+  }
+
   /** Turn the first letter of a string uppercase. */
   public static String capitalize_string(String s)
   {

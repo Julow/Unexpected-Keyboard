@@ -13,6 +13,7 @@ import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -22,6 +23,7 @@ import juloo.keyboard2.dict.Dictionaries;
 import juloo.keyboard2.dict.SupportedDictionaries;
 import juloo.keyboard2.prefs.CustomExtraKeysPreference;
 import juloo.keyboard2.prefs.ExtraKeysPreference;
+import juloo.keyboard2.prefs.LayoutGroupsPreference;
 import juloo.keyboard2.prefs.LayoutsPreference;
 import juloo.keyboard2.prefs.LearningAppsPreference;
 import org.json.JSONArray;
@@ -38,6 +40,8 @@ final class TransferSettings
   private static final String LANDSCAPE = "current_layout_landscape";
   private static final String[] POSITIONS = { PORTRAIT, LANDSCAPE };
   private static final String CLIPBOARD_ENABLED = "clipboard_history_enabled";
+  private static final String APP_LAYOUTS_ENABLED = "app_layouts_enabled";
+  private static final String SELECTIONS = "layout_selections";
   private static final String DICTIONARIES = "dictionaries";
   private static final String PREFERENCES = "preferences";
   private static final String LAYOUT_ID = "layout_id";
@@ -47,8 +51,22 @@ final class TransferSettings
   private final Map<String, Object> values = new HashMap<>();
   // An absent section leaves the target untouched. An empty one clears it.
   private final Map<String, String> dictionaries;
+  private final Set<String> selections;
   private final Set<String> exclusions;
   private String ordered_layouts;
+
+  /** Full backups made before per-app layouts have neither app section. */
+  static Set<TransferCategory> legacy_categories(JSONObject json)
+  {
+    Set<TransferCategory> groups = EnumSet.of(TransferCategory.SETTINGS, TransferCategory.LAYOUTS,
+        TransferCategory.EXCLUSIONS, TransferCategory.DICTIONARY_CHOICES);
+    if (json.has(SELECTIONS))
+    {
+      groups.add(TransferCategory.APP_RULES);
+      groups.add(TransferCategory.APP_SELECTIONS);
+    }
+    return groups;
+  }
 
   static JSONObject capture(Context ctx, Set<TransferCategory> categories)
       throws IOException, JSONException
@@ -63,11 +81,14 @@ final class TransferSettings
     if (include_settings)
     {
       scalars(ctx.getResources(), prefs, ui.getAll(), null);
+      // An absent toggle identifies settings from a build without per-app layouts.
+      if (!prefs.has(APP_LAYOUTS_ENABLED))
+        prefs.put(APP_LAYOUTS_ENABLED, false);
       for (String key : new String[]{ ExtraKeysPreference.KEY, CustomExtraKeysPreference.KEY })
         prefs.put(key, new JSONArray(ui.getString(key, "[]")));
       prefs.put(CLIPBOARD_ENABLED, keyboard.getBoolean(CLIPBOARD_ENABLED, false));
     }
-    if (include_layouts || categories.contains(TransferCategory.DICTIONARY_CHOICES))
+    if (include_layouts || indexed(categories))
     {
       JSONArray layouts = current_layouts(ctx);
       if (include_layouts)
@@ -92,6 +113,14 @@ final class TransferSettings
         json.put(DICTIONARIES, dicts);
       }
     }
+    if (categories.contains(TransferCategory.APP_RULES))
+      prefs.put(LayoutGroups.KEY, new JSONArray(LayoutGroupsPreference.read(ui)));
+    if (categories.contains(TransferCategory.APP_SELECTIONS))
+    {
+      SharedPreferences apps = LayoutGroupsPreference.selections(ctx);
+      check(apps != null);
+      json.put(SELECTIONS, new JSONArray(LayoutGroupsPreference.read(apps)));
+    }
     if (categories.contains(TransferCategory.EXCLUSIONS))
     {
       SharedPreferences learning = LearningAppsPreference.prefs(ctx);
@@ -109,6 +138,13 @@ final class TransferSettings
       if (key.startsWith(Dictionaries.SELECTION))
         keys.add(key);
     return keys;
+  }
+
+  private static boolean indexed(Set<TransferCategory> categories)
+  {
+    return categories.contains(TransferCategory.APP_RULES)
+        || categories.contains(TransferCategory.APP_SELECTIONS)
+        || categories.contains(TransferCategory.DICTIONARY_CHOICES);
   }
 
   private static JSONArray current_layouts(Context ctx) throws JSONException
@@ -154,7 +190,7 @@ final class TransferSettings
       read_settings(res, prefs);
     boolean include_layouts = categories.contains(TransferCategory.LAYOUTS);
     int count = 0;
-    if (include_layouts || categories.contains(TransferCategory.DICTIONARY_CHOICES))
+    if (include_layouts || indexed(categories))
     {
       JSONArray layouts = include_layouts
           ? prefs.getJSONArray(LayoutsPreference.KEY) : current_layouts(ctx);
@@ -173,10 +209,16 @@ final class TransferSettings
       check_layouts(ctx, categories);
     }
 
+    if (categories.contains(TransferCategory.APP_RULES))
+      values.put(LayoutGroups.KEY, packages(prefs.getJSONArray(LayoutGroups.KEY), count, false));
     for (Iterator<String> it = prefs.keys(); it.hasNext();)
       check(values.containsKey(it.next()));
+    selections = categories.contains(TransferCategory.APP_SELECTIONS)
+        ? packages(json.getJSONArray(SELECTIONS), count, true) : null;
+    if (selections != null)
+      fields++;
     exclusions = categories.contains(TransferCategory.EXCLUSIONS)
-        ? packages(json.getJSONArray(LearningAppsPreference.KEY)) : null;
+        ? packages(json.getJSONArray(LearningAppsPreference.KEY), 0, false) : null;
     if (exclusions != null)
       fields++;
     dictionaries = categories.contains(TransferCategory.DICTIONARY_CHOICES)
@@ -184,6 +226,23 @@ final class TransferSettings
     if (dictionaries != null)
       fields++;
     check(json.length() == fields);
+  }
+
+  private static boolean keeps_assignments(Context ctx, Set<TransferCategory> categories)
+      throws IOException
+  {
+    if (!categories.contains(TransferCategory.APP_RULES)
+        && !LayoutGroupsPreference.read(PreferenceManager.getDefaultSharedPreferences(ctx)).isEmpty())
+      return true;
+    if (!categories.contains(TransferCategory.APP_SELECTIONS))
+    {
+      SharedPreferences apps = LayoutGroupsPreference.selections(ctx);
+      check(apps != null);
+      if (!LayoutGroupsPreference.read(apps).isEmpty())
+        return true;
+    }
+    return !categories.contains(TransferCategory.DICTIONARY_CHOICES)
+        && !dictionary_keys(Dictionaries.preferences(ctx)).isEmpty();
   }
 
   private void read_layouts(Resources res, JSONObject prefs, JSONArray layouts)
@@ -206,8 +265,7 @@ final class TransferSettings
   void check_layouts(Context ctx, Set<TransferCategory> categories) throws IOException, JSONException
   {
     if (ordered_layouts != null &&
-        (!categories.contains(TransferCategory.LAYOUTS) || (!categories.contains(TransferCategory.DICTIONARY_CHOICES)
-          && !dictionary_keys(Dictionaries.preferences(ctx)).isEmpty())) &&
+        (!categories.contains(TransferCategory.LAYOUTS) || keeps_assignments(ctx, categories)) &&
         !ordered_layouts.equals(layout_id(current_layouts(ctx))))
       throw new LayoutMismatch();
   }
@@ -215,6 +273,8 @@ final class TransferSettings
   private void read_settings(Resources res, JSONObject prefs) throws IOException, JSONException
   {
     scalars(res, prefs, null, values);
+    if (!prefs.has(APP_LAYOUTS_ENABLED))
+      values.remove(APP_LAYOUTS_ENABLED);
     check(prefs.get(CLIPBOARD_ENABLED) instanceof Boolean);
     values.put(CLIPBOARD_ENABLED, prefs.get(CLIPBOARD_ENABLED));
     JSONArray extras = prefs.getJSONArray(ExtraKeysPreference.KEY);
@@ -360,16 +420,24 @@ final class TransferSettings
     return index.matches("0|[1-9][0-9]{0,2}") && Integer.parseInt(index) < count;
   }
 
-  private static Set<String> packages(JSONArray items)
+  private static Set<String> packages(JSONArray items, int count, boolean remembered)
       throws IOException, JSONException
   {
     Set<String> result = new HashSet<>();
+    Set<String> seen = remembered ? new HashSet<>() : Collections.emptySet();
     for (int i = 0; i < items.length(); i++)
     {
       Object item = items.get(i);
       check(item instanceof String && result.add((String)item));
-      String pkg = (String)item;
-      check(pkg.matches("[A-Za-z0-9_.]{1,255}"));
+      String entry = (String)item;
+      if (count > 0)
+      {
+        check(valid_index(entry, ':', count));
+        String key = entry.substring(0, entry.lastIndexOf(':'));
+        check(LayoutGroups.valid_assignment_key(key, remembered) && (!remembered || seen.add(key)));
+      }
+      else
+        check(Utils.valid_package_name(entry));
     }
     return result;
   }
@@ -382,9 +450,12 @@ final class TransferSettings
 
   void apply(Context ctx)
   {
+    SharedPreferences apps = selections == null ? null : LayoutGroupsPreference.selections(ctx);
     SharedPreferences learning = exclusions == null ? null : LearningAppsPreference.prefs(ctx);
-    if (exclusions != null && learning == null)
+    if ((selections != null && apps == null) || (exclusions != null && learning == null))
       throw new IllegalStateException("Unlock required");
+    if (selections != null)
+      LayoutGroupsPreference.write(apps, selections);
     if (exclusions != null)
       learning.edit().putStringSet(LearningAppsPreference.KEY, exclusions).apply();
     if (dictionaries != null)

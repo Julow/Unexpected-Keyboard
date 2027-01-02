@@ -32,6 +32,8 @@
     <string name="transfer_next">Zielgerät auswählen</string>
     <string name="transfer_settings">Allgemeine Einstellungen und Zusatztasten</string>
     <string name="transfer_layouts">Layouts mit eigenen XML-Layouts und Reihenfolge</string>
+    <string name="transfer_app_rules">Layout-Zuordnungen je App</string>
+    <string name="transfer_app_selections">Letztes Layout je App und Bildschirmbreite</string>
     <string name="transfer_exclusions">Vom Lernen ausgeschlossene Apps</string>
     <string name="transfer_vocabulary">Gelernte Wörter, Wortfolgen und Häufigkeiten</string>
     <string name="transfer_choices">Wörterbuchauswahl je Layout</string>

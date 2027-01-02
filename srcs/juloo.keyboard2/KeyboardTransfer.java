@@ -148,11 +148,10 @@ final class KeyboardTransfer
     Object version = data.get("version");
     if (Integer.valueOf(1).equals(version))
     {
-      // Original backups predate both the category picker and dictionary files.
+      // Version one always contained words. Its settings varied by build.
+      categories.add(TransferCategory.WORDS);
       if (data.has(SETTINGS))
-        categories.addAll(EnumSet.complementOf(EnumSet.of(TransferCategory.DICTIONARIES)));
-      else
-        categories.add(TransferCategory.WORDS);
+        categories.addAll(TransferSettings.legacy_categories(data.getJSONObject(SETTINGS)));
     }
     else if (Integer.valueOf(2).equals(version))
     {

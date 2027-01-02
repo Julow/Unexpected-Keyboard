@@ -1,5 +1,6 @@
 package juloo.keyboard2;
 
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.content.res.Resources;
@@ -13,6 +14,7 @@ import juloo.cdict.Cdict;
 import juloo.keyboard2.dict.Dictionaries;
 import juloo.keyboard2.prefs.CustomExtraKeysPreference;
 import juloo.keyboard2.prefs.ExtraKeysPreference;
+import juloo.keyboard2.prefs.LayoutGroupsPreference;
 import juloo.keyboard2.prefs.LayoutsPreference;
 import juloo.keyboard2.suggestions.GermanModel;
 
@@ -39,6 +41,8 @@ public final class Config extends ConfigPrefs
   // From preferences
   /** [null] represent the [system] layout. */
   public List<KeyboardData> layouts;
+  private final LayoutGroups _groups = new LayoutGroups();
+  private SharedPreferences _layout_selections;
   public boolean show_numpad = false;
   public float swipe_dist_px;
   public float slide_step_px;
@@ -179,6 +183,15 @@ public final class Config extends ConfigPrefs
 
   /** Current layout. */
 
+  void refresh_layout_group(Context context)
+  {
+    _layout_selections = app_layouts_enabled
+        ? LayoutGroupsPreference.selections(context) : null;
+    _groups.refresh(LayoutGroupsPreference.read(app_layouts_enabled ? _prefs : null),
+        app_layouts_enabled ? editor_config.packageName : null, layouts.size(),
+        wide_screen, LayoutGroupsPreference.read(_layout_selections));
+  }
+
   public void refresh_device_locale(Resources res, DeviceLocales locs)
   {
     shouldOfferVoiceTyping = true;
@@ -220,17 +233,22 @@ public final class Config extends ConfigPrefs
 
   public int current_layout_index()
   {
-    return (wide_screen)
-            ? _current_layout_id_wide : _current_layout_id_narrow;
+    return _groups.current(wide_screen
+        ? _current_layout_id_wide : _current_layout_id_narrow);
   }
 
   public void set_current_layout(int l)
   {
+    _current_special_layout = null;
+    if (_groups.select_for_app(l))
+    {
+      LayoutGroupsPreference.write(_layout_selections, _groups.selections());
+      return;
+    }
     if (wide_screen)
       _current_layout_id_wide = l;
     else
       _current_layout_id_narrow = l;
-    _current_special_layout = null;
     SharedPreferences.Editor e = _prefs.edit();
     e.putInt("current_layout_portrait", _current_layout_id_narrow);
     e.putInt("current_layout_landscape", _current_layout_id_wide);
@@ -240,7 +258,8 @@ public final class Config extends ConfigPrefs
   public void incr_current_layout(int delta)
   {
     int s = layouts.size();
-    set_current_layout((current_layout_index() + delta + s) % s);
+    if (s > 0)
+      set_current_layout(_groups.next(current_layout_index(), delta, s));
   }
 
   public void set_special_layout(KeyboardData l)

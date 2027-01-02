@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import juloo.keyboard2.R;
+import juloo.keyboard2.Utils;
 
 /** Resolve app labels on demand. Only the user's choices are stored. */
 abstract class AppPickerPreference extends Preference
@@ -70,7 +71,7 @@ abstract class AppPickerPreference extends Preference
       .setView(input)
       .setPositiveButton(android.R.string.ok, (dialog, i) -> {
         String pkg = input.getText().toString().trim();
-        if (!pkg.isEmpty() && !pkg.contains(":"))
+        if (Utils.valid_package_name(pkg))
           select_package(pkg);
       })
       .setNegativeButton(android.R.string.cancel, null)

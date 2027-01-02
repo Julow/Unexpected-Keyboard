@@ -32,6 +32,8 @@
     <string name="transfer_next">Choose receiving device</string>
     <string name="transfer_settings">General settings and extra keys</string>
     <string name="transfer_layouts">Layouts, custom XML and layout order</string>
+    <string name="transfer_app_rules">Layout assignments by app</string>
+    <string name="transfer_app_selections">Last layout by app and screen width</string>
     <string name="transfer_exclusions">Apps excluded from learning</string>
     <string name="transfer_vocabulary">Learned words, phrases and frequencies</string>
     <string name="transfer_choices">Dictionary selections by layout</string>
