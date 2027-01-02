@@ -3,11 +3,10 @@ package juloo.keyboard2;
 import android.os.Build.VERSION;
 import android.os.Handler;
 import android.view.KeyEvent;
-import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.view.inputmethod.SurroundingText;
 import androidx.annotation.RequiresApi;
-import java.util.List;
+import java.util.Locale;
 
 /** Keep track of the word being typed. This also tracks whether the selection
     is empty. */
@@ -19,6 +18,8 @@ public final class CurrentlyTypedWord
 
   /** The currently typed word. */
   StringBuilder _w = new StringBuilder();
+  /** At most two completed words in this field. Null disables tracking. */
+  String context;
   /** This can be disabled if the editor doesn't support looking at the text
       before the cursor. */
   boolean _enabled = false;
@@ -74,14 +75,14 @@ public final class CurrentlyTypedWord
 
   public void started(Config conf, InputConnection ic)
   {
+    _refresh_pending = false;
     _ic = ic;
     _enabled = true;
     EditorConfig e = conf.editor_config;
     _has_selection = e.initial_sel_start != e.initial_sel_end;
     _cursor = e.initial_sel_start;
-    _w_cursor = 0;
-    if (!_has_selection)
-      set_current_word(e.initial_text_before_cursor, e.initial_text_after_cursor);
+    set_current_word(_has_selection ? null : e.initial_text_before_cursor,
+        e.initial_text_after_cursor);
   }
 
   public void typed(String s)
@@ -139,6 +140,8 @@ public final class CurrentlyTypedWord
       return;
     int len = _w.length();
     int c = len + _w_cursor;
+    if (context != null && remove_before > c)
+      context = "";
     _w.delete(Math.max(c - remove_before, 0), Math.max(Math.min(c + remove_after, len), 0));
     _cursor -= remove_before;
     _w_cursor -= remove_after;
@@ -164,11 +167,32 @@ public final class CurrentlyTypedWord
       // [i >= end] might happen when the cursor is in the middle of a
       // surrogate pair
       if (!is_word_char(c) && i <= end)
+      {
+        if (context != null)
+          remember(s, insert_start, i, insert_start == start, c);
         insert_start = i;
+      }
     }
     if (insert_start > 0)
       _w.setLength(0);
     _w.insert(Math.max(_w.length() + _w_cursor, 0), s, insert_start, end);
+  }
+
+  /** Reuse the word boundaries used for suggestions, including committed
+      completions and text restored by a cursor move. */
+  private void remember(CharSequence s, int start, int end, boolean continued, int separator)
+  {
+    int prefix = continued ? Math.max(0, _w.length() + _w_cursor) : 0;
+    if ((separator != ' ' && separator != '\t') || prefix + end - start - 1 > 32)
+    {
+      context = "";
+      return;
+    }
+    String word = _w.substring(0, prefix) + s.subSequence(start, end - 1);
+    if (word.isEmpty())
+      return;
+    String previous = context.substring(context.indexOf(' ') + 1);
+    context = (previous.isEmpty() ? "" : previous + " ") + word.toLowerCase(Locale.GERMAN);
   }
 
   void type_chars(CharSequence s)
@@ -233,11 +257,16 @@ public final class CurrentlyTypedWord
 
   void set_current_word(CharSequence before, int before_len, CharSequence after, int after_start)
   {
+    if (context != null)
+      context = "";
     _w.setLength(0);
     _w_cursor = 0;
     _char_after = '\0';
     if (before == null)
+    {
+      callback();
       return;
+    }
     int saved_cursor = _cursor;
     type_chars(before, 0, before_len);
     if (after != null && after_start < after.length())

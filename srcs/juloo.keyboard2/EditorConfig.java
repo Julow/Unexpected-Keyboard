@@ -42,6 +42,7 @@ public final class EditorConfig
   /** Suggestions. */
   // Doesn't override [_config.suggestions_enabled].
   public boolean should_show_candidates_view;
+  public boolean allow_context;
 
   public EditorConfig() {}
 
@@ -106,6 +107,9 @@ public final class EditorConfig
     initial_sel_end = info.initialSelEnd;
     /* Suggestions */
     should_show_candidates_view = CandidatesView.should_show(info);
+    allow_context = should_show_candidates_view
+        && (info.inputType & InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS) == 0
+        && (VERSION.SDK_INT < 26 || (options & EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING) == 0);
   }
 
   String actionLabel_of_imeAction(int action, Resources res)

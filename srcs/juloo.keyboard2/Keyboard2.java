@@ -331,6 +331,7 @@ public class Keyboard2 extends InputMethodService
   public void onFinishInputView(boolean finishingInput)
   {
     super.onFinishInputView(finishingInput);
+    _keyeventhandler.finished();
     _keyboard_layout_view.reset();
   }
 

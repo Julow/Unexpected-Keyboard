@@ -1,0 +1,116 @@
+Ich fahre heute mit dem Auto zur Arbeit.
+Kommst du morgen mit dem Auto?
+Wir holen dich mit dem Auto ab.
+Am Sonntag fahren wir mit dem Zug ans Meer.
+Ich komme diesmal mit dem Zug.
+Bist du schon mal mit dem Zug nach Hause gefahren?
+Bei gutem Wetter komme ich mit dem Fahrrad.
+Wir fahren mit dem Fahrrad zum See.
+Wann fährt der nächste Bus?
+Wann fährt dein Zug ab?
+Ich bin gleich am Bahnhof.
+Ich bin noch unterwegs.
+Ich bin in zehn Minuten da.
+Wir treffen uns vor dem Eingang.
+Wir treffen uns direkt am Gleis.
+Wo soll ich auf dich warten?
+Wo soll ich dich abholen?
+Der Bus kommt heute etwas später.
+Der Zug hat schon wieder Verspätung.
+Ich melde mich, sobald ich da bin.
+Ich melde mich nach dem Essen.
+Kannst du mir kurz helfen?
+Kannst du mir die Adresse schicken?
+Kannst du mir später Bescheid geben?
+Hast du heute Abend Zeit?
+Hast du heute schon etwas vor?
+Hast du morgen Lust auf einen Kaffee?
+Ich habe gerade deine Nachricht gelesen.
+Ich habe gerade viel zu tun.
+Ich habe noch eine Frage.
+Ich habe noch nichts von ihm gehört.
+Wie geht es dir heute?
+Wie geht es euch inzwischen?
+Das klingt nach einer guten Idee.
+Das klingt wirklich lecker.
+Danke für die schnelle Antwort!
+Danke für den schönen Abend!
+Sag mir bitte, wann du losfährst.
+Sag mir einfach, was du brauchst.
+Ich rufe dich gleich zurück.
+Ich rufe dich morgen früh an.
+Passt es dir am Dienstag?
+Passt es dir gegen fünf?
+Können wir den Termin verschieben?
+Können wir den Termin schon festmachen?
+Können wir uns eine Stunde früher treffen?
+Können wir uns morgen noch einmal absprechen?
+Ich muss den Termin leider absagen.
+Ich würde den Termin gerne bestätigen.
+Am Freitag habe ich ab Mittag Zeit.
+Am Freitag bin ich schon verabredet.
+Trag dir den Termin gleich ein.
+Schickst du mir eine Erinnerung?
+Schickst du mir bitte den Link?
+Wo finde ich die neue Version?
+Wo finde ich meine gespeicherten Dateien?
+Wo finde ich das Menü für die Sprache?
+Wie kann ich die Einstellungen ändern?
+Nach der Installation möchte ich die Einstellungen ändern.
+Auch ohne Anmeldung kannst du die Einstellungen ändern.
+Für dein Tablet kannst du die Einstellungen anpassen.
+Ich zeige dir, wie wir die Einstellungen anpassen.
+Wie kann ich die Schrift vergrößern?
+Wie kann ich die Vorschläge ausschalten?
+Wie kann ich auf Deutsch tippen?
+Ich möchte das Tastaturlayout ändern.
+Für beide Sprachen lassen sich die Tastaturlayouts anpassen.
+Auf dem Tablet ist die Tastatur zu klein.
+Auf dem Tablet funktioniert das schon gut.
+Auf dem Handy fehlt mir die obere Reihe.
+Die Tastatur bleibt beim Schreiben geöffnet.
+Die Tastatur verdeckt das letzte Wort.
+Kann ich die Tasten breiter machen?
+Kann ich die Sprache beim Tippen wechseln?
+Kann ich das Wörterbuch auch offline nutzen?
+Wie tippe ich ein großes ß?
+Wie tippe ich deutsche Anführungszeichen?
+Bei mir fehlen die Umlaute.
+Bei mir klappt das im Querformat besser.
+Die Vorschläge passen jetzt zum Satz.
+Die Vorschläge erscheinen erst nach dem zweiten Wort.
+Ich habe die Datei gerade gespeichert.
+Ich habe die Änderungen übernommen.
+Kannst du die Datei noch einmal hochladen?
+Kannst du die neue Version öffnen?
+Die Datei liegt im selben Ordner.
+Die Datei lässt sich wieder öffnen.
+Ich schicke dir den aktuellen Stand.
+Ich schicke dir gleich die beiden Dateien.
+Soll ich den PR aktualisieren?
+Ich kann heute noch den PR erstellen.
+Wer möchte den PR prüfen?
+Ich schaue mir die Änderungen heute Abend an.
+Ich schaue mir den Fehler gleich an.
+Hast du die Kommentare schon gelesen?
+Hast du die letzten Änderungen gesehen?
+Wir können die vorhandene Funktion verwenden.
+Wir können den doppelten Aufruf entfernen.
+Der erste Test läuft wieder durch.
+Danke für den Hinweis zum letzten Abschnitt!
+Guten Morgen, bist du schon wach?
+Guten Morgen und einen schönen Tag!
+Einen guten Morgen wünsche ich dir.
+Guten Abend, ich bin wieder da.
+Guten Tag, wie kann ich Ihnen helfen?
+Gute Nacht, schlaf gut!
+Gute Besserung und bis bald!
+Ich wünsche dir alles Gute.
+Ich wünsche dir einen schönen Urlaub.
+Ich wünsche dir ein schönes Wochenende.
+Wir sehen uns morgen.
+Wir sehen uns am Montag.
+Ich fahre morgen mit dem Zug zur Arbeit.
+Ich komme morgen mit dem Fahrrad ins Büro.
+Ich brauche noch etwas Zeit.
+Wann bist du zu Hause?

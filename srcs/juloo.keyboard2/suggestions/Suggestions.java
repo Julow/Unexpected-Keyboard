@@ -1,13 +1,11 @@
 package juloo.keyboard2.suggestions;
 
 import java.util.Arrays;
-import java.util.List;
-import java.util.Locale;
 import juloo.cdict.Cdict;
 import juloo.keyboard2.ComposeKey;
 import juloo.keyboard2.ComposeKeyData;
 import juloo.keyboard2.Config;
-import juloo.keyboard2.dict.Dictionaries;
+import juloo.keyboard2.Utils;
 
 /** Keep track of the word being typed and provide suggestions for
     [CandidatesView]. */
@@ -16,6 +14,8 @@ public final class Suggestions
   Callback _callback;
   Config _config;
   boolean _enabled;
+  /** Never commit a prediction automatically on space. */
+  public boolean manual_only;
 
   /** Current suggestions. The best suggestion is at index [0]. */
   public String[] suggestions = new String[MAX_COUNT];
@@ -38,22 +38,47 @@ public final class Suggestions
     clear();
   }
 
+  public void finished()
+  {
+    _enabled = false;
+    clear();
+  }
+
+  public boolean use_context()
+  {
+    String name = _config.current_dictionary_name;
+    return _config.german_model != null && _config.current_dictionary != null
+        && _config.editor_config.allow_context
+        && ("de".equals(name) || "de_AT".equals(name) || "de_CH".equals(name));
+  }
+
   public void currently_typed_word(String word)
+  {
+    currently_typed_word(word, null);
+  }
+
+  public void currently_typed_word(String word, String context)
   {
     if (!_enabled)
       return;
-    if (word.length() < 2 || _config.current_dictionary == null)
-      clear();
-    else
+    clear();
+    if (word.length() >= 2 && _config.current_dictionary != null)
       query_suggestions(word);
+    if (context != null && use_context())
+    {
+      String first = suggestions[0];
+      count = _config.german_model.complete(context, word, _config.current_dictionary,
+          suggestions, count, MAX_COUNT);
+      manual_only = count > 0 && !suggestions[0].equals(first);
+    }
     _callback.set_suggestions(this);
   }
 
   void clear()
   {
+    manual_only = false;
     count = 0;
-    for (int i = 0; i < MAX_COUNT; i++)
-      suggestions[i] = null;
+    Arrays.fill(suggestions, null);
     emoji_suggestion = null;
   }
 
@@ -88,9 +113,7 @@ public final class Suggestions
   {
     // TODO: Use the dictionary locale
     for (int i = 0; i < count; i++)
-      s[i] =
-        s[i].substring(0, 1).toUpperCase(Locale.getDefault())
-        + s[i].substring(1);
+      s[i] = Utils.capitalize_string(s[i]);
   }
 
   String query_emoji(String word)

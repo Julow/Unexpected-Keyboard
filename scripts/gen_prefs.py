@@ -49,6 +49,9 @@ def preferences():
       Bool("suggestions_add_space", True,
            title="pref_suggestions_add_space_title",
            summary="@string/pref_suggestions_add_space_summary"),
+      Bool("german_context", False,
+           title="pref_german_context_title",
+           summary="@string/pref_german_context_summary"),
     ]),
 
     Category("pref_category_typing", [
