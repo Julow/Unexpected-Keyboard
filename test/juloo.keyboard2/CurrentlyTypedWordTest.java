@@ -1,5 +1,7 @@
 package juloo.keyboard2;
 
+import android.view.inputmethod.InputConnection;
+import java.lang.reflect.Proxy;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
@@ -13,6 +15,49 @@ public class CurrentlyTypedWordTest
     word._enabled = true;
     word._cursor = before.length();
     word.set_current_word(before, after);
+  }
+
+  void remote_editor(String after)
+  {
+    place_cursor("", "");
+    word._transient_buffer = true;
+    word._ic = (InputConnection)Proxy.newProxyInstance(getClass().getClassLoader(),
+        new Class<?>[] {InputConnection.class}, (proxy, method, args) -> {
+          assertEquals("getTextAfterCursor", method.getName());
+          return after;
+        });
+  }
+
+  @Test public void remote_flush_keeps_the_prefix_after_a_separator()
+  {
+    remote_editor("");
+    word.typed("der rich");
+    word.selection_updated(8, 0, 0);
+    word.typed("ti");
+    assertEquals("richti", suggested);
+    assertEquals(0, word.cursor_relative());
+    word.remove_surrounding_text(6, 0);
+    assertEquals(0, word._cursor);
+  }
+
+  @Test public void remote_flush_does_not_move_the_first_letter_to_the_end()
+  {
+    remote_editor("");
+    word.typed("s");
+    word.selection_updated(1, 0, 0);
+    word.typed("cree");
+    assertEquals("scree", suggested);
+    assertEquals(0, word.cursor_relative());
+  }
+
+  @Test public void real_move_to_start_still_inserts_before_the_word()
+  {
+    remote_editor("s");
+    word.typed("s");
+    word.selection_updated(1, 0, 0);
+    word.typed("a");
+    assertEquals("as", suggested);
+    assertEquals(-1, word.cursor_relative());
   }
 
   @Test public void replace_word_in_sentence_then_continue_typing()

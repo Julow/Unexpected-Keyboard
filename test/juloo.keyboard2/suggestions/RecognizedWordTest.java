@@ -12,9 +12,9 @@ public class RecognizedWordTest
   @Test public void lowercase_word_skips_capitalized_completions_after_cursor_move()
   {
     List<String> words = Arrays.asList("diese", "dieser", "diesem", "ist", "Istanbul", "Isthmus");
-    results.rank(words::get, 0, new int[] {1, 2}, Suggestions.NO_RESULTS, false);
+    results.rank(words::get, 0, new int[] {1, 2}, 0, false);
     assertEquals(3, results.count);
-    results.rank(words::get, 3, new int[] {4, 5}, Suggestions.NO_RESULTS, false);
+    results.rank(words::get, 3, new int[] {4, 5}, 0, false);
     assertEquals(1, results.count);
     assertArrayEquals(new String[] { "ist", null, null }, results.suggestions);
   }
@@ -22,15 +22,31 @@ public class RecognizedWordTest
   @Test public void keep_nouns_umlauts_and_distinct_completions()
   {
     List<String> words = Arrays.asList("Haus", "Hause", "Hause", "Häuser");
-    results.rank(words::get, 0, new int[] {1, 2, 3}, Suggestions.NO_RESULTS, false);
+    results.rank(words::get, 0, new int[] {1, 2, 3}, 0, false);
     assertArrayEquals(new String[] { "Haus", "Hause", "Häuser" }, results.suggestions);
   }
 
   @Test public void capitalize_before_removing_duplicate_corrections()
   {
     List<String> words = Arrays.asList("tastatur", "Tastatur", "Tastaturen", "Tastaturlayout");
-    results.rank(words::get, -1, new int[] {0, 2}, new int[] {1, 3}, true);
+    results.rank(words::get, -1, new int[] {0, 2}, 0, true);
+    results.add_matches(words::get, new int[] {1, 3}, 2, true);
     assertArrayEquals(new String[] { "Tastatur", "Tastaturen", "Tastaturlayout" },
         results.suggestions);
+  }
+
+  @Test public void prefer_completions_over_changes_to_the_typed_prefix()
+  {
+    List<String> words = Arrays.asList("screen", "Screenshot", "Screenshots", "Cree", "Spree");
+    results.rank(words::get, -1, new int[] {0, 1, 2}, 0, false);
+    results.add_matches(words::get, new int[] {3, 4}, 2, false);
+    assertArrayEquals(new String[] { "screen", "Screenshot", "Screenshots" }, results.suggestions);
+  }
+
+  @Test public void keep_equally_frequent_capitalized_completions()
+  {
+    List<String> words = Arrays.asList("screen", "Screenshot", "Screenshots", "Screening");
+    results.rank(words::get, 0, new int[] {1, 2, 3}, 2, false);
+    assertArrayEquals(new String[] { "screen", "Screenshot", "Screenshots" }, results.suggestions);
   }
 }

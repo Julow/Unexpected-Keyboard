@@ -26,6 +26,9 @@ public final class CurrentlyTypedWord
   boolean _has_selection = false;
   /** Used to avoid concurrent refreshes in [delayed_refresh()]. */
   boolean _refresh_pending = false;
+  /** Only keep text that was just typed into a transient editor. */
+  boolean _transient_buffer;
+  private boolean _typed_at_end;
 
   /** The estimated cursor position in UTF-16 units. Used to avoid expensive IPC
       calls when the typed word can be estimated locally with [typed]. When the
@@ -78,6 +81,7 @@ public final class CurrentlyTypedWord
     _refresh_pending = false;
     EditorConfig e = conf.editor_config;
     _ic = e.should_show_candidates_view ? ic : null;
+    _transient_buffer = e.transient_input_buffer;
     _enabled = true;
     _has_selection = e.initial_sel_start != e.initial_sel_end;
     _cursor = e.initial_sel_start;
@@ -95,6 +99,7 @@ public final class CurrentlyTypedWord
     _has_selection = false;
     _cursor += s.length();
     type_chars(s);
+    _typed_at_end = _w_cursor == 0 && _w.length() > 0;
     callback();
   }
 
@@ -113,6 +118,19 @@ public final class CurrentlyTypedWord
     }
     else if (newSelStart != _cursor)
     {
+      // Windows App can flush its local buffer while the remote caret stays
+      // at the end of the word. A real move to the start leaves text ahead.
+      if (_transient_buffer && _typed_at_end && newSelStart == 0 &&
+          !_refresh_pending && _ic != null)
+      {
+        CharSequence after = _ic.getTextAfterCursor(1, 0);
+        if (after != null && after.length() == 0)
+        {
+          _cursor = 0;
+          return;
+        }
+      }
+      _typed_at_end = false;
       // Reuse the cached word only if the editor moved from our known cursor.
       boolean known_start = oldSelStart == _cursor;
       _w_cursor += newSelStart - _cursor;
@@ -126,6 +144,7 @@ public final class CurrentlyTypedWord
   {
     if (!_enabled)
       return;
+    _typed_at_end = false;
     switch (code)
     {
       case KeyEvent.KEYCODE_DEL:
@@ -148,7 +167,10 @@ public final class CurrentlyTypedWord
     int c = len + _w_cursor;
     int end = Math.min(c + remove_after, len);
     _w.delete(Math.max(c - remove_before, 0), end);
+    // A remote word can span more than one local input buffer.
     _cursor -= remove_before;
+    if (_transient_buffer && _cursor < 0)
+      _cursor = 0;
     // Only the part of the suffix that survived is still after the cursor.
     _w_cursor = end - len;
     callback();
@@ -240,6 +262,7 @@ public final class CurrentlyTypedWord
 
   void set_current_word(CharSequence before, int before_len, CharSequence after, int after_start)
   {
+    _typed_at_end = false;
     _w.setLength(0);
     _w_cursor = 0;
     _char_after = '\0';
