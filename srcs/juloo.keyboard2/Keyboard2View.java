@@ -28,7 +28,9 @@ public class Keyboard2View extends View
 {
   private KeyboardData _keyboard;
   private CandidatesView _candidates;
+  private SuggestionLayout _suggestion_layout;
   private float _suggestion_height;
+  private float _measured_rows;
 
   /** The key holding the shift key is used to set shift state from
       autocapitalisation. */
@@ -142,8 +144,16 @@ public class Keyboard2View extends View
   {
     _mods = Pointers.Modifiers.EMPTY;
     _pointers.clear();
-    requestLayout();
+    refresh_geometry();
     invalidate();
+  }
+
+  /** A layout or preference change can affect spacing and paints at the same size. */
+  public void refresh_geometry()
+  {
+    _suggestion_layout = null;
+    _measured_rows = Float.NaN;
+    requestLayout();
   }
 
   void set_fake_ptr_latched(KeyboardData.Key key, KeyValue kv, boolean latched,
@@ -295,20 +305,26 @@ public class Keyboard2View extends View
     int width = dm.widthPixels;
     _marginLeft = Math.max(_config.horizontal_margin, _insets_left);
     _marginRight = Math.max(_config.horizontal_margin, _insets_right);
-    _marginBottom = _config.margin_bottom + _insets_bottom;
-    _keyWidth = (width - _marginLeft - _marginRight) / _keyboard.keysWidth;
-    SuggestionLayout suggestions = null;
-    if (_candidates != null && _candidates.getVisibility() == VISIBLE)
-      suggestions = new SuggestionLayout(_keyboard, _config.suggestions_count_left,
+    float bottom = _config.margin_bottom + _insets_bottom;
+    float keyWidth = (width - _marginLeft - _marginRight) / _keyboard.keysWidth;
+    boolean visible = _candidates != null && _candidates.getVisibility() == VISIBLE;
+    if (visible && _suggestion_layout == null)
+      _suggestion_layout = new SuggestionLayout(_keyboard, _config.suggestions_count_left,
           _config.suggestions_count_right, _config.suggestions_key_width,
           _config.suggestions_offset_left, _config.suggestions_offset_right,
           _config.emoji_dictionary != null);
-    float suggestionRows = suggestions == null ? 0 : suggestions.height;
+    float suggestionRows = visible ? _suggestion_layout.height : 0;
     float rows = _keyboard.keysHeight + suggestionRows;
-    _tc = new Theme.Computed(_theme, _config, _keyWidth, rows, _marginBottom);
+    if (_tc == null || rows != _measured_rows || keyWidth != _keyWidth || bottom != _marginBottom)
+    {
+      _measured_rows = rows;
+      _keyWidth = keyWidth;
+      _marginBottom = bottom;
+      _tc = new Theme.Computed(_theme, _config, _keyWidth, rows, _marginBottom);
+    }
     _suggestion_height = suggestionRows * _tc.row_height;
     if (_candidates != null)
-      _candidates.set_geometry(this, suggestions, _tc, _marginLeft,
+      _candidates.set_geometry(this, visible ? _suggestion_layout : null, _tc, _marginLeft,
           width - _marginRight, _keyWidth);
     // Compute the size of labels based on the width or the height of keys. The
     // margin around keys is taken into account. Keys normal aspect ratio is

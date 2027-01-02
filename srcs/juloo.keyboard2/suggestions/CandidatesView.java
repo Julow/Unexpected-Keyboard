@@ -79,7 +79,7 @@ public class CandidatesView extends FrameLayout
       lang.setText(SupportedDictionaries.get(getResources())
           .get_display_name(config.current_dictionary_name));
     if (_keyboard != null)
-      _keyboard.requestLayout();
+      _keyboard.refresh_geometry();
   }
 
   @Override
@@ -130,7 +130,8 @@ public class CandidatesView extends FrameLayout
         return true;
       });
       setLongClickable(false);
-      addView(this, new LayoutParams(0, LayoutParams.MATCH_PARENT, Gravity.TOP | Gravity.LEFT));
+      // The physical x position is set by place(), independently of text direction.
+      addView(this, new LayoutParams(0, LayoutParams.MATCH_PARENT, Gravity.TOP));
     }
 
     private boolean editable(String word)
