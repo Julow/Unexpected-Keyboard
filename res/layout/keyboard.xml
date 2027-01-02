@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:hardwareAccelerated="false" android:orientation="vertical" android:background="?attr/colorKeyboard">
+  <FrameLayout android:id="@+id/floating_handle_bar" android:layout_width="match_parent" android:layout_height="24dp" android:visibility="gone">
+    <TextView android:id="@+id/floating_height_grip" android:layout_width="48dp" android:layout_height="match_parent" android:layout_gravity="start" android:gravity="center" android:text="↕" android:textSize="16sp"/>
+    <View android:layout_width="44dp" android:layout_height="4dp" android:layout_gravity="center" android:background="@drawable/floating_handle_pill"/>
+    <TextView android:id="@+id/floating_width_grip" android:layout_width="48dp" android:layout_height="match_parent" android:layout_gravity="end" android:gravity="center" android:text="↔" android:textSize="16sp"/>
+  </FrameLayout>
   <juloo.keyboard2.suggestions.CandidatesView android:id="@+id/candidates_view" style="@style/candidates_view">
     <TextView android:id="@+id/candidates_emoji" style="@style/candidates_emoji"/>
     <TextView android:id="@+id/candidates_left" style="@style/candidates_item"/>

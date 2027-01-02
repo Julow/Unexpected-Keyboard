@@ -31,6 +31,7 @@ public class ExtraKeysPreference
     "compose",
     "voice_typing",
     "switch_clipboard",
+    "toggle_floating",
     "accent_aigu",
     "accent_grave",
     "accent_double_aigu",

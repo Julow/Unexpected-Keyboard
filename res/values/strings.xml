@@ -62,6 +62,8 @@
     <string name="pref_number_entry_layout_number">Number pane</string>
     <string name="pref_number_entry_layout_normal">Use the main layout</string>
     <string name="pref_category_style">Style</string>
+    <string name="pref_floating_keyboard_title">Floating keyboard</string>
+    <string name="pref_floating_keyboard_summary">Show the keyboard in a movable floating window (drag the handle to move, tap it to dock)</string>
     <string name="pref_margin_bottom_title">Margin bottom</string>
     <string name="pref_keyboard_height_title">Keyboard height</string>
     <string name="pref_horizontal_margin_title">Horizontal margin</string>

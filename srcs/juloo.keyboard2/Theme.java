@@ -129,7 +129,8 @@ public class Theme
       // Make sure that the layout isn't higher than the screen. Take the
       // height of the candidates view into account.
       row_height = Math.min(config.keyboard_rows_height_pixels,
-          (config.screenHeightPixels - config.keyboard_rows_height_pixels) / layout.keysHeight);
+              (config.screenHeightPixels - config.keyboard_rows_height_pixels) / layout.keysHeight)
+              * (config.floating_keyboard ? config.floating_height_scale : 1f);
       vertical_margin = config.key_vertical_margin_ratio * row_height;
       horizontal_margin = config.key_horizontal_margin_ratio * keyWidth;
       // Add half of the key margin on the left and on the top as it's also
