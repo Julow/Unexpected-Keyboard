@@ -62,8 +62,7 @@ public final class KeyEventHandler
 
   void finished()
   {
-    _typedword.context = null;
-    _typedword._refresh_pending = false;
+    _typedword.finished();
     _suggestions.finished();
     last_replaced_word = null;
   }
@@ -72,6 +71,9 @@ public final class KeyEventHandler
   public void selection_updated(int oldSelStart, int newSelStart, int newSelEnd)
   {
     _autocap.selection_updated(oldSelStart, newSelStart);
+    // Backspace can only undo a suggestion at its original position.
+    if (newSelStart != newSelEnd || newSelStart != _typedword._cursor)
+      last_replaced_word = null;
     _typedword.selection_updated(oldSelStart, newSelStart, newSelEnd);
   }
 
@@ -142,6 +144,9 @@ public final class KeyEventHandler
   @Override
   public void suggestion_entered(String text)
   {
+    // A completion key can be empty after moving to a different word.
+    if (text.isEmpty())
+      return;
     suggestion_entered(text,
         _config.suggestions_add_space && _typedword.is_eol());
     _last_action = _next_last_action;
