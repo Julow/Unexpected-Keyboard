@@ -120,11 +120,12 @@ public final class CurrentlyTypedWord
     {
       // Windows App can flush its local buffer while the remote caret stays
       // at the end of the word. A real move to the start leaves text ahead.
-      if (_transient_buffer && _typed_at_end && newSelStart == 0 &&
-          !_refresh_pending && _ic != null)
+      if (_transient_buffer && _typed_at_end && !_refresh_pending && _ic != null)
       {
-        CharSequence after = _ic.getTextAfterCursor(1, 0);
-        if (after != null && after.length() == 0)
+        // A delayed nonzero selection can refer to an already flushed
+        // buffer. Require an explicitly empty editor on both sides then.
+        if (known_empty(_ic.getTextAfterCursor(1, 0)) &&
+            (newSelStart == 0 || known_empty(_ic.getTextBeforeCursor(1, 0))))
         {
           _cursor = 0;
           return;
@@ -138,6 +139,11 @@ public final class CurrentlyTypedWord
       if (!known_start || _w_cursor < -_w.length() || _w_cursor > 0)
         refresh_current_word();
     }
+  }
+
+  private static boolean known_empty(CharSequence text)
+  {
+    return text != null && text.length() == 0;
   }
 
   public void event_sent(int code, int meta)

@@ -20,10 +20,17 @@ public class CurrentlyTypedWordTest
 
   void remote_editor(String after)
   {
+    remote_editor(null, after);
+  }
+
+  void remote_editor(String before, String after)
+  {
     place_cursor("", "");
     word._transient_buffer = true;
     word._ic = (InputConnection)Proxy.newProxyInstance(getClass().getClassLoader(),
         new Class<?>[] {InputConnection.class}, (proxy, method, args) -> {
+          if (method.getName().equals("getTextBeforeCursor"))
+            return before;
           assertEquals("getTextAfterCursor", method.getName());
           return after;
         });
@@ -71,6 +78,23 @@ public class CurrentlyTypedWordTest
     word.typed("a");
     assertEquals("as", suggested);
     assertEquals(-1, word.cursor_relative());
+  }
+
+  @Test public void delayed_selection_requires_a_confirmed_empty_editor()
+  {
+    remote_editor("", "");
+    word.typed("auß");
+    word.selection_updated(0, 1, 1);
+    word.selection_updated(1, 0, 0);
+    word.typed("er");
+    assertEquals("außer", suggested);
+    for (String before : new String[] { null, "a" })
+    {
+      remote_editor(before, "");
+      word.typed("auß");
+      word.selection_updated(3, 1, 1);
+      assertEquals(-2, word.cursor_relative());
+    }
   }
 
   @Test public void replace_word_in_sentence_then_continue_typing()
