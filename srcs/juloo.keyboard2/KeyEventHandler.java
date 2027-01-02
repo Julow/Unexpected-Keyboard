@@ -109,8 +109,8 @@ public final class KeyEventHandler
     update_meta_state(mods);
     switch (key.getKind())
     {
-      case Char: send_text(String.valueOf(key.getChar())); break;
-      case String: send_text(key.getString()); break;
+      case Char: send_text(String.valueOf(key.getChar()), true); break;
+      case String: send_text(key.getString(), true); break;
       case Event: _recv.handle_event_key(key.getEvent()); break;
       case Keyevent: send_key_down_up(key.getKeyevent()); break;
       case Modifier: break;
@@ -142,11 +142,9 @@ public final class KeyEventHandler
   {
     if (add_space_after)
       text = text + " ";
-    String old = _typedword.get();
     int cur_rel = _typedword.cursor_relative();
-    replace_surrounding_text(old.length() + cur_rel, -cur_rel, text);
-    last_replaced_word = old;
-    last_replacement_word_len = text.length();
+    replace_surrounding_text(_recv.getCurrentInputConnection(),
+        _typedword.get().length() + cur_rel, -cur_rel, text, add_space_after);
     _next_last_action = LastAction.SUGGESTION_ENTERED;
   }
 
@@ -267,26 +265,55 @@ public final class KeyEventHandler
 
   void send_text(String text)
   {
-    InputConnection conn = _recv.getCurrentInputConnection();
-    if (conn == null)
-      return;
-    _autocap.typed(text);
-    _typedword.typed(text);
-    conn.commitText(text, 1);
+    send_text(text, false);
   }
 
-  void replace_surrounding_text(int remove_before, int remove_after,
-      String new_text)
+  private void send_text(String text, boolean from_key)
   {
     InputConnection conn = _recv.getCurrentInputConnection();
     if (conn == null)
       return;
+    _autocap.typed(text);
+    if (from_key && closes_word(text) && _typedword.has_suggestion_space(conn))
+    {
+      replace_surrounding_text(conn, 1, 0, text, false);
+      return;
+    }
+    _typedword.typed(text);
+    conn.commitText(text, 1);
+  }
+
+  /** Include keys that insert several punctuation marks, such as "?!". */
+  static boolean closes_word(String text)
+  {
+    for (int i = 0; i < text.length(); i++)
+    {
+      char c = text.charAt(i);
+      if (".,;:!?…".indexOf(c) < 0 && Character.getType(c) != Character.END_PUNCTUATION)
+        return false;
+    }
+    return !text.isEmpty();
+  }
+
+  private void replace_surrounding_text(InputConnection conn, int remove_before,
+      int remove_after, String new_text, boolean suggestion_with_space)
+  {
+    if (conn == null)
+      return;
     conn.beginBatchEdit();
-    conn.deleteSurroundingText(remove_before, remove_after);
-    conn.commitText(new_text, 1);
-    _typedword.remove_surrounding_text(remove_before, remove_after);
-    _typedword.typed(new_text);
-    conn.endBatchEdit();
+    try
+    {
+      boolean deleted = conn.deleteSurroundingText(remove_before, remove_after);
+      boolean committed = conn.commitText(new_text, 1);
+      if (deleted)
+        _typedword.remove_surrounding_text(remove_before, remove_after);
+      if (committed)
+        _typedword.typed(new_text, suggestion_with_space);
+    }
+    finally
+    {
+      conn.endBatchEdit();
+    }
   }
 
   /** See {!InputConnection.performContextMenuAction}. */
@@ -336,7 +363,7 @@ public final class KeyEventHandler
       case FORWARD_DELETE_WORD: send_key_down_up(KeyEvent.KEYCODE_FORWARD_DEL, KeyEvent.META_CTRL_ON | KeyEvent.META_CTRL_LEFT_ON); break;
       case SELECTION_CANCEL: cancel_selection(); break;
       case SPACE_BAR: handle_space_bar(); break;
-      case BACKSPACE: handle_backspace(); break;
+      case BACKSPACE: send_key_down_up(KeyEvent.KEYCODE_DEL); break;
     }
   }
 
@@ -568,14 +595,6 @@ public final class KeyEventHandler
       _recv.selection_state_changed(false);
   }
 
-  /** The word that was replaced by a suggestion when the last action was to
-      enter a suggestion (with the space bar or the candidates view) or [null]
-      otherwise. */
-  String last_replaced_word = null;
-  /** Length of the text before the cursor that should be replaced by
-      backspace. */
-  int last_replacement_word_len = 0;
-
   /** Implement autocorrect when enabled in the settings. */
   void handle_space_bar()
   {
@@ -593,22 +612,6 @@ public final class KeyEventHandler
       }
     }
     send_text(" ");
-  }
-
-  /** Undo the last autocorrect. */
-  void handle_backspace()
-  {
-    if (_last_action == LastAction.SUGGESTION_ENTERED
-        && last_replaced_word != null)
-    {
-      replace_surrounding_text(last_replacement_word_len, 0, last_replaced_word + " ");
-      last_replaced_word = null;
-      _next_last_action = LastAction.SUGGESTION_UNDO;
-    }
-    else
-    {
-      send_key_down_up(KeyEvent.KEYCODE_DEL);
-    }
   }
 
   public static interface IReceiver extends Suggestions.Callback

@@ -2,12 +2,11 @@ package juloo.keyboard2;
 
 import android.os.Build.VERSION;
 import android.os.Handler;
+import android.text.TextUtils;
 import android.view.KeyEvent;
-import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.view.inputmethod.SurroundingText;
 import androidx.annotation.RequiresApi;
-import java.util.List;
 
 /** Keep track of the word being typed. This also tracks whether the selection
     is empty. */
@@ -27,7 +26,7 @@ public final class CurrentlyTypedWord
   /** Used to avoid concurrent refreshes in [delayed_refresh()]. */
   boolean _refresh_pending = false;
 
-  /** The estimated cursor position in code points. Used to avoid expensive IPC
+  /** The estimated cursor position in UTF-16 units. Used to avoid expensive IPC
       calls when the typed word can be estimated locally with [typed]. When the
       cursor position gets out of sync, the text before the cursor is queried
       again to the editor. */
@@ -35,6 +34,8 @@ public final class CurrentlyTypedWord
   /** The cursor position within the current word relative to the end of the
       word in chars. Equal to [0] when the cursor is at the end of the word. */
   int _w_cursor;
+  /** Exact suggestion including the space we added, until the next edit. */
+  String _spaced_suggestion;
 
   /** Char after the current word. ['\0'] if it's the end of the input. */
   char _char_after = '\0';
@@ -75,6 +76,7 @@ public final class CurrentlyTypedWord
   public void started(Config conf, InputConnection ic)
   {
     _ic = ic;
+    _spaced_suggestion = null;
     _enabled = true;
     EditorConfig e = conf.editor_config;
     _has_selection = e.initial_sel_start != e.initial_sel_end;
@@ -86,8 +88,14 @@ public final class CurrentlyTypedWord
 
   public void typed(String s)
   {
+    typed(s, false);
+  }
+
+  void typed(String s, boolean suggestion_with_space)
+  {
     if (!_enabled)
       return;
+    _spaced_suggestion = suggestion_with_space ? s : null;
     _has_selection = false;
     type_chars(s);
     callback();
@@ -100,6 +108,8 @@ public final class CurrentlyTypedWord
     if (!_enabled)
       return;
     boolean new_has_sel = newSelStart != newSelEnd;
+    if (new_has_sel || newSelStart != _cursor)
+      _spaced_suggestion = null;
     if (new_has_sel || _has_selection) // Selection was on or is now on.
     {
       _cursor = newSelStart;
@@ -119,6 +129,8 @@ public final class CurrentlyTypedWord
   {
     if (!_enabled)
       return;
+    if (code != KeyEvent.KEYCODE_SHIFT_LEFT && code != KeyEvent.KEYCODE_SHIFT_RIGHT)
+      _spaced_suggestion = null;
     switch (code)
     {
       case KeyEvent.KEYCODE_DEL:
@@ -137,12 +149,37 @@ public final class CurrentlyTypedWord
   {
     if (!_enabled)
       return;
+    _spaced_suggestion = null;
     int len = _w.length();
     int c = len + _w_cursor;
     _w.delete(Math.max(c - remove_before, 0), Math.max(Math.min(c + remove_after, len), 0));
     _cursor -= remove_before;
     _w_cursor -= remove_after;
     callback();
+  }
+
+  /** Editor callbacks can arrive late. Verify the text and selection before
+      deleting even a single character. */
+  boolean has_suggestion_space(InputConnection conn)
+  {
+    String expected = _spaced_suggestion;
+    if (expected == null || conn != _ic || _has_selection)
+      return false;
+    if (VERSION.SDK_INT >= 31)
+    {
+      SurroundingText st = conn.getSurroundingText(expected.length(), 0, 0);
+      if (st != null)
+      {
+        int cursor = st.getSelectionStart();
+        return cursor == st.getSelectionEnd() && cursor >= expected.length()
+            && (st.getOffset() < 0 || st.getOffset() + cursor == _cursor)
+            && TextUtils.regionMatches(st.getText(), cursor - expected.length(),
+                expected, 0, expected.length());
+      }
+    }
+    CharSequence before = conn.getTextBeforeCursor(expected.length(), 0);
+    return before != null && expected.contentEquals(before)
+        && TextUtils.isEmpty(conn.getSelectedText(0));
   }
 
   void callback()
@@ -155,12 +192,12 @@ public final class CurrentlyTypedWord
   void type_chars(CharSequence s, int start, int end)
   {
     int insert_start = 0;
-    // Iterate over code points as that's the unit of [_cursor].
+    // Editor selection offsets count UTF-16 units, even for non-BMP letters.
+    _cursor += end - start;
     for (int i = start; i < end;)
     {
       int c = Character.codePointAt(s, i);
       i += Character.charCount(c);
-      _cursor++;
       // [i >= end] might happen when the cursor is in the middle of a
       // surrogate pair
       if (!is_word_char(c) && i <= end)
