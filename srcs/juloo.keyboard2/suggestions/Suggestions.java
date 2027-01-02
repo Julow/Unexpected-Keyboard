@@ -1,11 +1,11 @@
 package juloo.keyboard2.suggestions;
 
 import java.util.Arrays;
-import java.util.Locale;
 import juloo.cdict.Cdict;
 import juloo.keyboard2.ComposeKey;
 import juloo.keyboard2.ComposeKeyData;
 import juloo.keyboard2.Config;
+import juloo.keyboard2.Utils;
 
 /** Keep track of the word being typed and provide suggestions for
     [CandidatesView]. */
@@ -41,8 +41,9 @@ public final class Suggestions
     if (!_enabled)
       return;
     // Split layouts read slots directly, including those past the new count.
-    clear();
-    if (word.length() >= 2 && _config.current_dictionary != null)
+    if (word.length() < 2 || _config.current_dictionary == null)
+      clear();
+    else
       query_suggestions(word);
     _callback.set_suggestions(this);
   }
@@ -57,37 +58,50 @@ public final class Suggestions
   int query_suggestions(String word)
   {
     Cdict dict = _config.current_dictionary;
-    boolean first_char_upper = Character.isUpperCase(word.charAt(0));
+    boolean first_char_upper = Character.isUpperCase(word.codePointAt(0));
     word = apply_substitutions(word);
     Cdict.Result r = dict.find(word);
-    int i = 0;
-    if (r.found)
-      suggestions[i++] = dict.word(r.index);
-    int[] suffixes = dict.suffixes(r, MAX_COUNT);
-    // Disable distance search for small words
-    int[] dist = (word.length() < 3 || i + 1 >= MAX_COUNT) ? NO_RESULTS :
-      dict.distance(word, 1, MAX_COUNT);
-    for (int j = 0; j < MAX_COUNT && i < MAX_COUNT; j++)
-    {
-      if (suffixes.length > j)
-        suggestions[i++] = dict.word(suffixes[j]);
-      if (dist.length > j && i < MAX_COUNT)
-        suggestions[i++] = dict.word(dist[j]);
-    }
-    if (first_char_upper)
-      capitalize_results(suggestions, i);
+    // Leave room for aliases and only look for typos in unrecognized words.
+    int fetch = 2 * MAX_COUNT;
+    int[] suffixes = dict.suffixes(r, fetch);
+    int[] dist = r.found || word.length() < 3 ? NO_RESULTS : dict.distance(word, 1, fetch);
+    rank(dict::word, r.found ? r.index : -1, suffixes, dist, first_char_upper);
     emoji_suggestion = query_emoji(word); // word with substitutions applied
-    count = i;
-    return i;
+    return count;
   }
 
-  static void capitalize_results(String[] s, int count)
+  /** Resolve dictionary aliases only as far as needed to fill the slots. */
+  interface WordLookup { String word(int index); }
+
+  void rank(WordLookup words, int exact, int[] suffixes, int[] dist, boolean capitalize)
   {
-    // TODO: Use the dictionary locale
+    clear();
+    if (exact >= 0)
+      add_word(words.word(exact), capitalize);
+    // The lookup folds case and accents. Keep umlaut variants such as Haus
+    // and Häuser, but avoid offering Istanbul for a recognized lowercase ist.
+    boolean lowercase = exact >= 0 && Character.isLowerCase(suggestions[0].codePointAt(0));
+    for (int i = 0; count < MAX_COUNT && (i < suffixes.length || i < dist.length); i++)
+    {
+      if (i < suffixes.length)
+      {
+        String word = words.word(suffixes[i]);
+        if (!lowercase || !Character.isUpperCase(word.codePointAt(0)))
+          add_word(word, capitalize);
+      }
+      if (count < MAX_COUNT && i < dist.length)
+        add_word(words.word(dist[i]), capitalize);
+    }
+  }
+
+  private void add_word(String word, boolean capitalize)
+  {
+    if (capitalize)
+      word = Utils.capitalize_string(word);
     for (int i = 0; i < count; i++)
-      s[i] =
-        s[i].substring(0, 1).toUpperCase(Locale.getDefault())
-        + s[i].substring(1);
+      if (word.equals(suggestions[i]))
+        return;
+    suggestions[count++] = word;
   }
 
   String query_emoji(String word)
