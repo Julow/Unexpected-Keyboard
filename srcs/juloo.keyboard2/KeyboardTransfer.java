@@ -11,31 +11,76 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.EnumSet;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
+import java.util.TreeSet;
+import juloo.keyboard2.dict.Dictionaries;
+import juloo.keyboard2.dict.SupportedDictionaries;
 import juloo.keyboard2.suggestions.PersonalDictionary;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/** A transfer contains confirmed counts and optionally the portable settings.
-    Only the receiver writes a local undo snapshot. */
+/** The same selected groups are used for the transfer and its local undo snapshot.
+    Dictionary files follow the metadata frame and never enter the JSON. */
 final class KeyboardTransfer
 {
   private static final String SETTINGS = "settings";
   private static final String WORDS = "words";
+  private static final String FILES = "dictionaries";
+  private static final String CATEGORIES = "categories";
   private final Map<String, Integer> words = new TreeMap<>();
+  final Set<TransferCategory> categories = EnumSet.noneOf(TransferCategory.class);
+  final Set<String> dictionaries = new TreeSet<>();
   final TransferSettings settings;
 
-  static byte[] capture(Context ctx, boolean full) throws IOException, JSONException
+  private static boolean has_settings(Set<TransferCategory> groups)
   {
-    Map<String, Integer> counts = PersonalDictionary.snapshot(ctx);
-    if (!PersonalDictionary.valid_entries(counts))
-      throw new IOException("Vocabulary unavailable");
-    JSONObject data = new JSONObject().put("version", 1).put(WORDS, new JSONObject(counts));
-    if (full)
-      data.put(SETTINGS, TransferSettings.capture(ctx));
+    for (TransferCategory group : groups)
+      if (group != TransferCategory.WORDS && group != TransferCategory.DICTIONARIES)
+        return true;
+    return false;
+  }
+
+  static byte[] capture(Context ctx, Set<TransferCategory> groups) throws IOException, JSONException
+  {
+    Set<String> files = groups.contains(TransferCategory.DICTIONARIES) ?
+      Dictionaries.instance(ctx).get_installed() : Collections.emptySet();
+    return capture(ctx, groups, files);
+  }
+
+  /** For undo, record only the files which did not already exist. */
+  byte[] before_import(Context ctx, Set<String> additions) throws IOException, JSONException
+  {
+    if (settings != null)
+      settings.check_layouts(ctx, categories);
+    return capture(ctx, categories, additions);
+  }
+
+  private static byte[] capture(Context ctx, Set<TransferCategory> groups, Set<String> files)
+      throws IOException, JSONException
+  {
+    if (groups.isEmpty())
+      throw new IOException("Empty selection");
+    JSONArray names = new JSONArray();
+    for (TransferCategory group : groups)
+      names.put(group.name());
+    JSONObject data = new JSONObject().put("version", 2).put(CATEGORIES, names);
+    if (groups.contains(TransferCategory.WORDS))
+    {
+      Map<String, Integer> counts = PersonalDictionary.snapshot(ctx);
+      if (!PersonalDictionary.valid_entries(counts))
+        throw new IOException("Vocabulary unavailable");
+      data.put(WORDS, new JSONObject(counts));
+    }
+    if (has_settings(groups))
+      data.put(SETTINGS, TransferSettings.capture(ctx, groups));
+    if (groups.contains(TransferCategory.DICTIONARIES))
+      data.put(FILES, new JSONArray(files));
     byte[] bytes = data.toString().getBytes(StandardCharsets.UTF_8);
     if (bytes.length > KeyboardLink.MAX_BYTES)
       throw new IOException("Transfer too large");
@@ -99,9 +144,56 @@ final class KeyboardTransfer
 
   private KeyboardTransfer(Context ctx, JSONObject data) throws IOException, JSONException
   {
-    if (!Integer.valueOf(1).equals(data.get("version")) || data.length() != (data.has(SETTINGS) ? 3 : 2))
+    int fields = 1;
+    Object version = data.get("version");
+    if (Integer.valueOf(1).equals(version))
+    {
+      // Original backups predate both the category picker and dictionary files.
+      if (data.has(SETTINGS))
+        categories.addAll(EnumSet.complementOf(EnumSet.of(TransferCategory.DICTIONARIES)));
+      else
+        categories.add(TransferCategory.WORDS);
+    }
+    else if (Integer.valueOf(2).equals(version))
+    {
+      fields++;
+      JSONArray names = data.getJSONArray(CATEGORIES);
+      for (int i = 0; i < names.length(); i++)
+        try
+        {
+          if (!categories.add(TransferCategory.valueOf(names.getString(i))))
+            throw new IOException("Duplicate category");
+        }
+        catch (IllegalArgumentException e) { throw new IOException("Unsupported category", e); }
+    }
+    if (categories.isEmpty())
       throw new IOException("Unsupported snapshot");
-    JSONObject counts = data.getJSONObject(WORDS);
+    if (categories.contains(TransferCategory.WORDS))
+    {
+      fields++;
+      read_words(data.getJSONObject(WORDS));
+    }
+    if (categories.contains(TransferCategory.DICTIONARIES))
+    {
+      fields++;
+      JSONArray files = data.getJSONArray(FILES);
+      SupportedDictionaries supported = SupportedDictionaries.get(ctx.getResources());
+      for (int i = 0; i < files.length(); i++)
+      {
+        Object name = files.get(i);
+        if (!(name instanceof String) || supported.find((String)name) < 0 ||
+            !dictionaries.add((String)name))
+          throw new IOException("Invalid dictionary");
+      }
+    }
+    settings = has_settings(categories) ?
+      TransferSettings.parse(ctx, data.getJSONObject(SETTINGS), categories) : null;
+    if (data.length() != fields + (settings == null ? 0 : 1))
+      throw new IOException("Unexpected field");
+  }
+
+  private void read_words(JSONObject counts) throws JSONException, IOException
+  {
     for (Iterator<String> it = counts.keys(); it.hasNext();)
     {
       String key = it.next();
@@ -112,7 +204,6 @@ final class KeyboardTransfer
     }
     if (!PersonalDictionary.valid_entries(words))
       throw new IOException("Invalid vocabulary");
-    settings = data.has(SETTINGS) ? TransferSettings.parse(ctx, data.getJSONObject(SETTINGS)) : null;
   }
 
   private static AtomicFile backup(Context ctx)
@@ -153,15 +244,23 @@ final class KeyboardTransfer
 
   boolean can_merge(Context ctx)
   {
-    return PersonalDictionary.can_merge(ctx, words);
+    return !categories.contains(TransferCategory.WORDS) || PersonalDictionary.can_merge(ctx, words);
   }
 
   /** UI thread, after confirmation. A normal import merges counts, undo restores exactly. */
-  boolean apply(Context ctx, boolean restore)
+  boolean apply(Context ctx, boolean restore) throws IOException, JSONException
   {
-    boolean ok = restore ? PersonalDictionary.replace(ctx, words) : PersonalDictionary.merge(ctx, words);
-    if (ok && settings != null)
+    if (settings != null)
+      settings.check_layouts(ctx, categories);
+    if (categories.contains(TransferCategory.WORDS) &&
+        !(restore ? PersonalDictionary.replace(ctx, words) : PersonalDictionary.merge(ctx, words)))
+      return false;
+    if (restore && !dictionaries.isEmpty())
+      TransferDictionaries.undo(ctx, dictionaries);
+    if (settings != null)
       settings.apply(ctx);
-    return ok;
+    else if (!dictionaries.isEmpty())
+      TransferSettings.refresh_keyboard(ctx, Collections.emptyMap());
+    return true;
   }
 }

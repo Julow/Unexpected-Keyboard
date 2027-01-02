@@ -6,9 +6,11 @@ import android.content.res.Resources;
 import android.content.res.XmlResourceParser;
 import android.os.Build;
 import android.preference.PreferenceManager;
+import android.util.Base64;
 import android.util.Xml;
 import java.io.IOException;
 import java.io.StringReader;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
@@ -34,65 +36,187 @@ final class TransferSettings
   private static final String ANDROID = "http://schemas.android.com/apk/res/android";
   private static final String PORTRAIT = "current_layout_portrait";
   private static final String LANDSCAPE = "current_layout_landscape";
+  private static final String[] POSITIONS = { PORTRAIT, LANDSCAPE };
   private static final String CLIPBOARD_ENABLED = "clipboard_history_enabled";
   private static final String DICTIONARIES = "dictionaries";
   private static final String PREFERENCES = "preferences";
+  private static final String LAYOUT_ID = "layout_id";
+
+  static final class LayoutMismatch extends IOException {}
 
   private final Map<String, Object> values = new HashMap<>();
-  private final Map<String, String> dictionaries = new HashMap<>();
+  // An absent section leaves the target untouched. An empty one clears it.
+  private final Map<String, String> dictionaries;
   private final Set<String> exclusions;
+  private String ordered_layouts;
 
-  static JSONObject capture(Context ctx) throws IOException, JSONException
+  static JSONObject capture(Context ctx, Set<TransferCategory> categories)
+      throws IOException, JSONException
   {
     SharedPreferences ui = PreferenceManager.getDefaultSharedPreferences(ctx);
-    SharedPreferences keyboard = DirectBootAwarePreferences.get_shared_preferences(ctx);
-    SharedPreferences learning = LearningAppsPreference.prefs(ctx);
-    check(learning != null);
+    boolean include_layouts = categories.contains(TransferCategory.LAYOUTS);
+    boolean include_settings = categories.contains(TransferCategory.SETTINGS);
+    SharedPreferences keyboard = include_layouts || include_settings
+        ? DirectBootAwarePreferences.get_shared_preferences(ctx) : null;
     JSONObject prefs = new JSONObject();
-    scalars(ctx.getResources(), prefs, ui.getAll(), null);
-    JSONArray layouts = new JSONArray(ui.getString(LayoutsPreference.KEY, "[\"system\"]"));
-    prefs.put(LayoutsPreference.KEY, layouts);
-    for (String key : new String[]{ ExtraKeysPreference.KEY, CustomExtraKeysPreference.KEY })
-      prefs.put(key, new JSONArray(ui.getString(key, "[]")));
-    prefs.put(CLIPBOARD_ENABLED, keyboard.getBoolean(CLIPBOARD_ENABLED, false));
-    for (String key : new String[]{ PORTRAIT, LANDSCAPE })
+    JSONObject json = new JSONObject().put(PREFERENCES, prefs);
+    if (include_settings)
     {
-      int index = keyboard.getInt(key, 0);
-      prefs.put(key, index >= 0 && index < layouts.length() ? index : 0);
+      scalars(ctx.getResources(), prefs, ui.getAll(), null);
+      for (String key : new String[]{ ExtraKeysPreference.KEY, CustomExtraKeysPreference.KEY })
+        prefs.put(key, new JSONArray(ui.getString(key, "[]")));
+      prefs.put(CLIPBOARD_ENABLED, keyboard.getBoolean(CLIPBOARD_ENABLED, false));
     }
-    JSONObject dicts = new JSONObject();
-    for (Map.Entry<String, ?> entry : Dictionaries.preferences(ctx).getAll().entrySet())
+    if (include_layouts || categories.contains(TransferCategory.DICTIONARY_CHOICES))
     {
-      String key = entry.getKey();
-      // Removing a layout can leave a stale dictionary selection behind.
-      if (key.startsWith(Dictionaries.SELECTION) && valid_index(key, '-', layouts.length()))
-        dicts.put(key, entry.getValue());
+      JSONArray layouts = current_layouts(ctx);
+      if (include_layouts)
+      {
+        prefs.put(LayoutsPreference.KEY, layouts);
+        for (String key : POSITIONS)
+        {
+          int index = keyboard.getInt(key, 0);
+          prefs.put(key, index >= 0 && index < layouts.length() ? index : 0);
+        }
+      }
+      else
+        json.put(LAYOUT_ID, layout_id(layouts));
+      if (categories.contains(TransferCategory.DICTIONARY_CHOICES))
+      {
+        SharedPreferences choices = Dictionaries.preferences(ctx);
+        JSONObject dicts = new JSONObject();
+        // Removing a layout can leave a stale dictionary selection behind.
+        for (String key : dictionary_keys(choices))
+          if (valid_index(key, '-', layouts.length()))
+            dicts.put(key, choices.getString(key, null));
+        json.put(DICTIONARIES, dicts);
+      }
     }
-    return new JSONObject().put(PREFERENCES, prefs)
-      .put(LearningAppsPreference.KEY, new JSONArray(
-            learning.getStringSet(LearningAppsPreference.KEY, Collections.emptySet())))
-      .put(DICTIONARIES, dicts);
+    if (categories.contains(TransferCategory.EXCLUSIONS))
+    {
+      SharedPreferences learning = LearningAppsPreference.prefs(ctx);
+      check(learning != null);
+      json.put(LearningAppsPreference.KEY, new JSONArray(
+            learning.getStringSet(LearningAppsPreference.KEY, Collections.emptySet())));
+    }
+    return json;
   }
 
-  static TransferSettings parse(Context ctx, JSONObject json) throws IOException, JSONException
+  private static Set<String> dictionary_keys(SharedPreferences prefs)
   {
-    try { return new TransferSettings(ctx.getResources(), json); }
+    Set<String> keys = new HashSet<>();
+    for (String key : prefs.getAll().keySet())
+      if (key.startsWith(Dictionaries.SELECTION))
+        keys.add(key);
+    return keys;
+  }
+
+  private static JSONArray current_layouts(Context ctx) throws JSONException
+  {
+    SharedPreferences ui = PreferenceManager.getDefaultSharedPreferences(ctx);
+    return new JSONArray(ui.getString(LayoutsPreference.KEY, "[\"system\"]"));
+  }
+
+  /** Match positions without sending layout names or custom XML. Normalize
+      both encodings of the system layout and ignore JSON object key order. */
+  private static String layout_id(JSONArray layouts) throws JSONException, IOException
+  {
+    JSONArray ordered = new JSONArray();
+    for (int i = 0; i < layouts.length(); i++)
+    {
+      Object layout = layouts.get(i);
+      if (layout instanceof String)
+        ordered.put(layout);
+      else
+      {
+        String xml = custom_xml(layouts.getJSONObject(i));
+        ordered.put(xml == null ? "system" : new JSONArray().put(xml));
+      }
+    }
+    byte[] bytes = ordered.toString().getBytes(StandardCharsets.UTF_8);
+    return Base64.encodeToString(Utils.sha256().digest(bytes), Base64.NO_WRAP);
+  }
+
+  static TransferSettings parse(Context ctx, JSONObject json, Set<TransferCategory> categories)
+      throws IOException, JSONException
+  {
+    try { return new TransferSettings(ctx, json, categories); }
     catch (RuntimeException e) { throw new IOException("Invalid keyboard settings", e); }
   }
 
-  private TransferSettings(Resources res, JSONObject json) throws IOException, JSONException
+  private TransferSettings(Context ctx, JSONObject json, Set<TransferCategory> categories)
+      throws IOException, JSONException
   {
-    check(json.length() == 3);
+    Resources res = ctx.getResources();
     JSONObject prefs = json.getJSONObject(PREFERENCES);
-    scalars(res, prefs, null, values);
-    check(prefs.get(CLIPBOARD_ENABLED) instanceof Boolean);
-    values.put(CLIPBOARD_ENABLED, prefs.get(CLIPBOARD_ENABLED));
-    JSONArray layouts = prefs.getJSONArray(LayoutsPreference.KEY);
+    int fields = 1;
+    if (categories.contains(TransferCategory.SETTINGS))
+      read_settings(res, prefs);
+    boolean include_layouts = categories.contains(TransferCategory.LAYOUTS);
+    int count = 0;
+    if (include_layouts || categories.contains(TransferCategory.DICTIONARY_CHOICES))
+    {
+      JSONArray layouts = include_layouts
+          ? prefs.getJSONArray(LayoutsPreference.KEY) : current_layouts(ctx);
+      count = layouts.length();
+      check(count > 0 && count <= 256);
+      if (include_layouts)
+      {
+        read_layouts(res, prefs, layouts);
+        ordered_layouts = layout_id(layouts);
+      }
+      else
+      {
+        ordered_layouts = json.getString(LAYOUT_ID);
+        fields++;
+      }
+      check_layouts(ctx, categories);
+    }
+
+    for (Iterator<String> it = prefs.keys(); it.hasNext();)
+      check(values.containsKey(it.next()));
+    exclusions = categories.contains(TransferCategory.EXCLUSIONS)
+        ? packages(json.getJSONArray(LearningAppsPreference.KEY)) : null;
+    if (exclusions != null)
+      fields++;
+    dictionaries = categories.contains(TransferCategory.DICTIONARY_CHOICES)
+        ? read_dictionaries(res, json.getJSONObject(DICTIONARIES), count) : null;
+    if (dictionaries != null)
+      fields++;
+    check(json.length() == fields);
+  }
+
+  private void read_layouts(Resources res, JSONObject prefs, JSONArray layouts)
+      throws IOException, JSONException
+  {
     int count = layouts.length();
-    check(count > 0 && count <= 256);
     for (int i = 0; i < count; i++)
       validate_layout(res, layouts.get(i));
     values.put(LayoutsPreference.KEY, layouts.toString());
+    for (String key : POSITIONS)
+    {
+      Object index = prefs.get(key);
+      check(index instanceof Integer && (int)index >= 0 && (int)index < count);
+      values.put(key, index);
+    }
+  }
+
+  /** Recheck after confirmation, including undo. A different order can silently
+      move an assignment to an unrelated key layout. */
+  void check_layouts(Context ctx, Set<TransferCategory> categories) throws IOException, JSONException
+  {
+    if (ordered_layouts != null &&
+        (!categories.contains(TransferCategory.LAYOUTS) || (!categories.contains(TransferCategory.DICTIONARY_CHOICES)
+          && !dictionary_keys(Dictionaries.preferences(ctx)).isEmpty())) &&
+        !ordered_layouts.equals(layout_id(current_layouts(ctx))))
+      throw new LayoutMismatch();
+  }
+
+  private void read_settings(Resources res, JSONObject prefs) throws IOException, JSONException
+  {
+    scalars(res, prefs, null, values);
+    check(prefs.get(CLIPBOARD_ENABLED) instanceof Boolean);
+    values.put(CLIPBOARD_ENABLED, prefs.get(CLIPBOARD_ENABLED));
     JSONArray extras = prefs.getJSONArray(ExtraKeysPreference.KEY);
     Set<String> known = new HashSet<>(Arrays.asList(ExtraKeysPreference.extra_keys));
     for (int i = 0; i < extras.length(); i++)
@@ -110,16 +234,12 @@ final class TransferSettings
       KeyValue.getKeyByName((String)key);
     }
     values.put(CustomExtraKeysPreference.KEY, custom.toString());
-    for (String key : new String[]{ PORTRAIT, LANDSCAPE })
-    {
-      Object index = prefs.get(key);
-      check(index instanceof Integer && (int)index >= 0 && (int)index < count);
-      values.put(key, index);
-    }
-    for (Iterator<String> it = prefs.keys(); it.hasNext();)
-      check(values.containsKey(it.next()));
-    exclusions = packages(json.getJSONArray(LearningAppsPreference.KEY));
-    JSONObject dicts = json.getJSONObject(DICTIONARIES);
+  }
+
+  private static Map<String, String> read_dictionaries(Resources res, JSONObject dicts, int count)
+      throws IOException, JSONException
+  {
+    Map<String, String> dictionaries = new HashMap<>();
     SupportedDictionaries supported = SupportedDictionaries.get(res);
     for (Iterator<String> it = dicts.keys(); it.hasNext();)
     {
@@ -130,6 +250,7 @@ final class TransferSettings
           && name instanceof String && supported.find((String)name) >= 0);
       dictionaries.put(key, (String)name);
     }
+    return dictionaries;
   }
 
   /** The settings screen owns the list choices, slider ranges and preference types.
@@ -184,6 +305,18 @@ final class TransferSettings
     catch (XmlPullParserException e) { throw new IOException(e); }
   }
 
+  /** A system layout object has no custom XML. */
+  private static String custom_xml(JSONObject item) throws IOException, JSONException
+  {
+    if ("system".equals(item.get("kind")))
+    {
+      check(item.length() == 1);
+      return null;
+    }
+    check("custom".equals(item.get("kind")) && item.length() == 2 && item.get("xml") instanceof String);
+    return item.getString("xml");
+  }
+
   private static void validate_layout(Resources res, Object layout) throws IOException, JSONException
   {
     if (layout instanceof String)
@@ -192,14 +325,9 @@ final class TransferSettings
       return;
     }
     check(layout instanceof JSONObject);
-    JSONObject item = (JSONObject)layout;
-    if ("system".equals(item.get("kind")))
-    {
-      check(item.length() == 1);
+    String xml = custom_xml((JSONObject)layout);
+    if (xml == null)
       return;
-    }
-    check("custom".equals(item.get("kind")) && item.length() == 2 && item.get("xml") instanceof String);
-    String xml = item.getString("xml");
     check(xml.length() <= 262144 && !xml.contains("<!DOCTYPE"));
     KeyboardData data;
     try
@@ -254,33 +382,46 @@ final class TransferSettings
 
   void apply(Context ctx)
   {
-    SharedPreferences learning = LearningAppsPreference.prefs(ctx);
-    if (learning == null)
+    SharedPreferences learning = exclusions == null ? null : LearningAppsPreference.prefs(ctx);
+    if (exclusions != null && learning == null)
       throw new IllegalStateException("Unlock required");
-    learning.edit().putStringSet(LearningAppsPreference.KEY, exclusions).apply();
-    SharedPreferences dicts = Dictionaries.preferences(ctx);
-    SharedPreferences.Editor edit = dicts.edit();
-    for (String key : dicts.getAll().keySet())
-      if (key.startsWith(Dictionaries.SELECTION))
+    if (exclusions != null)
+      learning.edit().putStringSet(LearningAppsPreference.KEY, exclusions).apply();
+    if (dictionaries != null)
+    {
+      SharedPreferences dicts = Dictionaries.preferences(ctx);
+      SharedPreferences.Editor edit = dicts.edit();
+      for (String key : dictionary_keys(dicts))
         edit.remove(key);
-    DirectBootAwarePreferences.put_entries(edit, dictionaries);
-    edit.apply();
+      DirectBootAwarePreferences.put_entries(edit, dictionaries);
+      edit.apply();
+    }
 
-    // Notify Keyboard2 only after all of the private stores are ready, including
-    // when the only changes are exclusions or dictionary selections.
-    SharedPreferences ui = PreferenceManager.getDefaultSharedPreferences(ctx);
-    edit = ui.edit();
-    DirectBootAwarePreferences.put_entries(edit, values);
-    SharedPreferences keyboard = ui;
+    refresh_keyboard(ctx, values);
+  }
+
+  /** Notify Keyboard2 only after all of the private stores are ready. */
+  static void refresh_keyboard(Context ctx, Map<String, Object> values)
+  {
+    SharedPreferences keyboard = PreferenceManager.getDefaultSharedPreferences(ctx);
     if (Build.VERSION.SDK_INT >= 24)
     {
-      // The IME owns the current positions. A later SettingsActivity.onStop()
-      // must not copy stale positions back over a new keyboard selection.
-      edit.remove(PORTRAIT).remove(LANDSCAPE).remove(CLIPBOARD_ENABLED).apply();
+      // The IME owns positions and the clipboard toggle. Remove their stale
+      // UI copies only when the corresponding section was selected.
+      if (!values.isEmpty())
+      {
+        SharedPreferences.Editor ui = keyboard.edit();
+        DirectBootAwarePreferences.put_entries(ui, values);
+        if (values.containsKey(PORTRAIT))
+          ui.remove(PORTRAIT).remove(LANDSCAPE);
+        if (values.containsKey(CLIPBOARD_ENABLED))
+          ui.remove(CLIPBOARD_ENABLED);
+        ui.apply();
+      }
       keyboard = DirectBootAwarePreferences.get_protected_prefs(ctx);
-      edit = keyboard.edit();
-      DirectBootAwarePreferences.put_entries(edit, values);
     }
+    SharedPreferences.Editor edit = keyboard.edit();
+    DirectBootAwarePreferences.put_entries(edit, values);
     edit.putInt("settings_revision", keyboard.getInt("settings_revision", 0) + 1).apply();
   }
 }
