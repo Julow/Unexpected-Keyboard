@@ -43,6 +43,9 @@ def preferences():
     Category("pref_category_suggestions", [
       Bool("suggestions", True, title="pref_suggestions_title",
            summary="@string/pref_suggestions_summary"),
+      Bool("hide_suggestions_bar", False,
+           title="pref_hide_suggestions_bar_title",
+           summary="@string/pref_hide_suggestions_bar_summary"),
       Bool("space_bar_auto_complete", False,
            title="pref_space_bar_auto_complete_title",
            summary="@string/pref_space_bar_auto_complete_summary"),
