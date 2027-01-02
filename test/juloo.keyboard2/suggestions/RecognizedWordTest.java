@@ -9,6 +9,25 @@ public class RecognizedWordTest
 {
   private final Suggestions results = new Suggestions(null, null);
 
+  @Test public void typed_accents_survive_dictionary_substitutions()
+  {
+    String alias = results.apply_substitutions("ände");
+    assertEquals("ande", alias);
+    assertEquals("ände", Suggestions.lookup_prefix("ände", alias));
+    assertEquals("ände", Suggestions.lookup_prefix("Ände", alias));
+    assertEquals("ande", Suggestions.lookup_prefix("ande", alias));
+    assertEquals("café", Suggestions.lookup_prefix("Café", results.apply_substitutions("Café")));
+  }
+
+  @Test public void keep_the_typed_spelling_when_aliases_share_an_index_range()
+  {
+    List<String> words = Arrays.asList("würde", "wurde", "schön", "schon", "Haus");
+    assertEquals(1, Suggestions.matching_index(words::get, 0, 2, "wurde"));
+    assertEquals(0, Suggestions.matching_index(words::get, 0, 2, "würde"));
+    assertEquals(3, Suggestions.matching_index(words::get, 2, 2, "Schon"));
+    assertEquals(4, Suggestions.matching_index(words::get, 4, 1, "haus"));
+  }
+
   @Test public void lowercase_word_skips_capitalized_completions_after_cursor_move()
   {
     List<String> words = Arrays.asList("diese", "dieser", "diesem", "ist", "Istanbul", "Isthmus");
