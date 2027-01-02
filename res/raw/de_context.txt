@@ -1,3 +1,544 @@
+#abe	aber abends
+#abg	abgeschlossen
+#abh	abholen
+#abn	abnehmen
+#abs	absichtlich absolut
+#ach	acht achten achtzehn
+#akt	aktuellen aktuell
+#all	alle alles allen all allem allein allerdings alleine aller allgemeinen
+#als	als also
+#alt	alter alte alten alt alternative altes
+#ame	amerikanische
+#anb	anbieten
+#and	anderen andere anders anderes anderer anderem
+#anf	anfangen anfangs
+#ang	angeht angekommen angefangen angeblich angenommen angesichts angezogen angenehm angeboten angebracht
+#anh	anhand
+#anp	anpassen
+#ans	ans anscheinend ansehen anstrengend anschließend
+#ant	antworten
+#anz	anziehen
+#arb	arbeiten arbeitet arbeite
+#arm	arm arme armen
+#atm	atmen
+#att	attraktiv
+#auc	auch
+#auf	auf aufs aufhören auffällig aufgefallen aufpassen aufgrund aufstehen aufnehmen aufgenommen aufhalten auftritt
+#aus	aus aussieht ausgerechnet ausschalten aussehen ausgesprochen ausprobieren aussteigen ausgeschlossen ausreichend auswendig ausschließlich ausgesucht ausgefallen ausgehen
+#aut	automatisch
+#auß	außerdem außer außen
+#bac	backen
+#bad	baden
+#bal	bald
+#bau	bauen baut
+#bea	beachten beantworten
+#bed	bedeutet bedarf
+#bee	beendet beenden
+#bef	befindet befinden
+#beg	beginnt beginnen begeistert begann begonnen
+#beh	behalten beherrscht behaupten behauptet
+#bei	bei beim beiden beide beides beißen
+#bek	bekommen bekommt bekannt bekomme bekommst bekam
+#bel	beliebt
+#bem	bemerkt bemüht
+#ben	benutzt benötigt benötigen benutzen benutze
+#beq	bequem
+#ber	bereits bereit
+#bes	besser besten bestimmt besonders besteht beste beschäftigt besitzt bestellen bestraft bessere bestehen besorgt bestellt bestätigen besitzen
+#bet	betreten betroffen betrunken beträgt
+#bev	bevor
+#bew	bewegen bewegt bewusst
+#bez	bezahlen bezeichnen bezeichnet bezahlt beziehungsweise
+#bie	bietet bieten
+#bil	bilden billiger
+#bin	bin
+#bis	bis bist bisschen bisher bischen
+#bit	bitte bitten
+#bla	blau blauen blaue
+#ble	bleiben bleibt
+#bli	blieb blind blicken
+#blo	bloß
+#blö	blöd
+#bra	braucht brauchen brauche brauchst brachte
+#bre	brennt brechen
+#bri	bringen bringt bricht bringst bringe
+#bös	böse
+#coo	cool
+#dab	dabei
+#dac	dachte
+#dad	dadurch
+#daf	dafür
+#dag	dagegen
+#dah	daher dahinter dahin
+#dam	damit damals
+#dan	dann danach danke dank dankbar daneben
+#dar	darf daran darauf darüber darum daraus daraufhin darin darfst darunter
+#das	das dass dasselbe
+#dau	dauert dauern
+#dav	davon davor
+#daz	dazu dazwischen
+#daß	daß
+#dei	deine dein deinen deiner deinem
+#dem	dem
+#den	den denn denken denke denen denkt dennoch denkst
+#der	der deren derzeit
+#des	des deshalb deswegen desto
+#deu	deutschen deutlich deutsche deutsch
+#dic	dich dicht dick dicke dicken
+#die	die diese dieser dieses diesem diesen dies diesmal dienen dieselbe diejenigen
+#dig	digitale
+#dir	dir direkt
+#doc	doch
+#dor	dort dorthin
+#dra	drauf dran draußen
+#dre	drei dreißig dreht drehen dreizehn dreimal
+#dri	dringend drin dritte dritten drinnen
+#drü	drücken drüber
+#dum	dumm dumme dummen
+#dun	dunkel
+#dur	durch durchaus durchs durchgeführt
+#dus	duschen
+#dür	dürfen dürfte
+#ebe	eben ebenfalls ebenso
+#ech	echt echte echter
+#ega	egal
+#ehe	eher
+#ehr	ehrlich
+#eig	eigentlich eigenen eigene eigenes eigener
+#ein	ein eine einen einer einem einfach einmal eines einige eins einzige einiges einigen einkaufen einfacher eingeladen
+#elf	elf
+#emp	empfehlen
+#end	endlich enden endet
+#eng	eng
+#ent	entstehen entschuldigen enthält enthalten entscheiden entsteht entgegen entweder entfernt entlang entfernen entdeckt entschieden enttäuscht entwickelt entspricht
+#erf	erfunden erfahren erfordert erfolgreich erfolgt
+#erg	ergänzen ergeben ergibt
+#erh	erhalten erhöht
+#eri	erinnern erinnert
+#erk	erklären erkennen erklärt erkennt erkannt
+#erl	erlaubt erlebt erledigt erledigen
+#ern	ernst ernsthaft erneut
+#err	erreichen erreicht errichten errichtet
+#ers	erst ersten erste erstellen erstes erscheint ersetzt
+#ert	ertragen
+#erw	erwarten erwartet erwachsen erwischt
+#erz	erzählt erzählen
+#erö	eröffnet
+#ess	essen
+#etw	etwas etwa
+#euc	euch
+#eue	euer
+#eur	eure euren eurer
+#ewi	ewig
+#ext	extra extrem
+#fah	fahren fahre
+#fal	falsch fallen falschen falsche falls
+#fan	fand fangen fang
+#fas	fast fassen
+#feh	fehlt fehlen
+#fei	feiern
+#fer	fertig
+#fes	fest
+#fet	fett
+#fie	fiel
+#fil	filmen
+#fin	finde finden findet findest
+#fli	fliegen fließt fliegt
+#fol	folgen folgende folgt
+#for	fordern
+#fra	frage fragen fragt fragst fragte frag
+#fre	frei freut freuen freiwillig freien freie freue freundlich
+#fri	frisch frische
+#fro	froh
+#frü	früher früh
+#fuh	fuhr
+#fun	funktioniert funktionieren
+#fäh	fährt fährst
+#fäl	fällt
+#fän	fängt
+#füh	führt führen fühlt fühlen fühlte fühle
+#fün	fünf fünfzehn fünfzig
+#für	für fürs
+#gab	gab
+#gan	ganz ganze ganzen
+#gar	gar
+#gea	gearbeitet
+#geb	geben gebaut gebe gebracht geboren geblieben gebraucht gebrauchen gebildet
+#ged	gedacht
+#gee	geeignet
+#gef	gefällt gefunden gefallen gefragt gefährlich gefahren geführt gefüllt
+#geg	gegen gegenüber gegessen gegenseitig gegeben gegangen
+#geh	geht gehen gehört gehe gehören geh gehalten gehst geholfen gehabt
+#gei	geimpft geil
+#gek	gekommen gekauft geklärt geklaut
+#gel	gelesen gelernt gelassen gelten gelaufen gelegt gelb gelöscht gelandet geliefert
+#gem	gemacht gemeinsam gemeint
+#gen	genau genug genauso genannt genommen genießen genutzt genervt genügend genauer
+#gep	geplant
+#ger	gerade gerne gern gerät gerechnet gerufen geraten
+#ges	gesehen gesagt gestern geschrieben gesamte geschafft gesund gestellt geschlossen gesprochen gespielt gesetzt geschickt geschossen geschlagen geschehen
+#get	getan getrunken getroffen getrennt getestet getragen
+#gew	gewesen geworden gewissen gewinnen gewinnt gewaschen gewachsen gewisse gewusst gewonnen gewöhnt gewählt geworfen
+#gez	gezogen gezeigt
+#geä	geändert
+#geö	geöffnet
+#gib	gibt gib
+#gil	gilt
+#gin	ging gingen
+#gla	glaube glauben glaubt glaubst glatt glaub
+#gle	gleich gleichzeitig gleiche gleichen
+#glü	glücklich
+#gre	greifen greift
+#gro	große großen groß großer großes
+#gru	grundsätzlich
+#grö	größte größten größer größere
+#grü	grün grünen gründen grüne
+#guc	gucken guckt
+#gut	gut gute guten gutes guter
+#gäb	gäbe
+#hab	haben habe habt hab
+#hal	halten halt halb halte hallo halben halbe haltet
+#han	handelt handeln
+#har	hart
+#has	hast hasse
+#hat	hat hatte hatten
+#hau	haut
+#heb	hebt
+#hei	heißt heißen heiß heimlich heilige heiße
+#hel	helfen
+#her	her herum heraus herrscht herein hergestellt herunter
+#heu	heute heutzutage heutigen
+#hex	hex
+#hie	hier hiermit hielt
+#hil	hilft
+#hin	hin hinter hinten hingegen hinein hinaus hinterher hinzu
+#hoc	hoch
+#hof	hoffentlich hoffe
+#hoh	hohe hohen hoher
+#hol	holen hol holt
+#hun	hundert
+#häl	hält hältst
+#hän	hängt hängen
+#hät	hätte hätten hättest
+#häu	häufig häufiger
+#höc	höchstens höchste
+#höh	höher
+#hör	hören hört hör höre hörst
+#ich	ich
+#ihm	ihm
+#ihn	ihnen ihn
+#ihr	ihr ihre ihren ihrer ihrem ihres
+#imm	immer immerhin
+#imp	impfen
+#ind	indem
+#inf	informieren informiert
+#inn	innerhalb inneren
+#ins	ins insbesondere installieren installiert
+#int	interessiert interessant interessieren
+#inz	inzwischen
+#irg	irgendwie irgendwo irgendwann irgendwas irgendwelche irgendetwas irgendein irgendeiner
+#iss	isst
+#ist	ist
+#jah	jahrelang
+#jed	jeder jedes jeden jedoch jede jedem jedenfalls jederzeit
+#jem	jemand jemanden jemals
+#jet	jetzt
+#juc	juckt
+#jun	junge jungen jung
+#jün	jünger
+#kal	kalt kalte
+#kam	kam kamen
+#kan	kann kannst kannte
+#kap	kaputt
+#kau	kaum kaufen kauft kaufe
+#kei	keine kein keinen keiner keinem
+#ken	kennt kennen kenne kennst
+#kla	klar klasse klappt klassische klare
+#kle	kleine kleinen klein kleiner kleines
+#kli	klingt klicken klingelt
+#klä	klären
+#kna	knapp
+#koc	kochen
+#kom	kommt kommen komm komme kommst komplett kompliziert komisch
+#kon	konnte konnten
+#kor	korrekt
+#kos	kostet kosten kostenlos
+#kra	krank krass
+#kri	krieg kriegt kriegen kriege
+#kur	kurz kurze kurzer kurzfristig kurzen
+#käm	kämpfen
+#kön	können könnte könnten könnt könntest könntet
+#küm	kümmern kümmert
+#kün	künstlich künstliche
+#kür	kürzer
+#lac	lachen lacht
+#lad	laden
+#lag	lag
+#lan	lange langsam lang langen landen langweilig langfristig
+#las	lassen lass lasst lasse las
+#lau	laut laufen lautet lauter
+#leb	leben lebt
+#lec	lecker
+#led	lediglich
+#lee	leer
+#leg	legt legen legte
+#lei	leider leicht leid leisten leiden leichter leise
+#ler	lernen lernt
+#les	lesen lese
+#let	letzten letzte letztes letzter letztlich
+#leu	leuchtet
+#lie	liegt lieber liegen liebe ließ liebsten liest lief liefern liebt lieben
+#lin	links
+#loc	locker
+#loh	lohnt
+#los	los
+#lus	lustig
+#län	länger längst
+#läs	lässt
+#läu	läuft
+#lös	lösen löst
+#lüg	lügen
+#mac	machen macht mache mach machst machte machten
+#mag	mag magst
+#mal	mal
+#man	man manchmal manche manchen
+#max	maximal
+#meg	mega
+#meh	mehr mehrere mehreren mehrfach
+#mei	meine mein meinen meiner meinem meisten meistens meist meinst meines meint
+#mel	melde melden
+#mer	merken merkt
+#mes	messen
+#mic	mich
+#min	mindestens
+#mir	mir
+#mit	mit mittlerweile miteinander mitten mitbekommen mitmachen mitnehmen mittels mitbringen
+#moc	mochte
+#mod	moderne
+#mom	momentan
+#mor	morgen morgens
+#mus	muss musste musst mussten
+#muß	muß
+#möc	möchte möchten möchtest
+#mög	möglich möglichst mögen möglicherweise
+#müd	müde
+#müs	müssen müsste müsst müssten
+#nac	nach nachdem nachts nachdenken
+#nah	nahm nahe nah
+#nat	natürlich
+#neb	neben
+#nee	nee
+#neh	nehmen nehme
+#nei	nein
+#nen	nennt nennen
+#ner	nervös nervt nerven
+#net	nett
+#neu	neue neuen neues neu neun neuer neulich neuerdings
+#nic	nicht nichts
+#nie	nie niemand niemals niemanden niesen
+#nim	nimmt nimm nimmst
+#nir	nirgendwo
+#noc	noch nochmal
+#nor	normale normal
+#not	notfalls notwendig
+#nul	null
+#nun	nun
+#nur	nur
+#nut	nutzen nutzt
+#näc	nächsten nächste nächstes
+#näh	näher
+#näm	nämlich
+#nöt	nötig
+#nüt	nützt
+#obe	oben
+#obw	obwohl
+#ode	oder
+#off	offenbar offen offensichtlich offiziell offene
+#oft	oft
+#ohn	ohne ohnehin
+#oka	okay
+#onl	online
+#ord	ordentlich
+#ori	original
+#paa	paar
+#pas	passiert passt passen pass passieren
+#pei	peinlich
+#per	per persönlich perfekt
+#pfl	pflanzen
+#plu	plus
+#plö	plötzlich
+#pra	praktisch
+#pri	privaten
+#pro	pro probieren
+#prü	prüfen
+#put	putzen
+#qua	quasi
+#rau	raus rauchen
+#rea	reagiert
+#rec	recht rechts rechte rechnen rechtzeitig rechten rechnet
+#red	reden rede redet
+#reg	regelmäßig regnet
+#rei	reicht rein reichen reich reine reißen
+#rel	relativ
+#ret	retten
+#ric	richtig richtige richtigen richtet
+#rie	riecht riesigen riesige
+#rot	rot rote roten
+#ruf	rufe ruf rufen ruft
+#ruh	ruhig
+#rum	rum
+#run	runde runter rund
+#rüc	rückwärts
+#sag	sagen sagt sag sage sagte sagst
+#sah	sah
+#sam	sammeln
+#sat	satt
+#sau	sauber
+#saß	saß
+#sch	schon schnell schön schlecht schwer scheint schreiben schneller schmeckt schließlich schuld schreibt schlafen schönen schau schauen
+#sec	sechs
+#seh	sehr sehen sehe seht
+#sei	sein seine seit seinen seiner seinem sei seid seien seines
+#sel	selbst selten selber selben selbstverständlich
+#set	setzen setzt
+#shi	shirt
+#sic	sich sicher sicherlich
+#sie	sie sieht sieben siehst
+#sin	sind singen sinnvoll
+#sit	sitzt sitzen sitze
+#ske	skeptisch
+#sob	sobald
+#soe	soeben
+#sof	sofort
+#sog	sogar sogenannte
+#sol	sollte soll sollten solche sollen solchen solltest solange sollst solltet
+#som	somit
+#son	sonst sondern
+#sor	sorgen sortieren
+#sow	sowieso sowas sowohl soweit
+#spa	sparen spazieren
+#spe	spenden
+#spi	spielen spielt
+#spr	sprechen spricht springen spreche sprichst
+#spä	später spät spätestens
+#sta	statt stand stark stattdessen starten standen stammt starke
+#ste	steht stehen stellen stets stelle stellt steckt stecken sterben stellte steigen steigt stehe steuern
+#sti	stimmt stimmen stinkt still
+#sto	stolz
+#str	streiten
+#stu	studiert
+#stä	ständig stärker
+#stö	stören
+#suc	suchen sucht suche
+#sup	super
+#süß	süß
+#tan	tanzen
+#tat	tatsächlich tat taten
+#tau	tausend tauschen
+#tec	technischen technische
+#tei	teil teile teilen teilweise
+#tel	telefonieren
+#teu	teuer teurer
+#tie	tief
+#tip	tippen
+#tol	toll tolle
+#tot	total tot
+#tra	tragen traut trage trauen traurig
+#tre	treffen treten treibt
+#tri	trinken tritt trifft trinke
+#tro	trotzdem trotz
+#tru	trug
+#trä	trägt träume
+#tue	tue
+#tun	tun
+#tut	tut
+#täg	täglich
+#täu	täuschen
+#töt	töten
+#umg	umgehen umgekehrt
+#ums	umso ums umsonst
+#unb	unbedingt
+#und	und
+#une	unerwartet
+#ung	ungefähr
+#unh	unheimlich
+#unk	unklar
+#unm	unmöglich
+#uns	uns unsere unser unserer unserem unseren unsicher
+#unt	unter unterwegs unten unternehmen unterscheiden unterm unterschiedliche
+#urs	ursprünglich
+#ver	vergessen verstehen verstanden versucht versteht verwenden verboten verloren versuchen verstehe verlassen verhalten verhindern verwendet verkaufen verlieren
+#vie	viel viele vielleicht vier vielen viertel vierzehn vierzig vieles vierundzwanzig
+#vol	voll voller vollständig
+#vom	vom
+#von	von voneinander
+#vor	vor vorbei vorher vorlesen vorstellen vorne vorsichtig vorbereitet voran voraus
+#völ	völlig
+#wac	wachsen wach
+#wag	wagen
+#wah	wahrscheinlich wahr
+#wan	wann
+#war	war warum waren warten warm warte wartet warst warme
+#was	was waschen
+#wec	wechseln
+#wed	weder
+#weg	weg wegen wegwerfen
+#weh	weh weht
+#wei	weiß weil weiter weit weitere weißt weiteren weiße weiteres weichen
+#wel	welche welcher welches welchem welchen welch
+#wem	wem
+#wen	wenn wenig weniger wenigstens wen wenige wenden wenigen
+#wer	werden wer werde wert werfen
+#wes	weshalb wesentlich
+#wic	wichtig wichtiger wichtigsten wichtige wichtigste
+#wie	wie wieder wieso wieviel wiederholen
+#wil	will willst willkommen wild
+#wir	wir wird wirklich wirst wirkt wirft wirken wirf
+#wis	wissen wisst
+#wit	witzig
+#woa	woanders
+#wof	wofür
+#woh	wohl woher wohnt wohin wohnen
+#wol	wollte wollen wollt wollten wolltest
+#wom	womit womöglich
+#wor	worden worauf
+#woz	wozu
+#wun	wundern
+#wur	wurde wurden
+#wus	wusste
+#wäc	wächst
+#wäh	während wählen wählt
+#wär	wäre wären
+#wün	wünsche wünschen wünscht
+#wür	würde würden würdest
+#wüs	wüsste
+#zah	zahlen zahlt
+#zeh	zehn
+#zei	zeigen zeigt zeige zeig
+#zer	zerstören zerstört
+#zeu	zeugen
+#zie	ziemlich zieht ziehen zieh ziehe
+#zog	zog
+#zue	zuerst
+#zuf	zufrieden zufolge
+#zul	zuletzt
+#zum	zum zumindest
+#zun	zunächst
+#zur	zur zurück
+#zus	zusammen
+#zwa	zwar zwanzig
+#zwe	zwei zweiten zweite zweimal zweiter zweitausendeinundzwanzig zweihundert
+#zwi	zwischen
+#zwö	zwölf
+#zäh	zählen zählt
+#ähn	ähnlich
+#ält	älter
+#änd	ändern ändert
+#äuß	äußern
+#öff	öffnen öffentlich öffentlichen öffnet öffnete
+#öft	öfter
+#übe	über überhaupt überall überrascht überlegt überprüfen überzeugen übernehmen überleben überlegen übel übersehen überbewertet
+#übr	übrig übrigens
 a	und
 ab	und in dem einem jetzt wie heute ins Mittag dafür sofort
 ab in	die

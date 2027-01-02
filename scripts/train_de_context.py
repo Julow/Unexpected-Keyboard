@@ -23,6 +23,7 @@ def train(counts, sentences, weight):
             if not token.isalpha() or len(token) > 32:
                 history.clear()
                 continue
+            counts[""][token] += weight
             for n in range(1, min(2, len(history)) + 1):
                 counts[" ".join(history[-n:])][token] += weight
             history.append(token.lower())
@@ -36,6 +37,14 @@ def main(source):
     train(counts, data.decode("utf-8").splitlines(), 1)
     examples = Path(__file__).with_name("de-phrases.txt")
     train(counts, examples.read_text(encoding="utf-8").splitlines(), 4)
+    # Back off to common words with the typed spelling. Count sentence-initial
+    # occurrences only if the lowercase spelling is independently attested.
+    words = counts.pop("")
+    for word, frequency in words.items():
+        if len(word) >= 3 and word.islower() and frequency >= 3:
+            total = frequency + words[word.capitalize()]
+            if total >= 10:
+                counts["#" + word[:3]][word] = total
     # Store only the rank order of likely continuations for each history.
     # The keyboard backs off to one word if a longer history misses.
     with open("res/raw/de_context.txt", "w", encoding="utf-8", newline="\n") as out:

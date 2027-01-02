@@ -14,7 +14,7 @@ import juloo.keyboard2.Logs;
 import juloo.keyboard2.R;
 import juloo.keyboard2.Utils;
 
-/** Read-only German bigram/trigram model. See scripts/train_de_context.py. */
+/** Read-only German word and context model. See scripts/train_de_context.py. */
 public final class GermanModel
 {
   private final HashMap<String, String[]> _next = new HashMap<>();
@@ -54,15 +54,20 @@ public final class GermanModel
     String previous = context.substring(space + 1);
     // A recognized singular may still lack its plural in the word list.
     boolean split = word.length() >= MIN_COMPOUND && word.length() <= 64;
-    if (!split && !_next.containsKey(context) && !_next.containsKey(previous))
+    String fallback = lowercase_completion(word, slots, count);
+    if (!split && fallback == null && !_next.containsKey(context) && !_next.containsKey(previous))
       return count;
     LinkedHashSet<String> ranked = new LinkedHashSet<>();
     if (exact)
       ranked.add(slots[0]);
+    else if (word.equals(fallback))
+      ranked.add(word);
     int max_predictions = word.isEmpty() ? limit : limit - 1;
     predict(ranked, context, word, max_predictions);
     if (space >= 0 && ranked.size() < max_predictions)
       predict(ranked, previous, word, max_predictions);
+    if (fallback != null && ranked.size() < max_predictions)
+      ranked.add(fallback);
     // Keep literal completions ahead of speculative compound splits.
     for (int i = 0; i < count && ranked.size() < limit; i++)
       if (slots[i].regionMatches(true, 0, word, 0, word.length()))
@@ -74,6 +79,27 @@ public final class GermanModel
     Arrays.fill(slots, null);
     ranked.toArray(slots);
     return ranked.size();
+  }
+
+  /** Fill a missing lowercase spelling or bring a common word into the
+      first three choices. Each prefix bucket contains at most 16 words. */
+  private String lowercase_completion(String prefix, String[] slots, int count)
+  {
+    if (prefix.length() < 3 || prefix.length() > 32 || !Character.isLowerCase(prefix.codePointAt(0)))
+      return null;
+    String[] words = _next.get("#" + prefix.substring(0, 3));
+    if (words == null)
+      return null;
+    for (String word : words)
+      if (word.startsWith(prefix))
+      {
+        for (int i = 0; i < Math.min(count, 3); i++)
+          if (word.equals(slots[i]) || (count < 3 && slots[i].startsWith(prefix)
+                && slots[i].length() > prefix.length()))
+            return null;
+        return word;
+      }
+    return null;
   }
 
   private void predict(LinkedHashSet<String> ranked, String context, String prefix, int limit)
