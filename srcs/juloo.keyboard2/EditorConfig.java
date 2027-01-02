@@ -42,6 +42,8 @@ public final class EditorConfig
   public int initial_sel_end;
   /** The remote document can keep the text when the local input buffer is cleared. */
   boolean transient_input_buffer;
+  boolean restarting_remote_field;
+  private int field_id;
 
   /** Suggestions. */
   // Doesn't override [_config.suggestions_enabled].
@@ -80,6 +82,14 @@ public final class EditorConfig
 
   public void refresh(EditorInfo info, Resources res)
   {
+    refresh(info, res, false);
+  }
+
+  void refresh(EditorInfo info, Resources res, boolean restarting)
+  {
+    boolean same_field = restarting && transient_input_buffer && allow_learning
+        && field_id == info.fieldId;
+    field_id = info.fieldId;
     packageName = info.packageName;
     int inputType = info.inputType & InputType.TYPE_MASK_CLASS;
     int options = info.imeOptions;
@@ -154,6 +164,9 @@ public final class EditorConfig
         && !sensitive_hint(info.hintText) && !sensitive_hint(info.label)
         && !sensitive_hint(info.fieldName)
         && !sensitive_hint(initial_text_before_cursor) && !sensitive_hint(initial_text_after_cursor);
+    // Both sides of a restart must be ordinary text fields, independently of
+    // whether the user opted into learning. Never resume after a masked input.
+    restarting_remote_field = same_field && transient_input_buffer && allow_learning;
   }
 
   String actionLabel_of_imeAction(int action, Resources res)

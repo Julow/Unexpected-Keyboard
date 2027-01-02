@@ -222,7 +222,7 @@ public class Keyboard2 extends InputMethodService
   @Override
   public void onStartInputView(EditorInfo info, boolean restarting)
   {
-    _config.editor_config.refresh(info, getResources());
+    _config.editor_config.refresh(info, getResources(), restarting);
     refresh_config();
     _config.refresh_special_layout(getResources());
     set_layout(_config.current_layout());
