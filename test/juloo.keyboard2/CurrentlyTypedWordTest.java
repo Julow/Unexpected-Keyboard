@@ -1,0 +1,74 @@
+package juloo.keyboard2;
+
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+public class CurrentlyTypedWordTest
+{
+  String suggested;
+  final CurrentlyTypedWord word = new CurrentlyTypedWord(null, w -> suggested = w);
+
+  void place_cursor(String before, String after)
+  {
+    word._enabled = true;
+    word._cursor = before.length();
+    word.set_current_word(before, after);
+  }
+
+  @Test public void replace_word_in_sentence_then_continue_typing()
+  {
+    place_cursor("say he", "lo again");
+    assertEquals("helo", suggested);
+    assertEquals(-2, word.cursor_relative());
+    assertFalse(word.is_eol());
+    word.remove_surrounding_text(2, 2);
+    word.typed("hello");
+    assertEquals(0, word.cursor_relative());
+    word.typed("s");
+    assertEquals("hellos", suggested);
+  }
+
+  @Test public void spacing_depends_on_the_character_after_the_whole_word()
+  {
+    String text = "one two\nthree";
+    word.set_current_word(text, 5, text, 5);
+    assertEquals("two", suggested);
+    assertTrue(word.is_eol());
+    place_cursor("one t", "wo");
+    assertTrue(word.is_eol());
+    place_cursor("one t", "wo.");
+    assertFalse(word.is_eol());
+  }
+
+  @Test public void separator_keeps_the_suffix_under_the_cursor()
+  {
+    place_cursor("firstsecond", " third");
+    word.selection_updated(11, 5, 5);
+    word.typed(" ");
+    assertEquals("second", suggested);
+    assertEquals(-6, word.cursor_relative());
+    word.typed("a");
+    assertEquals("asecond", suggested);
+  }
+
+  @Test public void selection_and_missing_context_clear_previous_suggestions()
+  {
+    place_cursor("one tw", "o");
+    word.selection_updated(6, 4, 7);
+    assertEquals("", suggested);
+    assertEquals(0, word.cursor_relative());
+    word.set_current_word("other", "");
+    word.set_current_word(null, null);
+    assertEquals("", suggested);
+  }
+
+  @Test public void editor_offsets_count_utf16_units()
+  {
+    place_cursor("say ", "");
+    word.typed("a\uD801\uDC00b");
+    word.selection_updated(4, 8, 8);
+    word.selection_updated(8, 7, 7);
+    assertEquals(-1, word.cursor_relative());
+    assertEquals("a\uD801\uDC00b", suggested);
+  }
+}

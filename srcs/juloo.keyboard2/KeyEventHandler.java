@@ -52,8 +52,8 @@ public final class KeyEventHandler
   {
     InputConnection ic = _recv.getCurrentInputConnection();
     _autocap.started(_config, ic);
-    _typedword.started(_config, ic);
     _suggestions.started();
+    _typedword.started(_config, ic);
     _move_cursor_force_fallback =
       _config.editor_config.should_move_cursor_force_fallback;
     _last_action = null;
@@ -63,6 +63,9 @@ public final class KeyEventHandler
   public void selection_updated(int oldSelStart, int newSelStart, int newSelEnd)
   {
     _autocap.selection_updated(oldSelStart, newSelStart);
+    // Backspace can only undo a suggestion at its original position.
+    if (newSelStart != newSelEnd || newSelStart != _typedword._cursor)
+      last_replaced_word = null;
     _typedword.selection_updated(oldSelStart, newSelStart, newSelEnd);
   }
 
@@ -133,6 +136,9 @@ public final class KeyEventHandler
   @Override
   public void suggestion_entered(String text)
   {
+    // A completion key can be empty after moving to a different word.
+    if (text.isEmpty())
+      return;
     suggestion_entered(text,
         _config.suggestions_add_space && _typedword.is_eol());
     _last_action = _next_last_action;

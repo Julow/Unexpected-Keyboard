@@ -3,16 +3,16 @@ package juloo.keyboard2;
 import android.os.Build.VERSION;
 import android.os.Handler;
 import android.view.KeyEvent;
-import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.view.inputmethod.SurroundingText;
-import androidx.annotation.RequiresApi;
-import java.util.List;
 
 /** Keep track of the word being typed. This also tracks whether the selection
     is empty. */
 public final class CurrentlyTypedWord
 {
+  /** Read enough on each side for longer words, including compounds. */
+  static final int CONTEXT_LENGTH = 64;
+
   InputConnection _ic = null;
   Handler _handler;
   Callback _callback;
@@ -27,7 +27,7 @@ public final class CurrentlyTypedWord
   /** Used to avoid concurrent refreshes in [delayed_refresh()]. */
   boolean _refresh_pending = false;
 
-  /** The estimated cursor position in code points. Used to avoid expensive IPC
+  /** The estimated cursor position in UTF-16 units. Used to avoid expensive IPC
       calls when the typed word can be estimated locally with [typed]. When the
       cursor position gets out of sync, the text before the cursor is queried
       again to the editor. */
@@ -74,13 +74,17 @@ public final class CurrentlyTypedWord
 
   public void started(Config conf, InputConnection ic)
   {
-    _ic = ic;
-    _enabled = true;
+    _handler.removeCallbacks(delayed_refresh_run);
+    _refresh_pending = false;
     EditorConfig e = conf.editor_config;
+    _ic = e.should_show_candidates_view ? ic : null;
+    _enabled = true;
     _has_selection = e.initial_sel_start != e.initial_sel_end;
     _cursor = e.initial_sel_start;
-    _w_cursor = 0;
-    if (!_has_selection)
+    if (_has_selection || !e.should_show_candidates_view
+        || e.initial_text_before_cursor == null || e.initial_text_after_cursor == null)
+      refresh_current_word();
+    else
       set_current_word(e.initial_text_before_cursor, e.initial_text_after_cursor);
   }
 
@@ -89,6 +93,7 @@ public final class CurrentlyTypedWord
     if (!_enabled)
       return;
     _has_selection = false;
+    _cursor += s.length();
     type_chars(s);
     callback();
   }
@@ -108,9 +113,11 @@ public final class CurrentlyTypedWord
     }
     else if (newSelStart != _cursor)
     {
+      // Reuse the cached word only if the editor moved from our known cursor.
+      boolean known_start = oldSelStart == _cursor;
+      _w_cursor += newSelStart - _cursor;
       _cursor = newSelStart;
-      _w_cursor += newSelStart - oldSelStart;
-      if (_w_cursor < -_w.length() || _w_cursor > 0)
+      if (!known_start || _w_cursor < -_w.length() || _w_cursor > 0)
         refresh_current_word();
     }
   }
@@ -139,9 +146,11 @@ public final class CurrentlyTypedWord
       return;
     int len = _w.length();
     int c = len + _w_cursor;
-    _w.delete(Math.max(c - remove_before, 0), Math.max(Math.min(c + remove_after, len), 0));
+    int end = Math.min(c + remove_after, len);
+    _w.delete(Math.max(c - remove_before, 0), end);
     _cursor -= remove_before;
-    _w_cursor -= remove_after;
+    // Only the part of the suffix that survived is still after the cursor.
+    _w_cursor = end - len;
     callback();
   }
 
@@ -154,21 +163,20 @@ public final class CurrentlyTypedWord
   /** Estimate the currently typed word after [chars] has been typed. */
   void type_chars(CharSequence s, int start, int end)
   {
-    int insert_start = 0;
-    // Iterate over code points as that's the unit of [_cursor].
+    int insert_start = start;
     for (int i = start; i < end;)
     {
       int c = Character.codePointAt(s, i);
       i += Character.charCount(c);
-      _cursor++;
       // [i >= end] might happen when the cursor is in the middle of a
       // surrogate pair
       if (!is_word_char(c) && i <= end)
         insert_start = i;
     }
-    if (insert_start > 0)
-      _w.setLength(0);
-    _w.insert(Math.max(_w.length() + _w_cursor, 0), s, insert_start, end);
+    // Inserting a separator inside a word leaves the suffix in the editor.
+    if (insert_start > start)
+      _w.delete(0, _w.length() + _w_cursor);
+    _w.insert(_w.length() + _w_cursor, s, insert_start, end);
   }
 
   void type_chars(CharSequence s)
@@ -202,14 +210,26 @@ public final class CurrentlyTypedWord
   {
     Logs.debug("Refresh current word");
     _refresh_pending = false;
-    _w_cursor = 0;
-    if (_has_selection)
+    if (_has_selection || _ic == null)
+    {
       set_current_word(null, null);
-    else if (VERSION.SDK_INT >= 31)
-      set_current_word(_ic.getSurroundingText(20, 20, 0));
-    else
-      set_current_word(_ic.getTextBeforeCursor(20, 0),
-          _ic.getTextAfterCursor(20, 0));
+      return;
+    }
+    if (VERSION.SDK_INT >= 31)
+    {
+      SurroundingText st = _ic.getSurroundingText(CONTEXT_LENGTH, CONTEXT_LENGTH, 0);
+      if (st != null)
+      {
+        int sel = st.getSelectionStart();
+        if (sel != st.getSelectionEnd())
+          set_current_word(null, null);
+        else
+          set_current_word(st.getText(), sel, st.getText(), sel);
+        return;
+      }
+    }
+    set_current_word(_ic.getTextBeforeCursor(CONTEXT_LENGTH, 0),
+        _ic.getTextAfterCursor(CONTEXT_LENGTH, 0));
   }
 
   /** [before] and [after] can be null. */
@@ -218,34 +238,22 @@ public final class CurrentlyTypedWord
     set_current_word(before, (before == null) ? 0 : before.length(), after, 0);
   }
 
-  @RequiresApi(31)
-  void set_current_word(SurroundingText st)
-  {
-    if (st == null)
-    {
-      set_current_word(null, 0, null, 0);
-      return;
-    }
-    CharSequence text = st.getText();
-    int sel = st.getSelectionStart();
-    set_current_word(text, sel, text, sel);
-  }
-
   void set_current_word(CharSequence before, int before_len, CharSequence after, int after_start)
   {
     _w.setLength(0);
     _w_cursor = 0;
     _char_after = '\0';
-    if (before == null)
-      return;
-    int saved_cursor = _cursor;
-    type_chars(before, 0, before_len);
-    if (after != null && after_start < after.length())
+    if (before != null)
     {
-      _w_cursor = -append_chars(after, after_start, after.length());
-      _char_after = after.charAt(after_start);
+      type_chars(before, 0, before_len);
+      if (after != null)
+      {
+        _w_cursor = -append_chars(after, after_start, after.length());
+        int word_end = after_start - _w_cursor;
+        if (word_end < after.length())
+          _char_after = after.charAt(word_end);
+      }
     }
-    _cursor = saved_cursor;
     callback();
   }
 

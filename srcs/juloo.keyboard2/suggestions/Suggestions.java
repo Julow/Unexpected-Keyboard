@@ -1,13 +1,11 @@
 package juloo.keyboard2.suggestions;
 
 import java.util.Arrays;
-import java.util.List;
 import java.util.Locale;
 import juloo.cdict.Cdict;
 import juloo.keyboard2.ComposeKey;
 import juloo.keyboard2.ComposeKeyData;
 import juloo.keyboard2.Config;
-import juloo.keyboard2.dict.Dictionaries;
 
 /** Keep track of the word being typed and provide suggestions for
     [CandidatesView]. */
@@ -42,9 +40,9 @@ public final class Suggestions
   {
     if (!_enabled)
       return;
-    if (word.length() < 2 || _config.current_dictionary == null)
-      clear();
-    else
+    // Split layouts read slots directly, including those past the new count.
+    clear();
+    if (word.length() >= 2 && _config.current_dictionary != null)
       query_suggestions(word);
     _callback.set_suggestions(this);
   }
@@ -52,8 +50,7 @@ public final class Suggestions
   void clear()
   {
     count = 0;
-    for (int i = 0; i < MAX_COUNT; i++)
-      suggestions[i] = null;
+    Arrays.fill(suggestions, null);
     emoji_suggestion = null;
   }
 

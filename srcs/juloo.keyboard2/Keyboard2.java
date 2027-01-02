@@ -510,6 +510,9 @@ public class Keyboard2 extends InputMethodService
     public void set_suggestions(Suggestions suggestions)
     {
       _candidates_view.set_candidates(suggestions);
+      // Moving the cursor by tapping the editor doesn't trigger a key redraw.
+      if (_config.split_layout)
+        _keyboard_layout_view.invalidate();
     }
 
     public String provide_stateful_key_symbol(KeyValue.Stateful q)
