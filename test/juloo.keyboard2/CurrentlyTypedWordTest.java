@@ -133,6 +133,40 @@ public class CurrentlyTypedWordTest
     assertEquals("asecond", suggested);
   }
 
+  @Test public void punctuation_stays_outside_the_replacement_range()
+  {
+    for (String marks : new String[] {"''", "„“", "()", "«»", "‘’"})
+    {
+      place_cursor(marks.charAt(0) + "Wo", "rt" + marks.charAt(1));
+      assertEquals("Wort", suggested);
+      assertEquals(-2, word.cursor_relative());
+      assertFalse(word.is_eol());
+    }
+    place_cursor("'Wort", "");
+    word.typed("'");
+    assertEquals("", suggested);
+    assertEquals("", word.get());
+    word.selection_updated(6, 3, 3);
+    assertEquals("Wort", suggested);
+    assertEquals(-2, word.cursor_relative());
+    assertFalse(word.is_eol());
+  }
+
+  @Test public void apostrophes_join_letters_across_edits_and_cursor_moves()
+  {
+    place_cursor("geht", "");
+    word.typed("'");
+    word.typed("s");
+    assertEquals("geht's", suggested);
+    place_cursor("geht'", "s?");
+    assertEquals("geht's", suggested);
+    assertEquals(-1, word.cursor_relative());
+    word.remove_surrounding_text(0, 1);
+    assertEquals("", suggested);
+    word.typed("2");
+    assertEquals("2", suggested);
+  }
+
   @Test public void selection_and_missing_context_clear_previous_suggestions()
   {
     place_cursor("one tw", "o");
@@ -152,5 +186,11 @@ public class CurrentlyTypedWordTest
     word.selection_updated(8, 7, 7);
     assertEquals(-1, word.cursor_relative());
     assertEquals("a\uD801\uDC00b", suggested);
+    place_cursor("a'\uD801", "\uDC00b");
+    assertEquals("a'\uD801\uDC00b", suggested);
+    assertEquals(-2, word.cursor_relative());
+    place_cursor("one\uD83D", "\uDE00two");
+    assertEquals("", suggested);
+    assertEquals(0, word.cursor_relative());
   }
 }

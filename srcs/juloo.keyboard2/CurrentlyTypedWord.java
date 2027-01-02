@@ -50,7 +50,16 @@ public final class CurrentlyTypedWord
 
   public String get()
   {
+    // Keep a possible apostrophe for the next keystroke, but never offer
+    // to replace a word and its closing quote together.
+    if (pending_quote())
+      return "";
     return _w.toString();
+  }
+
+  private boolean pending_quote()
+  {
+    return _w.length() > 0 && _w.charAt(_w.length() - 1) == '\'';
   }
 
   public boolean is_selection_not_empty()
@@ -138,6 +147,11 @@ public final class CurrentlyTypedWord
       _cursor = newSelStart;
       if (!known_start || _w_cursor < -_w.length() || _w_cursor > 0)
         refresh_current_word();
+      else if (pending_quote())
+      {
+        update_boundaries(_w.length() + _w_cursor);
+        callback();
+      }
     }
   }
 
@@ -181,32 +195,20 @@ public final class CurrentlyTypedWord
       _cursor = 0;
     // Only the part of the suffix that survived is still after the cursor.
     _w_cursor = end - len;
+    update_boundaries(_w.length() + _w_cursor);
     callback();
   }
 
   void callback()
   {
-    String w = _w.toString();
-    _callback.currently_typed_word(w);
+    _callback.currently_typed_word(get());
   }
 
-  /** Estimate the currently typed word after [chars] has been typed. */
   void type_chars(CharSequence s, int start, int end)
   {
-    int insert_start = start;
-    for (int i = start; i < end;)
-    {
-      int c = Character.codePointAt(s, i);
-      i += Character.charCount(c);
-      // [i >= end] might happen when the cursor is in the middle of a
-      // surrogate pair
-      if (!is_word_char(c) && i <= end)
-        insert_start = i;
-    }
-    // Inserting a separator inside a word leaves the suffix in the editor.
-    if (insert_start > start)
-      _w.delete(0, _w.length() + _w_cursor);
-    _w.insert(_w.length() + _w_cursor, s, insert_start, end);
+    int pos = _w.length() + _w_cursor;
+    _w.insert(pos, s, start, end);
+    update_boundaries(pos);
   }
 
   void type_chars(CharSequence s)
@@ -214,25 +216,45 @@ public final class CurrentlyTypedWord
     type_chars(s, 0, s.length());
   }
 
-  /** Append chars to the current word without moving the cursor. Return the
-      number of characters that were added in the current word. */
-  int append_chars(CharSequence s, int start, int end)
+  /** Scan both sides together so an apostrophe can join letters across the cursor. */
+  private void update_boundaries(int pos)
   {
-    int i = start;
-    while (i < end)
+    int cursor = _w.length() + _w_cursor;
+    // Recheck the apostrophe if its right neighbour changed.
+    if (pos > 0 && _w.charAt(pos - 1) == '\'')
+      pos--;
+    int word_start = 0;
+    for (int i = pos; i < _w.length();)
     {
-      int c = Character.codePointAt(s, i);
-      if (!is_word_char(c))
-        break;
-      _w.appendCodePoint(c);
-      i += Character.charCount(c);
+      int c = _w.codePointAt(i);
+      int next = i + Character.charCount(c);
+      if (!is_word_char(i, c))
+      {
+        if (i >= cursor)
+        {
+          _char_after = _w.charAt(i);
+          _w.setLength(i);
+          break;
+        }
+        // A cursor inside a surrogate pair must not leave half a separator
+        // in the replacement range.
+        if (next > cursor)
+          next = cursor;
+        word_start = next;
+      }
+      i = next;
     }
-    return i - start;
+    _w_cursor = cursor - _w.length();
+    _w.delete(0, word_start);
   }
 
-  int append_chars(CharSequence s)
+  /** Keep an apostrophe between letters, or pending at the typing position. */
+  private boolean is_word_char(int i, int c)
   {
-    return append_chars(s, 0, s.length());
+    if (c != '\'')
+      return is_word_char(c);
+    return i > 0 && Character.isLetter(_w.codePointBefore(i))
+        && (i + 1 == _w.length() ? _w_cursor == 0 : Character.isLetter(_w.codePointAt(i + 1)));
   }
 
   /** Refresh the current word by immediately querying the editor. */
@@ -276,14 +298,12 @@ public final class CurrentlyTypedWord
     _char_after = '\0';
     if (before != null)
     {
-      type_chars(before, 0, before_len);
       if (after != null)
       {
-        _w_cursor = -append_chars(after, after_start, after.length());
-        int word_end = after_start - _w_cursor;
-        if (word_end < after.length())
-          _char_after = after.charAt(word_end);
+        _w.append(after, after_start, after.length());
+        _w_cursor = -_w.length();
       }
+      type_chars(before, 0, before_len);
     }
     callback();
   }
@@ -305,8 +325,7 @@ public final class CurrentlyTypedWord
     }
   };
 
-  /** A word is the longest consecutive sequence for which [is_word_char]
-      returns [true]. */
+  /** Potential word characters before checking the neighbours of an apostrophe. */
   public static boolean is_word_char(int c)
   {
     return Character.isLetterOrDigit(c) || (c == '\'');
